@@ -2,14 +2,14 @@
 
 ## Saarthi marketing page
 
-Use Node 24, npm 11 and Google Chrome. From the repository root run
+Use Node 24 and npm 11. From the repository root run
 
 ```sh
 npm run setup
 npm run dev
 ```
 
-Setup installs both lockfiles. For a production build alone, including Amplify, root `npm ci` suffices. The private `tools/lint` package supplies the older compiler API required by typescript-eslint. Application checks use TypeScript 7. See [the engineering report](ENGINEERING.md).
+Setup installs both lockfiles. For a production build alone, including Amplify, root `npm ci` suffices. The private `tools/lint` package supplies the older compiler API required by typescript-eslint. Application checks use TypeScript 7.
 
 ## Architecture
 
@@ -23,21 +23,23 @@ Run `node scripts/preview-image.mjs` with local Chrome installed after changing 
 
 ## Commands
 
-| npm run               | Purpose                                                                      |
-| --------------------- | ---------------------------------------------------------------------------- |
-| dev                   | Start Vite locally                                                           |
-| build                 | Type-check and generate dist                                                 |
-| preview               | Serve the last production build                                              |
-| typecheck             | Check source, tests and TypeScript configuration files                       |
-| lint / lint:fix       | Check code or apply automatic ESLint fixes                                   |
-| format / format:check | Write or verify formatting and Tailwind class order                          |
-| test / test:watch     | Run Vitest once or watch for changes                                         |
-| test:e2e              | Exercise the last build in Chrome on port 4287 using Playwright and axe      |
-| validate              | Run lint, formatting checks, unit tests, type-check, build and browser tests |
+| npm run               | Purpose                                                                   |
+| --------------------- | ------------------------------------------------------------------------- |
+| dev                   | Start Vite locally                                                        |
+| build                 | Type-check and generate dist                                              |
+| preview               | Serve the last production build                                           |
+| typecheck             | Check source, tests and TypeScript configuration files                    |
+| lint / lint:fix       | Check code or apply automatic ESLint fixes                                |
+| format / format:check | Write or verify formatting and Tailwind class order                       |
+| test / test:watch     | Run Vitest once or watch for changes                                      |
+| test:e2e              | Exercise the last build in Chrome on port 4287 using Playwright and axe   |
+| validate              | Run lint, formatting, type-check and build, plus local tests when present |
 
 ## Testing and environment
 
 The application requires no environment variables. Treat `VITE_` variables as public. Never include secrets.
+
+The test suites in `tests/`, `vitest.config.ts` and `playwright.config.ts` stay local. A fresh clone can run `npm run validate` without them and will report the skipped suites. The individual test commands require the local files. Validation fails if only part of the local setup is present.
 
 The optional test variable `PLAYWRIGHT_CHANNEL` defaults to `chrome`. For Chromium run `npx playwright install chromium` and set the channel to `chromium`.
 
