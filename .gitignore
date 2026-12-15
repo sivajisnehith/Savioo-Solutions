@@ -1,0 +1,22 @@
+/node_modules/
+/tools/lint/node_modules/
+/test-results/
+/playwright-report/
+/dist/
+.env
+.env.*
+!.env.example
+
+# Local development tools and review artifacts
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/react-typescript-engineering/
+/.astryx/
+/.codex/
+/.qa/
+/review/
+
+# Internal research and business documents
+/VANI-RESEARCH.md
+/Saarthi*.pdf

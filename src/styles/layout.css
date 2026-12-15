@@ -1,0 +1,65 @@
+.brand,
+.action,
+footer a,
+summary,
+.paperHead {
+  display: flex;
+  align-items: center;
+}
+summary,
+.paperHead,
+.closing {
+  justify-content: space-between;
+}
+header {
+  height: 76px;
+  border-bottom: 1px solid var(--color-line);
+}
+.brand {
+  gap: 4px;
+  font: 32px/1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.brand img {
+  width: 27px;
+  height: auto;
+}
+nav {
+  gap: clamp(12px, 4vw, 38px);
+  font-size: 13px;
+  font-weight: 500;
+}
+nav a,
+footer a {
+  padding-block: 14px;
+}
+.hero {
+  display: grid;
+  gap: 36px;
+  padding: 40px 0 68px;
+}
+.intro p {
+  margin: 24px 0;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.action {
+  width: fit-content;
+  gap: var(--spacing-block);
+  background: var(--color-accent);
+  color: white;
+  padding: var(--spacing-gutter) 24px;
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-action);
+  border-radius: 40px;
+  transition: box-shadow var(--action-duration) var(--ease-action);
+}
+.action svg {
+  width: 18px;
+  height: 20px;
+}
+.action:hover {
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--color-ink);
+}
