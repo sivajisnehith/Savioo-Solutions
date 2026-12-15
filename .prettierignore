@@ -11,3 +11,6 @@ test-results/
 playwright-report/
 VANI-RESEARCH.md
 amplify.yml
+
+src/console/api/schema.d.ts
+src/console/api/openapi.json

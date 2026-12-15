@@ -6,11 +6,23 @@ export default defineConfig(
   globalIgnores([
     ".*/**",
     "dist/**",
+    "src/console/**",
+    "e2e/**",
     "review/**",
     "test-results/**",
     "playwright-report/**",
   ]),
   js.configs.recommended,
+  {
+    files: ["public/theme.js"],
+    languageOptions: {
+      globals: {
+        localStorage: "readonly",
+        window: "readonly",
+        document: "readonly",
+      },
+    },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [ts.configs.recommended],
