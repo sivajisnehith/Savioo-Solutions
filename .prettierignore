@@ -1,0 +1,13 @@
+**/package-lock.json
+**/node_modules/
+.github/
+dist/
+review/
+.qa/
+.agents/
+.codex/
+.astryx/
+test-results/
+playwright-report/
+VANI-RESEARCH.md
+amplify.yml

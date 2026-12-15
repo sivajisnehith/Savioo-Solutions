@@ -1,0 +1,30 @@
+@theme static {
+  --color-ivory: #fbf8f0;
+  --color-ink: #1e1e26;
+  --color-sub: #4c4b53;
+  --color-accent: #3933a0;
+  --color-lavender: #f0effb;
+  --color-line: #dad7ce;
+  --color-sheet: #fffefa;
+  --font-display: "Instrument Serif", Fallback, Georgia, serif;
+  --font-body: Inter, sans-serif;
+  --breakpoint-medium: 600px;
+  --breakpoint-wide: 940px;
+  --container-site: 1240px;
+  --radius-paper: 22px;
+  --radius-note: 12px;
+  --shadow-paper: 0 16px 48px #3525180b, 0 3px 6px #35251805;
+  --text-body: 16px;
+  --text-label: 14px;
+  --text-dialogue: 18px;
+  --font-weight-action: 550;
+  --font-weight-heading: 560;
+  --spacing-gutter: 16px;
+  --spacing-block: 24px;
+  --spacing-section: 60px;
+  --ease-action: ease;
+}
+:root {
+  --action-duration: 0.2s;
+  --layer-skip: 3;
+}

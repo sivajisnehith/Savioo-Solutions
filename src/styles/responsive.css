@@ -1,0 +1,101 @@
+@media (min-width: theme(--breakpoint-medium)) {
+  .wrap {
+    width: min(86%, var(--container-site));
+  }
+  header {
+    height: 96px;
+  }
+  nav {
+    font-size: 15px;
+  }
+  .brand {
+    font-size: 40px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 36px;
+  }
+  .hero {
+    padding-top: 60px;
+    gap: 44px;
+  }
+  .intro p {
+    font-size: 19px;
+    margin: 28px 0 32px;
+  }
+  .paper {
+    padding: 32px;
+  }
+  .paperHead svg {
+    width: 94px;
+  }
+  .paperHead h2 {
+    font-size: var(--text-dialogue);
+  }
+  .paper li p {
+    font-size: var(--text-dialogue);
+  }
+  .paper li,
+  .paper aside {
+    gap: var(--spacing-gutter);
+  }
+  .paper li img,
+  .person {
+    width: 36px;
+    height: 36px;
+  }
+  .paper ol {
+    gap: var(--spacing-block);
+    padding: 28px 0;
+  }
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5%;
+  }
+  .section,
+  .closing {
+    padding: 80px 0;
+  }
+}
+@media (min-width: theme(--breakpoint-wide)) {
+  .hero,
+  .split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 6%;
+    align-items: center;
+  }
+  .hero {
+    padding: clamp(68px, 6vw, 100px) 0;
+  }
+  h1 {
+    font-size: min(6.22vw, 90px);
+  }
+  .intro p {
+    max-width: 41ch;
+    line-height: 1.55;
+  }
+  .split {
+    align-items: start;
+  }
+  .closing {
+    display: flex;
+    padding-top: 32px;
+  }
+  .closing h2 {
+    font-size: 56px;
+  }
+  #faq details:first-child summary {
+    padding-top: 8px;
+  }
+  .section {
+    padding: 96px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .action {
+    transition: none;
+  }
+}

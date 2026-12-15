@@ -1,0 +1,4 @@
+interface:
+  display_name: "React and TypeScript Engineering"
+  short_description: "Write and test strict React 19 and TypeScript 7 code"
+  default_prompt: "Use $react-typescript-engineering to implement and verify the requested frontend change in this package."

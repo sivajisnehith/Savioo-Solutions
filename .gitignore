@@ -1,0 +1,45 @@
+/node_modules/
+/tools/lint/node_modules/
+/dist/
+.vite/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Local test suites, runner configuration and generated reports
+/tests/
+/playwright.config.ts
+/vitest.config.ts
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__tests__/
+__snapshots__/
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+/.nyc_output/
+
+# Local development tools and review artifacts
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/react-typescript-engineering/
+/.astryx/
+/.codex/
+/.qa/
+/review/
+/.github/modernize/.runtime/
+/.idea/
+/.vscode/
+
+# Internal research and business documents
+/ENGINEERING.md
+/VANI-RESEARCH.md
+/Saarthi*.pdf
