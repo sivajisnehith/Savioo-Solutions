@@ -86,10 +86,20 @@ export function useBaseline<T extends { updated_at: string }>(
   latest: T,
   dirty: boolean,
   adopt: (value: T) => void,
-): { baseRef: RefObject<T>; remember: (saved: T) => void } {
+): { baseRef: RefObject<T>; remember: (saved: T) => void }
+export function useBaseline<T extends { updated_at: string }>(
+  latest: T | undefined,
+  dirty: boolean,
+  adopt: (value: T) => void,
+): { baseRef: RefObject<T | undefined>; remember: (saved: T) => void }
+export function useBaseline<T extends { updated_at: string }>(
+  latest: T | undefined,
+  dirty: boolean,
+  adopt: (value: T) => void,
+): { baseRef: RefObject<T | undefined>; remember: (saved: T) => void } {
   const baseRef = useRef(latest)
   useEffect(() => {
-    if (!dirty && isNewer(latest, baseRef.current)) {
+    if (!dirty && latest && (!baseRef.current || isNewer(latest, baseRef.current))) {
       baseRef.current = latest
       adopt(latest)
     }
@@ -101,7 +111,7 @@ export function useBaseline<T extends { updated_at: string }>(
 }
 
 /** Strictly newer; a version without a time (nothing saved yet) is never newer. */
-function isNewer(a: { updated_at: string }, b: { updated_at: string }): boolean {
+function isNewer(a: { readonly updated_at: string }, b: { readonly updated_at: string }): boolean {
   const [x, y] = [Date.parse(a.updated_at), Date.parse(b.updated_at)]
   if (Number.isNaN(x)) return false
   return Number.isNaN(y) || x > y

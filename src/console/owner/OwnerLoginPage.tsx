@@ -1,14 +1,5 @@
-// Owner login at /app/login (Phase 3 step F-1): "Continue with Google", or email and
-// password. No second factor for owners (plan E4). Google sends people back here with
-// ?google_error= when sign-in did not work.
-import { useEffect, useState } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate, useSearchParams } from 'react-router'
-import { z } from 'zod'
-import { api, API_BASE } from '../api/client'
-import { errorMessage, isApiError } from '../api/errors'
+import { Link } from 'react-router'
+import { API_BASE } from '../api/client.ts'
 import {
   Alert,
   Button,
@@ -17,93 +8,14 @@ import {
   Input,
   OWNER_APP_NAME,
   PasswordInput,
-} from '../components/ui'
-import { AuthLayout } from '../features/auth/AuthLayout'
-import { useStartSession } from '../features/session/session'
-import { safeNextPath } from '../lib/safeNext'
-import { OWNER_HELP, OWNER_LINK } from './owner-text'
-
-type Notice = { tone: 'info' | 'success' | 'danger'; title: string }
-
-/** Fixed texts for the messages a link may ask for: the URL cannot inject words. */
-const REASONS: Record<string, Notice> = {
-  expired: { tone: 'info', title: 'Your session ended. Log in again to continue.' },
-  'logged-out': { tone: 'info', title: 'You have logged out.' },
-}
-
-/** What went wrong with Google (backend GoogleFailure), and what to do. */
-const GOOGLE_ERRORS: Record<string, Notice> = {
-  cancelled: {
-    tone: 'info',
-    title: 'Google sign-in was cancelled. Try again, or use your password.',
-  },
-  expired: { tone: 'danger', title: 'That took too long. Try "Continue with Google" again.' },
-  failed: {
-    tone: 'danger',
-    title: 'Google sign-in did not work. Try again, or log in with your password.',
-  },
-  no_account: {
-    tone: 'danger',
-    title:
-      'There is no Vaani account for that Google account. Use the Google account with the email your Savioo contact added, or log in with your password.',
-  },
-  unavailable: {
-    tone: 'info',
-    title: 'Google sign-in is not available right now. Log in with your email and password.',
-  },
-}
-
-const schema = z.object({
-  email: z.string().trim().min(1, 'Enter your email address.'),
-  password: z.string().min(1, 'Enter your password.'),
-})
-type Values = z.infer<typeof schema>
+} from '../components/ui/index.ts'
+import { AuthLayout } from '../features/auth/AuthLayout.tsx'
+import { OWNER_HELP, OWNER_LINK } from './owner-text.ts'
+import { useOwnerLogin } from './useOwnerLogin.ts'
 
 export function OwnerLoginPage() {
-  const [params] = useSearchParams()
-  const navigate = useNavigate()
-  const startSession = useStartSession()
-  const queryClient = useQueryClient()
-  const reason = params.get('reason')
-  const googleError = params.get('google_error')
-  const initial =
-    (googleError ? (GOOGLE_ERRORS[googleError] ?? GOOGLE_ERRORS.failed) : null) ??
-    (reason ? (REASONS[reason] ?? null) : null)
-  const [failure, setFailure] = useState<Notice | null>(null)
+  const { form, typedEmail, login, submit, shown } = useOwnerLogin()
 
-  // Whoever logs in next must see nothing of the previous session.
-  useEffect(() => {
-    queryClient.clear()
-  }, [queryClient])
-
-  const form = useForm<Values>({
-    resolver: zodResolver(schema),
-    mode: 'onTouched',
-    defaultValues: { email: '', password: '' },
-  })
-  const typedEmail = useWatch({ control: form.control, name: 'email' })
-  const login = useMutation({
-    mutationFn: (values: Values) => api.post('/auth/owner/login', values),
-  })
-
-  const submit = form.handleSubmit(async (values) => {
-    setFailure(null)
-    try {
-      startSession(await login.mutateAsync(values))
-      await navigate(safeNextPath(params.get('next')), { replace: true })
-    } catch (error) {
-      form.resetField('password')
-      if (isApiError(error, 'VALIDATION_FAILED')) {
-        for (const [name, message] of Object.entries(error.fieldErrors)) {
-          if (name === 'email' || name === 'password') form.setError(name, { message })
-        }
-      }
-      setFailure({ tone: 'danger', title: errorMessage(error) })
-      form.setFocus('password')
-    }
-  })
-
-  const shown = failure ?? initial
   return (
     <AuthLayout
       title="Log in"

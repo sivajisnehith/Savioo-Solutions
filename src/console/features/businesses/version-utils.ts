@@ -44,3 +44,8 @@ export function changesBetween<T extends object>(
     return b === a ? [] : [{ field: label, before: b, after: a }]
   })
 }
+/** Reject an unavailable selection before constructing a version-specific request. */
+export function requireVersion<T>(version: T | undefined): T {
+  if (version === undefined) throw new Error('Select a saved version before continuing.')
+  return version
+}

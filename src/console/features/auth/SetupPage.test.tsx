@@ -145,6 +145,8 @@ describe('setup page', () => {
     expect(screen.getByLabelText('New password')).toHaveAccessibleDescription(
       'Use at most 256 characters.',
     )
+    expect(screen.getByLabelText('New password')).toHaveValue('a long enough password')
+    expect(screen.getByLabelText('New password')).toHaveFocus()
   })
 
   it('a used or expired link ends at a clear dead end', async () => {
