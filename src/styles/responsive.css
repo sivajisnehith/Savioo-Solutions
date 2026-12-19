@@ -1,3 +1,15 @@
+@media (max-width: 420px) {
+  header.wrap {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-top: 12px;
+  }
+  header nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+}
 @media (min-width: theme(--breakpoint-medium)) {
   .wrap {
     width: min(86%, var(--container-site));

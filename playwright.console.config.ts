@@ -29,7 +29,7 @@ export default defineConfig({
     },
     {
       command: "npm run dev -- --host localhost --port 5173 --strictPort",
-      url: `${BASE_URL}/admin/login`,
+      url: BASE_URL,
       reuseExistingServer: false,
       timeout: 60_000,
     },

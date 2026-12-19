@@ -21,6 +21,7 @@ export function Layout({ children }: { readonly children: ReactNode }) {
           <a href="#how">How it works</a>
           <a href="#pilot">Pilot fit</a>
           <a href="#faq">FAQ</a>
+          <a href={site.ownerLoginPath}>Log in</a>
         </nav>
       </header>
       <main id="main">{children}</main>
