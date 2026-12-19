@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { API_ORIGIN } from '../../config/api-origin.ts'
 import { API_BASE } from '../api/client.ts'
 import {
   Alert,
@@ -25,7 +26,10 @@ export function OwnerLoginPage() {
     >
       {shown && <Alert tone={shown.tone} title={shown.title} />}
       {/* A plain link: the browser goes to Google and back, no request from this page. */}
-      <a href={`${API_BASE}/auth/google/start`} className={buttonClasses('secondary', 'lg')}>
+      <a
+        href={`${API_ORIGIN}${API_BASE}/auth/google/start`}
+        className={buttonClasses('secondary', 'lg')}
+      >
         Continue with Google
       </a>
       <div className="flex items-center gap-3 text-sm text-text-muted" aria-hidden="true">

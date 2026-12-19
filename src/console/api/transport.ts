@@ -1,10 +1,11 @@
+import { API_ORIGIN } from '../../config/api-origin.ts'
 import { APP_HEADER, appKind } from '../lib/app-kind.ts'
 import { ApiError, errorFromResponse } from './errors.ts'
 import { API_BASE, REQUEST_TIMEOUT_MS } from './request-types.ts'
 import type { ClientConfig, Method, RequestOptions } from './request-types.ts'
 
 function requestUrl(path: string, query: RequestOptions['query']): URL {
-  const url = new URL(API_BASE + path, window.location.origin)
+  const url = new URL(API_BASE + path, API_ORIGIN || window.location.origin)
   if (/[{}]|%7B|%7D/i.test(url.pathname)) throw new Error(`Path not filled in: ${path}`)
   for (const [key, value] of Object.entries(query ?? {})) {
     if (value !== undefined && value !== null && value !== '')
@@ -57,7 +58,7 @@ export function createTransport(config: ClientConfig, getCsrfToken: () => string
         method,
         headers,
         body: init.body === undefined ? null : JSON.stringify(init.body),
-        credentials: 'same-origin',
+        credentials: 'include',
         signal,
       })
     } catch (error) {
