@@ -1,8 +1,8 @@
 {
   "name": "savioo-solutions",
   "deploy": {
-    "install": "npm ci",
-    "build": "npm run build",
+    "install": "npm run setup:ci",
+    "build": "npm run ci",
     "output_directory": "dist",
   },
   "routes": {

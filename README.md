@@ -9,7 +9,7 @@ npm run setup
 npm run dev
 ```
 
-Setup installs both lockfiles. For a production build alone, including Amplify, root `npm ci` suffices. The private `tools/lint` package supplies the older compiler API required by typescript-eslint. Application checks use TypeScript 7.
+Setup installs the root and lint lockfiles. Run `npm run setup:ci` to include the API generator. The private `tools/lint` package supplies the older compiler API required by typescript-eslint. Application checks use TypeScript 7.
 
 ## Architecture
 
@@ -37,7 +37,7 @@ Run `node scripts/preview-image.mjs` with local Chrome installed after changing 
 
 ## Testing and environment
 
-The application requires no environment variables. Treat `VITE_` variables as public. Never include secrets.
+The landing page requires no environment variables. Treat `VITE_` variables as public. Never include secrets.
 
 The test suites in `tests/`, `vitest.config.ts` and `playwright.config.ts` stay local. A fresh clone can run `npm run validate` without them and will report the skipped suites. The individual test commands require the local files. Validation fails if only part of the local setup is present.
 
@@ -47,4 +47,18 @@ The browser suite saves full-page images in `test-results/`. Set `VISUAL_BASELIN
 
 ## Staff and owner applications
 
-Run npm run setup and npm run dev from this root. Open /admin/login for staff and /app/login for owners. VAANI_BACKEND_URL overrides the local API proxy. The production build outputs one dist directory. Configure hosting to rewrite browser navigation under /admin and /app to /admin/index.html. Use npm run test:console for unit tests and npm run e2e:console with the disposable backend. VAANI_BACKEND_DIR selects its checkout.
+Run `npm run setup` and `npm run dev` from this root. Open `/admin/login` for staff and `/app/login` for owners. `VAANI_BACKEND_URL` overrides the local API proxy. The production build outputs one `dist` directory. Amplify rewrites browser navigation under `/admin` and `/app` to `/admin/index.html`.
+
+## Frontend delivery
+
+[Frontend CI](.github/workflows/ci.yml) runs on pushes, pull requests and manual requests. It uses `npm run setup:ci` and `npm run ci` to check the generated API types, lint, formatting, console tests, types and production build. A headless browser checks the landing page, staff login and owner Google sign-in URL with external requests blocked or mocked. No AWS credentials or backend checkout are needed.
+
+Use `main` for the Amplify production environment at `voice.savioo.in`. Set `VITE_API_ORIGIN=https://api.savioo.in` in that environment before building. Keep preview environments on their own approved API origin. Amplify runs the same npm checks and publishes only `dist`. It runs independently of GitHub Actions. Require the `frontend` check on pull requests to protect `main` before automatic deployment.
+
+## API updates and integration tests
+
+After `npm run setup:ci`, run `npm run sync:api` to copy the reviewed contract from `../Vaani/backend/openapi.json` and regenerate TypeScript types. Set `VAANI_BACKEND_DIR` to use a different backend directory. Review both generated files and run `npm run ci`.
+
+For local browser journeys, start the test PostgreSQL service with `docker compose up -d` in the backend directory, leave `VITE_API_ORIGIN` unset and run `npm run e2e:console` here. The test server recreates its own `vaani_e2e` database and uses fake telephony. Use a disposable database server.
+
+To enable [Vaani integration](.github/workflows/integration.yml), add the GitHub Actions secret `VAANI_READ_TOKEN` with read-only Contents access limited to `sivajisnehith/Vaani`. Run the workflow manually from `main` first. Set the Actions variable `VAANI_INTEGRATION_ENABLED=true` to run it on pushes to `main` and daily at 03:17 UTC. It compares the contract with Vaani main and runs browser journeys on a temporary PostgreSQL service. This separate check has no deployment permissions and runs outside both release pipelines.

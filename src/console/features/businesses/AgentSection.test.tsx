@@ -5,7 +5,13 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { AgentProfile, Business, Me } from '../../api/types'
 import { expectNoA11yViolations } from '../../test/a11y'
-import { agentOptions, draftBusiness, publishedAgent, staffMe } from '../../test/msw/fixtures'
+import {
+  agentOptions,
+  draftBusiness,
+  knowledgeOptions,
+  publishedAgent,
+  staffMe,
+} from '../../test/msw/fixtures'
 import { apiUrl, server } from '../../test/msw/server'
 import { currentPath, renderApp } from '../../test/render-app'
 
@@ -60,10 +66,14 @@ describe('agent profile editor', () => {
     )
     renderApp(URL)
     await user.type(await screen.findByLabelText('Agent name'), 'Priya')
-    const greeting = screen.getByLabelText('Greeting')
+    const greeting = screen.getByLabelText<HTMLTextAreaElement>('Greeting')
     await user.type(greeting, 'Namaste , welcome.')
-    ;(greeting as HTMLTextAreaElement).setSelectionRange(8, 8)
+    greeting.setSelectionRange(8, 8)
     await user.click(screen.getByRole('button', { name: 'Insert {customer_name}' }))
+    // Insertion restores focus on the next frame, before we type in the closing line.
+    await waitFor(() => expect(greeting).toHaveFocus())
+    expect(greeting.selectionStart).toBe('Namaste {customer_name}'.length)
+    expect(greeting.selectionEnd).toBe(greeting.selectionStart)
     expect(greeting).toHaveValue('Namaste {customer_name}, welcome.')
     expect(screen.getByText('Namaste Asha, welcome.')).toBeInTheDocument()
     expect(screen.getByText('33 / 300')).toBeInTheDocument()
@@ -103,6 +113,12 @@ describe('agent profile editor', () => {
 
   it('a draft saves with If-Match; publishing shows what changes, then continues', async () => {
     serve([draft, publishedAgent])
+    server.use(
+      http.get(apiUrl('/admin/knowledge-options'), () => HttpResponse.json(knowledgeOptions)),
+      http.get(apiUrl(`/admin/businesses/${ID}/knowledge`), () =>
+        HttpResponse.json({ items: [], next_cursor: null }),
+      ),
+    )
     const user = userEvent.setup()
     const saved = record('patch', '/admin/agent-profiles/:id', () =>
       HttpResponse.json({ ...draft, max_turns: 30, updated_at: '2026-12-10T09:00:00Z' }),
@@ -135,6 +151,7 @@ describe('agent profile editor', () => {
     expect(within(table).queryByRole('cell', { name: 'Voice' })).not.toBeInTheDocument()
     await user.click(within(dialog).getByRole('button', { name: 'Publish' }))
     await waitFor(() => expect(currentPath(router)).toBe(`/businesses/${ID}/knowledge`))
+    expect(await screen.findByLabelText('Brief')).toHaveValue(knowledgeOptions.template)
     expect(published[0]!.headers.get('If-Match')).toBe('"2026-12-10T09:00:00Z"')
   })
 

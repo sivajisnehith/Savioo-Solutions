@@ -1,0 +1,37 @@
+name: Frontend CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/lint/package-lock.json
+            tools/codegen/package-lock.json
+      - run: npm run setup:ci
+      - name: Check API types, lint, formatting, console tests and production build
+        env:
+          VITE_API_ORIGIN: https://api.savioo.in
+        run: npm run ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test landing, staff and owner pages with the API mocked
+        run: node scripts/smoke-build.mjs
