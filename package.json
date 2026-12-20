@@ -6,6 +6,10 @@
   },
   "scripts": {
     "setup": "npm ci && npm ci --prefix tools/lint",
+    "setup:ci": "npm run setup && npm ci --prefix tools/codegen",
+    "check:api": "npm --prefix tools/codegen run gen -- --check",
+    "sync:api": "node scripts/sync-api.mjs && npm run gen:api",
+    "ci": "npm run check:api && npm run lint && npm run format:check && npm run test:console && npm run build",
     "dev": "vite",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
