@@ -43,3 +43,9 @@ __snapshots__/
 /ENGINEERING.md
 /VANI-RESEARCH.md
 /Saarthi*.pdf
+
+!/src/console/**/*.test.ts
+!/src/console/**/*.test.tsx
+!/e2e/*.spec.ts
+/e2e/.run/
+/tools/codegen/node_modules/

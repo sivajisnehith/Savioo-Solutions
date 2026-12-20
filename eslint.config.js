@@ -6,11 +6,32 @@ export default defineConfig(
   globalIgnores([
     ".*/**",
     "dist/**",
+    // Bring reviewed modules under strict ESLint incrementally; the rest still uses Oxlint.
+    "src/console/**/*",
+    "!src/console/**/",
+    "!src/console/api/{client,request-types,session-client,transport}.ts",
+    "!src/console/app/App.tsx",
+    "!src/console/main.tsx",
+    "!src/console/features/auth/{login-notice,useLoginCode,useEnrollmentForm,setup-content}.ts",
+    "!src/console/features/auth/{LoginPage,LoginCodeStep,LoginPasswordStep,SetupPage,SetupFlow,SetupStepper,SetupPasswordStep,SetupAuthenticatorStep,SetupEnrollmentForm,SetupRecoveryCodes}.tsx",
+    "!src/console/features/businesses/{form-utils,version-utils,agent-queries,knowledge-queries,business-actions,useBusinessBillingPages}.ts",
+    "!src/console/owner/{account-query,usage-query,useUsagePages,owner-login-notice}.ts",
+    "e2e/**",
     "review/**",
     "test-results/**",
     "playwright-report/**",
   ]),
   js.configs.recommended,
+  {
+    files: ["public/theme.js"],
+    languageOptions: {
+      globals: {
+        localStorage: "readonly",
+        window: "readonly",
+        document: "readonly",
+      },
+    },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [ts.configs.recommended],

@@ -4,6 +4,7 @@ const links = validateLinks({ pilotUrl: "", publicOrigin: "" });
 export const site = {
   name,
   logo: name,
+  ownerLoginPath: "/app/login",
   speaker: name,
   title: name + " — AI follow-up calls for Indian businesses",
   description:
