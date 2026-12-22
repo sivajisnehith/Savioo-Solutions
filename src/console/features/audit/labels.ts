@@ -34,6 +34,8 @@ export const ACTION_LABELS: Record<AuditAction, string> = {
   'knowledge.create': 'Started a knowledge draft',
   'knowledge.update': 'Edited a knowledge draft',
   'knowledge.publish': 'Published knowledge',
+  'knowledge.import_start': 'Started a website import',
+  'knowledge.import_finish': 'A website import finished',
   'billing.rate_plan_assign': 'Changed the rate plan',
   'billing.rate_plan_created': 'Created a rate plan',
   'billing.adjustment_added': 'Corrected a balance',

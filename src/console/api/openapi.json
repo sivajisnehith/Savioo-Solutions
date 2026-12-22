@@ -226,6 +226,14 @@
           "limits": {
             "$ref": "#/components/schemas/AgentLimitsOut"
           },
+          "llm_model_options": {
+            "description": "`llm_models` with their names, in the same order.",
+            "items": {
+              "$ref": "#/components/schemas/LlmModelOut"
+            },
+            "title": "Llm Model Options",
+            "type": "array"
+          },
           "llm_models": {
             "items": {
               "type": "string"
@@ -251,6 +259,7 @@
         "required": [
           "voices",
           "llm_models",
+          "llm_model_options",
           "languages",
           "language_policies",
           "placeholders",
@@ -531,6 +540,8 @@
           "knowledge.create",
           "knowledge.update",
           "knowledge.publish",
+          "knowledge.import_start",
+          "knowledge.import_finish",
           "billing.rate_plan_assign",
           "billing.rate_plan_created",
           "billing.adjustment_added",
@@ -2067,6 +2078,251 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "ImportIn": {
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The model to draft with: one of the agent choices' `llm_models` (the default when omitted).",
+            "title": "Model Id"
+          },
+          "url": {
+            "description": "The business's website.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "ImportIn",
+        "type": "object"
+      },
+      "ImportOut": {
+        "properties": {
+          "business_id": {
+            "format": "uuid",
+            "title": "Business Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "format": "uuid",
+            "title": "Created By",
+            "type": "string"
+          },
+          "draft_chars": {
+            "title": "Draft Chars",
+            "type": "integer"
+          },
+          "draft_model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The model that drafts this import.",
+            "title": "Draft Model Id"
+          },
+          "draft_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only once the import has finished.",
+            "title": "Draft Text"
+          },
+          "draft_waiting": {
+            "title": "Draft Waiting",
+            "type": "boolean"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "enum": [
+                  "URL_NOT_ALLOWED",
+                  "FETCH_FAILED",
+                  "EXTRACTION_EMPTY",
+                  "DRAFT_FAILED",
+                  "INTERRUPTED",
+                  "INTERNAL"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "error_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Detail"
+          },
+          "extracted_chars": {
+            "title": "Extracted Chars",
+            "type": "integer"
+          },
+          "extracted_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only once the import has finished.",
+            "title": "Extracted Text"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "knowledge_version_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The knowledge draft the import wrote. Null after success means the business already had a draft: `draft_waiting` is true and staff choose.",
+            "title": "Knowledge Version Id"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/ImportPageOut"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "sections_not_found": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sections Not Found",
+            "type": "array"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "fetching",
+              "extracting",
+              "drafting",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "business_id",
+          "source_url",
+          "status",
+          "pages",
+          "error_code",
+          "error_detail",
+          "extracted_chars",
+          "draft_chars",
+          "sections_not_found",
+          "knowledge_version_id",
+          "draft_waiting",
+          "draft_model_id",
+          "created_by",
+          "created_at",
+          "finished_at",
+          "extracted_text",
+          "draft_text"
+        ],
+        "title": "ImportOut",
+        "type": "object"
+      },
+      "ImportPageOut": {
+        "properties": {
+          "chars": {
+            "title": "Chars",
+            "type": "integer"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "ok",
+          "chars",
+          "problem"
+        ],
+        "title": "ImportPageOut",
+        "type": "object"
+      },
       "KnowledgeDraftIn": {
         "additionalProperties": false,
         "properties": {
@@ -2471,6 +2727,25 @@
           "next_cursor"
         ],
         "title": "LedgerPageOut",
+        "type": "object"
+      },
+      "LlmModelOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "description": "The model's name, for people.",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "LlmModelOut",
         "type": "object"
       },
       "LoginIn": {
@@ -2973,6 +3248,135 @@
           "expires_at"
         ],
         "title": "PendingLoginOut",
+        "type": "object"
+      },
+      "PreviewIn": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_profile_version_id": {
+            "format": "uuid",
+            "title": "Agent Profile Version Id",
+            "type": "string"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "knowledge_version_id": {
+            "format": "uuid",
+            "title": "Knowledge Version Id",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewMessageIn"
+            },
+            "maxItems": 30,
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "agent_profile_version_id",
+          "knowledge_version_id"
+        ],
+        "title": "PreviewIn",
+        "type": "object"
+      },
+      "PreviewMessageIn": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "customer",
+              "agent"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "title": "PreviewMessageIn",
+        "type": "object"
+      },
+      "PreviewOut": {
+        "properties": {
+          "ended": {
+            "title": "Ended",
+            "type": "boolean"
+          },
+          "greeting": {
+            "title": "Greeting",
+            "type": "string"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "enum": [
+                  "opt_out",
+                  "goodbye",
+                  "fallback",
+                  "max_turns"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reply"
+          }
+        },
+        "required": [
+          "greeting",
+          "reply",
+          "ended",
+          "note",
+          "latency_ms",
+          "input_tokens",
+          "output_tokens"
+        ],
+        "title": "PreviewOut",
         "type": "object"
       },
       "RatePlanHistoryOut": {
@@ -4671,6 +5075,60 @@
         ]
       }
     },
+    "/api/v1/admin/businesses/{business_id}/agent/preview": {
+      "post": {
+        "description": "The agent's next reply, exactly as a phone call would produce it (same prompt, model\nand filters), on the versions chosen. Text only; nothing is stored or charged. With no\nmessages, only the greeting. `429` past 20 a minute per staff member.",
+        "operationId": "preview_agent_api_v1_admin_businesses__business_id__agent_preview_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Agent",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/admin/businesses/{business_id}/approve": {
       "post": {
         "description": "Pending review to active. Readiness is checked again.",
@@ -5153,6 +5611,114 @@
           }
         },
         "summary": "Create Knowledge Draft",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/businesses/{business_id}/knowledge/imports": {
+      "post": {
+        "description": "Read the business's website and draft its knowledge brief in the background. Poll\nthe job until it has finished. Nothing is ever published by an import.",
+        "operationId": "start_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Knowledge Import",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/businesses/{business_id}/knowledge/imports/latest": {
+      "get": {
+        "description": "The business's newest import (`404` if it never had one).",
+        "operationId": "latest_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_latest_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "business_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Business Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest Knowledge Import",
         "tags": [
           "admin"
         ]
@@ -5670,6 +6236,111 @@
           }
         },
         "summary": "Knowledge Options",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/imports/{job_id}": {
+      "get": {
+        "description": "An import's progress; its texts once it has finished.",
+        "operationId": "get_knowledge_import_api_v1_admin_knowledge_imports__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Knowledge Import",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/knowledge/imports/{job_id}/use": {
+      "post": {
+        "description": "Put a waiting import draft into the business's knowledge draft. When the business\nhas a draft, send its ETag in If-Match: the draft is replaced (`412` if it changed).",
+        "operationId": "use_knowledge_import_api_v1_admin_knowledge_imports__job_id__use_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Use Knowledge Import",
         "tags": [
           "admin"
         ]

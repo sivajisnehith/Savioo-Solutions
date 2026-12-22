@@ -61,18 +61,44 @@ test('a business is onboarded, blocked until ready, then submitted and approved'
     .getByRole('button', { name: 'Publish' })
     .click()
 
-  // 3 Knowledge: the headings come prefilled.
+  // 3 Knowledge, read from the business's website (Phase 5): the e2e backend serves a
+  // pretend site and a pretend model that leaves two sections NOT FOUND.
   await expectSection(page, 'Knowledge')
-  const brief = page.getByLabel('Brief')
-  await expect(brief).toHaveValue(/ABOUT THE BUSINESS/)
-  await brief.fill(`ABOUT THE BUSINESS\nA family grocery in Indiranagar since 1998.\n`)
-  await page.getByRole('button', { name: 'Create draft' }).click()
-  await expect(page.getByRole('link', { name: 'Version 1' })).toBeVisible()
+  await page.getByRole('button', { name: 'Import from website' }).click()
+  const importer = page.getByRole('dialog', { name: 'Import from website' })
+  await importer.getByLabel('Website').fill('shop.e2e.example')
+  await shot(page, 'admin-import-start')
+  await importer.getByRole('button', { name: 'Start import' }).click()
+  await expect(importer.getByText('The draft is ready.')).toBeVisible()
+  await shot(page, 'admin-import-ready')
+  await importer.getByRole('button', { name: 'Open the draft' }).click()
+  await expect(page.getByText('2 sections need your input')).toBeVisible()
+  await expect(page.getByLabel('Brief')).toHaveValue(/Fresh vegetables and fruit delivered daily/)
+  await shot(page, 'admin-import-draft')
   await page.getByRole('button', { name: 'Publish' }).click()
   await page
     .getByRole('dialog', { name: 'Publish version 1 of the brief?' })
     .getByRole('button', { name: 'Publish' })
     .click()
+  await expectSection(page, 'Telephony and limits')
+
+  // Test the agent before the business goes live: the published versions, fake model.
+  const sections = page.getByRole('navigation', { name: 'Business sections' })
+  await sections.getByRole('link', { name: 'Test the agent' }).click()
+  await expectSection(page, 'Test the agent')
+  await page.getByRole('button', { name: 'Start the test' }).click()
+  const log = page.getByRole('log', { name: 'Test conversation' })
+  await expect(log.getByText(/this is Priya from E2E Kirana/)).toBeVisible()
+  await page.getByLabel('The customer says').fill('How much are tomatoes?')
+  await page.getByRole('button', { name: 'Send' }).click()
+  await expect(log.getByText('Tomatoes are 40 rupees a kilo.', { exact: true })).toBeVisible()
+  await expect(log.getByText('0.4 s · 1,200 tokens read, 14 written')).toBeVisible()
+  const testAxe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+    .analyze()
+  expect(testAxe.violations).toEqual([])
+  await shot(page, 'admin-test-agent')
+  await sections.getByRole('link', { name: 'Telephony and limits' }).click()
 
   // 4 Telephony and limits, 5 rate plan, 6 owner.
   await expectSection(page, 'Telephony and limits')

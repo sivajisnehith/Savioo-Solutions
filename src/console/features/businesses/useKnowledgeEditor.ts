@@ -18,10 +18,13 @@ export function useKnowledgeEditor({
   options,
   version,
   published,
+  initialText,
 }: {
   readonly business: Business
   readonly options: KnowledgeOptions
   readonly version: Knowledge | undefined
+  /** Text to start from instead of the version's (found by a website import), unsaved. */
+  readonly initialText?: string | undefined
   readonly published: KnowledgeSummary | undefined
   readonly draft: KnowledgeSummary | undefined
 }) {
@@ -31,7 +34,7 @@ export function useKnowledgeEditor({
   const queryClient = useQueryClient()
   const [, setParams] = useSearchParams()
   const [createKey] = useState(() => crypto.randomUUID())
-  const [text, setText] = useState(version?.content_text ?? options.template)
+  const [text, setText] = useState(initialText ?? version?.content_text ?? options.template)
   const [saved, setSaved] = useState(version?.content_text ?? options.template)
   const [publishing, setPublishing] = useState(false)
   const [saveFirst, setSaveFirst] = useState(false)

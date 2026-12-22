@@ -152,7 +152,11 @@ export const agentOptions: AgentOptions = {
     { tts_model: 'bulbul:v3', tts_speaker: 'shubh' },
     { tts_model: 'bulbul:v3', tts_speaker: 'priya' },
   ],
-  llm_models: ['apac.amazon.nova-pro-v1:0'],
+  llm_models: ['apac.amazon.nova-pro-v1:0', 'openai.gpt-oss-120b-1:0'],
+  llm_model_options: [
+    { id: 'apac.amazon.nova-pro-v1:0', label: 'Amazon Nova Pro' },
+    { id: 'openai.gpt-oss-120b-1:0', label: 'OpenAI GPT-oss 120B' },
+  ],
   languages: ['hi-IN', 'te-IN', 'en-IN'],
   language_policies: ['match_customer', 'business_instructions'],
   placeholders: ['agent_name', 'business_name', 'customer_name'],

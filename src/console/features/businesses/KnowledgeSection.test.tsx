@@ -64,6 +64,8 @@ describe('knowledge editor', () => {
       HttpResponse.json({ ...draft, version_no: 1 }, { status: 201 }),
     )
     renderApp(URL)
+    // A new business chooses first: import from the website, or write it by hand.
+    await user.click(await screen.findByRole('button', { name: 'Write it myself' }))
     const brief = await screen.findByLabelText('Brief')
     expect(brief).toHaveValue(knowledgeOptions.template)
     await user.click(brief)

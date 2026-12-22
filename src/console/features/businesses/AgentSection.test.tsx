@@ -151,7 +151,8 @@ describe('agent profile editor', () => {
     expect(within(table).queryByRole('cell', { name: 'Voice' })).not.toBeInTheDocument()
     await user.click(within(dialog).getByRole('button', { name: 'Publish' }))
     await waitFor(() => expect(currentPath(router)).toBe(`/businesses/${ID}/knowledge`))
-    expect(await screen.findByLabelText('Brief')).toHaveValue(knowledgeOptions.template)
+    // The wizard's next step, for a business with no brief yet: import or write it.
+    expect(await screen.findByRole('button', { name: 'Write it myself' })).toBeInTheDocument()
     expect(published[0]!.headers.get('If-Match')).toBe('"2026-12-10T09:00:00Z"')
   })
 

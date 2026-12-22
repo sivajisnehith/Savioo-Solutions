@@ -1,27 +1,35 @@
-import { requireVersion } from './version-utils.ts'
-import { type ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../../api/client.ts'
 import { errorMessage, isApiError } from '../../api/errors.ts'
-import { EmptyState, ErrorState, Skeleton } from '../../components/ui/index.ts'
+import { Alert, Button, EmptyState, ErrorState, Skeleton } from '../../components/ui/index.ts'
 import { can } from '../../lib/permissions.ts'
 import { useCurrentUser } from '../session/current-user.ts'
 import { useBusinessContext } from './business-context.ts'
-import { pickVersion } from './version-utils.ts'
-import { VersionList } from './Versions.tsx'
+import { ImportNotice } from './ImportNotice.tsx'
+import { useImportDialog } from './useImportDialog.tsx'
 import { KnowledgeEditor } from './KnowledgeEditor.tsx'
-import { knowledgeKeys, VERSIONS_SHOWN } from './knowledge-queries.ts'
+import { useKnowledgeData } from './useKnowledgeData.ts'
+import { useLoadFoundText } from './useLoadFoundText.ts'
+import { VersionList } from './Versions.tsx'
 
-function Frame({ children }: { readonly children: ReactNode }) {
+function Frame({
+  children,
+  action,
+}: {
+  readonly children: ReactNode
+  readonly action?: ReactNode
+}) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-md font-semibold">Knowledge</h2>
-        <p className="text-text-muted">
-          What the agent knows about the business: products, prices, offers, hours. Write it as it
-          should be spoken. Calls use the published version.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-md font-semibold">Knowledge</h2>
+          <p className="text-text-muted">
+            What the agent knows about the business: products, prices, offers, hours. Write it as it
+            should be spoken. Calls use the published version.
+          </p>
+        </div>
+        {action}
       </div>
       {children}
     </div>
@@ -31,82 +39,99 @@ function Frame({ children }: { readonly children: ReactNode }) {
 export function KnowledgeSection() {
   const { business } = useBusinessContext()
   const me = useCurrentUser()
-  const [params] = useSearchParams()
-  const options = useQuery({
-    queryKey: knowledgeKeys.options,
-    queryFn: ({ signal }) => api.get('/admin/knowledge-options', { signal }),
-    staleTime: Infinity,
+  const [params, setParams] = useSearchParams()
+  const data = useKnowledgeData(business.id, params.get('version'))
+  const [writing, setWriting] = useState(false)
+  const draft = data.items.find((v) => v.status === 'draft')
+  const load = useLoadFoundText(business.id, data.items, draft)
+  const imports = useImportDialog({
+    businessId: business.id,
+    draft,
+    models: data.agentOptions.data?.llm_model_options ?? [],
+    onOpenVersion: (id) => setParams({ version: id }),
+    onLoadText: load.loadText,
   })
-  const versions = useQuery({
-    queryKey: knowledgeKeys.versions(business.id),
-    queryFn: ({ signal }) =>
-      api.get('/admin/businesses/{business_id}/knowledge', {
-        path: { business_id: business.id },
-        query: { limit: VERSIONS_SHOWN },
-        signal,
-      }),
-  })
-  const items = versions.data?.items ?? []
-  const selected = pickVersion(items, params.get('version'))
-  const full = useQuery({
-    queryKey: knowledgeKeys.version(selected?.id ?? ''),
-    queryFn: ({ signal }) =>
-      api.get('/admin/knowledge/{version_id}', {
-        path: { version_id: requireVersion(selected).id },
-        signal,
-      }),
-    enabled: !!selected,
-  })
-
-  const failed = options.error ?? versions.error ?? full.error
-  if (failed)
-    return (
-      <Frame>
-        <ErrorState
-          message={errorMessage(failed)}
-          requestId={isApiError(failed) ? (failed.requestId ?? undefined) : undefined}
-          onRetry={() => {
-            void options.refetch()
-            void versions.refetch()
-            void full.refetch()
-          }}
-        />
-      </Frame>
-    )
-  if (!options.data || !versions.data || (selected && !full.data))
-    return (
-      <Frame>
-        <Skeleton className="h-96 w-full max-w-form" />
-      </Frame>
-    )
-
-  if (!selected && !can(me, 'admin:business:write'))
-    return (
-      <Frame>
-        <EmptyState title="No knowledge brief yet">
-          Staff who can edit businesses write the first one here.
-        </EmptyState>
-      </Frame>
-    )
-
+  const canWrite = can(me, 'admin:business:write')
+  // The dialog stays mounted while the page under it reloads (the first draft appearing
+  // shows the loading state for a moment).
   return (
-    <Frame>
-      {items.length > 0 && (
-        <VersionList caption="Knowledge versions" versions={items} selectedId={selected?.id} />
-      )}
-      {!selected && (
-        <p className="text-text-muted">
-          No brief yet. Fill in the headings below and create the first draft.
-        </p>
-      )}
-      <KnowledgeEditor
-        key={selected?.id ?? 'new'}
-        business={business}
-        options={options.data}
-        version={full.data}
-        published={items.find((v) => v.status === 'published')}
-        draft={items.find((v) => v.status === 'draft')}
-      />
-    </Frame>
+    <>
+      {imports.dialog}
+      {body()}
+    </>
   )
+
+  function body() {
+    if (data.error)
+      return (
+        <Frame>
+          <ErrorState
+            message={errorMessage(data.error)}
+            requestId={isApiError(data.error) ? (data.error.requestId ?? undefined) : undefined}
+            onRetry={data.refetch}
+          />
+        </Frame>
+      )
+    if (!data.ready || !data.options.data)
+      return (
+        <Frame>
+          <Skeleton className="h-96 w-full max-w-form" />
+        </Frame>
+      )
+    if (!data.selected && !canWrite)
+      return (
+        <Frame>
+          <EmptyState title="No knowledge brief yet">
+            Staff who can edit businesses write the first one here.
+          </EmptyState>
+        </Frame>
+      )
+    const choosing = !data.selected && !writing && !load.loaded
+    return (
+      <Frame
+        action={
+          canWrite && !choosing && <Button onClick={imports.startNew}>Import from website</Button>
+        }
+      >
+        <ImportNotice latest={data.latest.data ?? null} onShow={imports.showJob} />
+        {load.error !== null && (
+          <Alert tone="danger" title="The found text was not loaded.">
+            {errorMessage(load.error)}
+          </Alert>
+        )}
+        {data.items.length > 0 && (
+          <VersionList
+            caption="Knowledge versions"
+            versions={data.items}
+            selectedId={data.selected?.id}
+          />
+        )}
+        {choosing ? (
+          <EmptyState
+            title="No brief yet"
+            action={
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button variant="primary" onClick={imports.startNew}>
+                  Import from website
+                </Button>
+                <Button onClick={() => setWriting(true)}>Write it myself</Button>
+              </div>
+            }
+          >
+            Read the business’s website for a first draft to check, or fill in the headings by hand.
+          </EmptyState>
+        ) : (
+          <KnowledgeEditor
+            key={`${data.selected?.id ?? 'new'}-${load.loaded?.nonce ?? 0}`}
+            business={business}
+            options={data.options.data}
+            version={data.full.data}
+            initialText={load.textFor(data.selected?.id)}
+            published={data.items.find((v) => v.status === 'published')}
+            draft={draft}
+          />
+        )}
+      </Frame>
+    )
+  }
 }

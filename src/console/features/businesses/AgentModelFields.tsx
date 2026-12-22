@@ -53,17 +53,17 @@ export function AgentModelFields({
       <Field
         label="Model"
         hint={
-          options.llm_models.length === 0
+          options.llm_model_options.length === 0
             ? 'No model is configured on the server: ask whoever runs it.'
-            : undefined
+            : 'Answers this agent’s calls and its tests. Try it before publishing.'
         }
         error={errors.llm_model_id?.message}
       >
         {(control) => (
           <Select {...control} {...form.register('llm_model_id')}>
-            {options.llm_models.map((m) => (
-              <option key={m} value={m}>
-                {m}
+            {options.llm_model_options.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
               </option>
             ))}
           </Select>
