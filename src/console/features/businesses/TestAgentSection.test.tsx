@@ -5,7 +5,13 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import type { AgentPreview, Knowledge, Me } from '../../api/types'
 import { expectNoA11yViolations } from '../../test/a11y'
-import { draftBusiness, publishedAgent, publishedBrief, staffMe } from '../../test/msw/fixtures'
+import {
+  agentOptions,
+  draftBusiness,
+  publishedAgent,
+  publishedBrief,
+  staffMe,
+} from '../../test/msw/fixtures'
 import { apiError, apiUrl, server } from '../../test/msw/server'
 import { renderApp } from '../../test/render-app'
 
@@ -33,6 +39,8 @@ const answer = (fields: Partial<AgentPreview>): AgentPreview => ({
   latency_ms: 0,
   input_tokens: 0,
   output_tokens: 0,
+  model: null,
+  cost_usd: null,
   ...fields,
 })
 
@@ -74,11 +82,17 @@ describe('test the agent', () => {
           latency_ms: 840,
           input_tokens: 2100,
           output_tokens: 18,
+          model: agentOptions.llm_model_options[1],
+          cost_usd: '0.00039078',
         }),
       ),
     ])
     renderApp(URL)
-    expect(await screen.findByText('Answers with OpenAI GPT-oss 120B.')).toBeVisible()
+    expect(
+      await screen.findByText(
+        'Answers with OpenAI GPT-oss 120B · $0.18 in / $0.71 out per 1M tokens. The cost of each reply shows under it.',
+      ),
+    ).toBeVisible()
     expect(screen.getByLabelText('Agent')).toHaveValue(draftAgent.id)
     expect(screen.getByLabelText('Knowledge')).toHaveValue(briefDraft.id)
     await user.type(screen.getByLabelText(/Customer’s name/), 'Ravi')
@@ -89,7 +103,11 @@ describe('test the agent', () => {
     await user.type(screen.getByLabelText('The customer says'), 'How much is rice?')
     await user.click(screen.getByRole('button', { name: 'Send' }))
     expect(await within(log).findByText('Rice is 60 rupees a kilo.')).toBeVisible()
-    expect(within(log).getByText('0.8 s · 2,100 tokens read, 18 written')).toBeVisible()
+    expect(
+      within(log).getByText(
+        '0.8 s · 2,100 tokens read, 18 written · $0.00039 · OpenAI GPT-oss 120B',
+      ),
+    ).toBeVisible()
     expect(sent).toEqual([
       {
         agent_profile_version_id: draftAgent.id,

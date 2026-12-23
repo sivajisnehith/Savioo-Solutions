@@ -3,6 +3,7 @@ import type { LlmModel } from '../../api/types.ts'
 import { errorMessage, isApiError } from '../../api/errors.ts'
 import { Alert, Button, DialogClose, Field, Input, Select } from '../../components/ui/index.ts'
 import { urlProblem, withScheme } from './import-utils.ts'
+import { modelOption } from './model-price.ts'
 
 export function ImportForm({
   models,
@@ -60,7 +61,7 @@ export function ImportForm({
               <option value="">Server default</option>
               {models.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.label}
+                  {modelOption(m)}
                 </option>
               ))}
             </Select>

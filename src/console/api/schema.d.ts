@@ -2220,6 +2220,30 @@ export interface components {
              * @description The model's name, for people.
              */
             label: string;
+            /** @description Null when the price is not known. */
+            price: components["schemas"]["LlmPriceOut"] | null;
+        };
+        /**
+         * LlmPriceOut
+         * @description Bedrock's on-demand price in ap-south-1, for choosing; billing does not use it.
+         */
+        LlmPriceOut: {
+            /**
+             * As Of
+             * Format: date
+             * @description The day the price was read from AWS.
+             */
+            as_of: string;
+            /**
+             * Input Usd Per Million
+             * @description US dollars per million tokens read.
+             */
+            input_usd_per_million: string;
+            /**
+             * Output Usd Per Million
+             * @description US dollars per million tokens written.
+             */
+            output_usd_per_million: string;
         };
         /** LoginIn */
         LoginIn: {
@@ -2443,6 +2467,11 @@ export interface components {
         };
         /** PreviewOut */
         PreviewOut: {
+            /**
+             * Cost Usd
+             * @description What Bedrock charges for this reply at `model.price`; null when no model was asked or its price is not known.
+             */
+            cost_usd: string | null;
             /** Ended */
             ended: boolean;
             /** Greeting */
@@ -2451,6 +2480,8 @@ export interface components {
             input_tokens: number;
             /** Latency Ms */
             latency_ms: number;
+            /** @description The model that answered: the version's, or the default one if Bedrock refused it. Null when no model was asked (greeting, opt-out, last turn). */
+            model: components["schemas"]["LlmModelOut"] | null;
             /** Note */
             note: ("opt_out" | "goodbye" | "fallback" | "max_turns") | null;
             /** Output Tokens */

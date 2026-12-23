@@ -114,7 +114,7 @@ describe('website import', () => {
     await user.type(within(dialog).getByLabelText('Website'), 'shop.example.com')
     await user.selectOptions(
       within(dialog).getByLabelText('Model that writes the draft'),
-      'OpenAI GPT-oss 120B',
+      'OpenAI GPT-oss 120B · $0.18 in / $0.71 out per 1M tokens',
     )
     await expectNoA11yViolations(dialog)
     await user.click(within(dialog).getByRole('button', { name: 'Start import' }))

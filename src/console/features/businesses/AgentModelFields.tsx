@@ -2,6 +2,7 @@ import type { UseFormReturn } from 'react-hook-form'
 import type { AgentOptions } from '../../api/types.ts'
 import { Field, Input, Select } from '../../components/ui/index.ts'
 import { LANGUAGE_LABELS, POLICY_LABELS, voiceKey, type AgentValues } from './agent-schema.ts'
+import { modelOption, priceSource } from './model-price.ts'
 
 export function AgentModelFields({
   form,
@@ -12,6 +13,7 @@ export function AgentModelFields({
 }) {
   const errors = form.formState.errors
   const limits = options.limits
+  const chosen = options.llm_model_options.find((m) => m.id === form.watch('llm_model_id'))
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       <Field label="Language" error={errors.default_language?.message}>
@@ -55,7 +57,7 @@ export function AgentModelFields({
         hint={
           options.llm_model_options.length === 0
             ? 'No model is configured on the server: ask whoever runs it.'
-            : 'Answers this agent’s calls and its tests. Try it before publishing.'
+            : `Answers this agent’s calls and its tests. ${priceSource(chosen)}`
         }
         error={errors.llm_model_id?.message}
       >
@@ -63,7 +65,7 @@ export function AgentModelFields({
           <Select {...control} {...form.register('llm_model_id')}>
             {options.llm_model_options.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.label}
+                {modelOption(m)}
               </option>
             ))}
           </Select>

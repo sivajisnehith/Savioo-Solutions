@@ -154,8 +154,16 @@ export const agentOptions: AgentOptions = {
   ],
   llm_models: ['apac.amazon.nova-pro-v1:0', 'openai.gpt-oss-120b-1:0'],
   llm_model_options: [
-    { id: 'apac.amazon.nova-pro-v1:0', label: 'Amazon Nova Pro' },
-    { id: 'openai.gpt-oss-120b-1:0', label: 'OpenAI GPT-oss 120B' },
+    {
+      id: 'apac.amazon.nova-pro-v1:0',
+      label: 'Amazon Nova Pro',
+      price: { input_usd_per_million: '0.94', output_usd_per_million: '3.76', as_of: '2026-12-22' },
+    },
+    {
+      id: 'openai.gpt-oss-120b-1:0',
+      label: 'OpenAI GPT-oss 120B',
+      price: { input_usd_per_million: '0.18', output_usd_per_million: '0.71', as_of: '2026-12-22' },
+    },
   ],
   languages: ['hi-IN', 'te-IN', 'en-IN'],
   language_policies: ['match_customer', 'business_instructions'],

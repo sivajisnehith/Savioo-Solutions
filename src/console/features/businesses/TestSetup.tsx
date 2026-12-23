@@ -4,6 +4,7 @@ import { Button, Field, Input, Select } from '../../components/ui/index.ts'
 import { defaultVersion } from './preview-utils.ts'
 import type { PreviewSetup } from './useAgentPreview.ts'
 import { VERSION_LABELS } from './version-utils.ts'
+import { modelOption } from './model-price.ts'
 
 type Versioned = Pick<KnowledgeSummary, 'id' | 'version_no' | 'status'>
 
@@ -42,7 +43,13 @@ export function TestSetup({
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Agent" hint={agent && `Answers with ${model?.label ?? agent.llm_model_id}.`}>
+        <Field
+          label="Agent"
+          hint={
+            agent &&
+            `Answers with ${model ? modelOption(model) : agent.llm_model_id}. The cost of each reply shows under it.`
+          }
+        >
           {(control) => (
             <Select {...control} value={agentVersionId} onChange={(e) => setAgent(e.target.value)}>
               {agents.map((a) => (
