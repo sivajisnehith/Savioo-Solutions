@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import type { ErrorCode } from '../../api/errors'
 import {
+  agentOptions,
   auditPage,
   businessPage,
   callerId,
@@ -50,6 +51,11 @@ export const defaultHandlers = [
     HttpResponse.json({ enabled: true, live_calls: 0, updated_at: null, updated_by: null }),
   ),
   http.get(apiUrl('/admin/rate-plans'), () => HttpResponse.json({ items: [standardPlan] })),
+  http.get(apiUrl('/admin/agent-options'), () => HttpResponse.json(agentOptions)),
+  // No website import yet (the API answers 404 for a business that never had one).
+  http.get(apiUrl('/admin/businesses/:id/knowledge/imports/latest'), () =>
+    apiError(404, 'NOT_FOUND', 'This business has no website import.'),
+  ),
   // Owner app: no call going on.
   http.get(apiUrl('/calls/active'), () => HttpResponse.json({ call: null })),
   http.get(apiUrl('/calls'), () => HttpResponse.json({ items: [], next_cursor: null })),

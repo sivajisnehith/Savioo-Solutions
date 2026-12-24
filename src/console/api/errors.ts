@@ -36,6 +36,12 @@ export const KNOWN_CODES = [
   'LINE_BUSY',
   'CALL_ALREADY_ACTIVE',
   'CALL_FAILED',
+  // Website import and "Test the agent" (Phase 5).
+  'URL_NOT_ALLOWED',
+  'IMPORT_RUNNING',
+  'IMPORTS_BUSY',
+  'IMPORT_UNAVAILABLE',
+  'PREVIEW_UNAVAILABLE',
   'INTERNAL',
   // Client-side: the server could not be reached, or did not answer in time.
   'NETWORK',

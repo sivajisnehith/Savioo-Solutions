@@ -17,6 +17,8 @@ import {
   StatusBadge,
 } from '../../components/ui'
 import { cx } from '../../lib/cx'
+import { can } from '../../lib/permissions'
+import { useCurrentUser } from '../session/current-user'
 import { useDelayedFlag } from '../../lib/useDelayedFlag'
 import { useBusiness, useReadiness } from './queries'
 import { SECTIONS, sectionHref } from './sections'
@@ -42,10 +44,12 @@ function StatusNotice({ business }: { business: Business }) {
 function SectionTabs({ business, readiness }: BusinessContext) {
   const done = new Set(readiness?.checks.filter((c) => c.ok).map((c) => c.key))
   const showProgress = business.status === 'draft' || business.status === 'pending_review'
+  const me = useCurrentUser()
+  const sections = SECTIONS.filter((s) => !s.permission || can(me, s.permission))
   return (
     <nav aria-label="Business sections" className="relative overflow-x-auto border-b border-border">
       <ul className="flex gap-1">
-        {SECTIONS.map((section) => {
+        {sections.map((section) => {
           const complete = showProgress && section.check !== undefined && done.has(section.check)
           return (
             <li key={section.path}>

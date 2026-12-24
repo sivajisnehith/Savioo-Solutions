@@ -103,6 +103,13 @@ export const routes: RouteObject[] = [
                 }),
               },
               {
+                path: 'test',
+                lazy: async () => ({
+                  Component: (await import('../features/businesses/TestAgentSection'))
+                    .TestAgentSection,
+                }),
+              },
+              {
                 path: 'telephony',
                 lazy: async () => ({
                   Component: (await import('../features/businesses/TelephonySection'))

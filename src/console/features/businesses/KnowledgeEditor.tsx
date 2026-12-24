@@ -10,6 +10,7 @@ import { VERSION_LABELS, VERSION_TONES } from './version-utils.ts'
 import { PublishDialog } from './Versions.tsx'
 import { SizeMeter } from './KnowledgeSizeMeter.tsx'
 import { useKnowledgeEditor } from './useKnowledgeEditor.ts'
+import { NotFoundNotice } from './NotFoundNotice.tsx'
 import { knowledgeKeys } from './knowledge-queries.ts'
 
 export function KnowledgeEditor({
@@ -18,10 +19,12 @@ export function KnowledgeEditor({
   version,
   published,
   draft,
+  initialText,
 }: {
   readonly business: Business
   readonly options: KnowledgeOptions
   readonly version: Knowledge | undefined
+  readonly initialText?: string | undefined
   readonly published: KnowledgeSummary | undefined
   readonly draft: KnowledgeSummary | undefined
 }) {
@@ -47,7 +50,7 @@ export function KnowledgeEditor({
     publish,
     editable,
     tooLongToSave,
-  } = useKnowledgeEditor({ business, options, version, published, draft })
+  } = useKnowledgeEditor({ business, options, version, published, draft, initialText })
   return (
     <form
       noValidate
@@ -90,6 +93,7 @@ export function KnowledgeEditor({
           Publishing uses the saved draft, not what is on the screen.
         </Alert>
       )}
+      {editable && <NotFoundNotice text={text} headings={options.headings} textareaId={textId} />}
       <div className="flex flex-col gap-1.5">
         <label htmlFor={textId} className="font-medium">
           Brief

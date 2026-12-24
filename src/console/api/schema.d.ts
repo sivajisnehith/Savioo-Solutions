@@ -191,6 +191,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/businesses/{business_id}/agent/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Agent
+         * @description The agent's next reply, exactly as a phone call would produce it (same prompt, model
+         *     and filters), on the versions chosen. Text only; nothing is stored or charged. With no
+         *     messages, only the greeting. `429` past 20 a minute per staff member.
+         */
+        post: operations["preview_agent_api_v1_admin_businesses__business_id__agent_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/businesses/{business_id}/approve": {
         parameters: {
             query?: never;
@@ -301,6 +323,47 @@ export interface paths {
          * @description A new draft. A business has at most one knowledge draft.
          */
         post: operations["create_knowledge_draft_api_v1_admin_businesses__business_id__knowledge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{business_id}/knowledge/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start Knowledge Import
+         * @description Read the business's website and draft its knowledge brief in the background. Poll
+         *     the job until it has finished. Nothing is ever published by an import.
+         */
+        post: operations["start_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{business_id}/knowledge/imports/latest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Latest Knowledge Import
+         * @description The business's newest import (`404` if it never had one).
+         */
+        get: operations["latest_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_latest_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -503,6 +566,47 @@ export interface paths {
         get: operations["knowledge_options_api_v1_admin_knowledge_options_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/knowledge/imports/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Knowledge Import
+         * @description An import's progress; its texts once it has finished.
+         */
+        get: operations["get_knowledge_import_api_v1_admin_knowledge_imports__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/knowledge/imports/{job_id}/use": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Use Knowledge Import
+         * @description Put a waiting import draft into the business's knowledge draft. When the business
+         *     has a draft, send its ETag in If-Match: the draft is replaced (`412` if it changed).
+         */
+        post: operations["use_knowledge_import_api_v1_admin_knowledge_imports__job_id__use_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1270,6 +1374,11 @@ export interface components {
             /** Languages */
             languages: string[];
             limits: components["schemas"]["AgentLimitsOut"];
+            /**
+             * Llm Model Options
+             * @description `llm_models` with their names, in the same order.
+             */
+            llm_model_options: components["schemas"]["LlmModelOut"][];
             /** Llm Models */
             llm_models: string[];
             /** Placeholders */
@@ -1378,7 +1487,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -1842,6 +1951,96 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** ImportIn */
+        ImportIn: {
+            /**
+             * Model Id
+             * @description The model to draft with: one of the agent choices' `llm_models` (the default when omitted).
+             */
+            model_id?: string | null;
+            /**
+             * Url
+             * @description The business's website.
+             */
+            url: string;
+        };
+        /** ImportOut */
+        ImportOut: {
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /** Draft Chars */
+            draft_chars: number;
+            /**
+             * Draft Model Id
+             * @description The model that drafts this import.
+             */
+            draft_model_id: string | null;
+            /**
+             * Draft Text
+             * @description Only once the import has finished.
+             */
+            draft_text: string | null;
+            /** Draft Waiting */
+            draft_waiting: boolean;
+            /** Error Code */
+            error_code: ("URL_NOT_ALLOWED" | "FETCH_FAILED" | "EXTRACTION_EMPTY" | "DRAFT_FAILED" | "INTERRUPTED" | "INTERNAL") | null;
+            /** Error Detail */
+            error_detail: string | null;
+            /** Extracted Chars */
+            extracted_chars: number;
+            /**
+             * Extracted Text
+             * @description Only once the import has finished.
+             */
+            extracted_text: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Knowledge Version Id
+             * @description The knowledge draft the import wrote. Null after success means the business already had a draft: `draft_waiting` is true and staff choose.
+             */
+            knowledge_version_id: string | null;
+            /** Pages */
+            pages: components["schemas"]["ImportPageOut"][];
+            /** Sections Not Found */
+            sections_not_found: string[];
+            /** Source Url */
+            source_url: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "fetching" | "extracting" | "drafting" | "succeeded" | "failed";
+        };
+        /** ImportPageOut */
+        ImportPageOut: {
+            /** Chars */
+            chars: number;
+            /** Ok */
+            ok: boolean;
+            /** Problem */
+            problem: string | null;
+            /** Url */
+            url: string;
+        };
         /** KnowledgeDraftIn */
         KnowledgeDraftIn: {
             /**
@@ -2011,6 +2210,40 @@ export interface components {
             items: components["schemas"]["LedgerLineOut"][];
             /** Next Cursor */
             next_cursor: string | null;
+        };
+        /** LlmModelOut */
+        LlmModelOut: {
+            /** Id */
+            id: string;
+            /**
+             * Label
+             * @description The model's name, for people.
+             */
+            label: string;
+            /** @description Null when the price is not known. */
+            price: components["schemas"]["LlmPriceOut"] | null;
+        };
+        /**
+         * LlmPriceOut
+         * @description Bedrock's on-demand price in ap-south-1, for choosing; billing does not use it.
+         */
+        LlmPriceOut: {
+            /**
+             * As Of
+             * Format: date
+             * @description The day the price was read from AWS.
+             */
+            as_of: string;
+            /**
+             * Input Usd Per Million
+             * @description US dollars per million tokens read.
+             */
+            input_usd_per_million: string;
+            /**
+             * Output Usd Per Million
+             * @description US dollars per million tokens written.
+             */
+            output_usd_per_million: string;
         };
         /** LoginIn */
         LoginIn: {
@@ -2204,6 +2437,57 @@ export interface components {
              * @default true
              */
             second_factor_required: boolean;
+        };
+        /** PreviewIn */
+        PreviewIn: {
+            /**
+             * Agent Profile Version Id
+             * Format: uuid
+             */
+            agent_profile_version_id: string;
+            /** Customer Name */
+            customer_name?: string | null;
+            /**
+             * Knowledge Version Id
+             * Format: uuid
+             */
+            knowledge_version_id: string;
+            /** Messages */
+            messages?: components["schemas"]["PreviewMessageIn"][];
+        };
+        /** PreviewMessageIn */
+        PreviewMessageIn: {
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "customer" | "agent";
+            /** Text */
+            text: string;
+        };
+        /** PreviewOut */
+        PreviewOut: {
+            /**
+             * Cost Usd
+             * @description What Bedrock charges for this reply at `model.price`; null when no model was asked or its price is not known.
+             */
+            cost_usd: string | null;
+            /** Ended */
+            ended: boolean;
+            /** Greeting */
+            greeting: string;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Latency Ms */
+            latency_ms: number;
+            /** @description The model that answered: the version's, or the default one if Bedrock refused it. Null when no model was asked (greeting, opt-out, last turn). */
+            model: components["schemas"]["LlmModelOut"] | null;
+            /** Note */
+            note: ("opt_out" | "goodbye" | "fallback" | "max_turns") | null;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Reply */
+            reply: string | null;
         };
         /** RatePlanHistoryOut */
         RatePlanHistoryOut: {
@@ -3028,6 +3312,41 @@ export interface operations {
             };
         };
     };
+    preview_agent_api_v1_admin_businesses__business_id__agent_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     approve_business_api_v1_admin_businesses__business_id__approve_post: {
         parameters: {
             query?: never;
@@ -3260,6 +3579,74 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KnowledgeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    latest_knowledge_import_api_v1_admin_businesses__business_id__knowledge_imports_latest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
                 };
             };
             /** @description Validation Error */
@@ -3635,6 +4022,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KnowledgeOptionsOut"];
+                };
+            };
+        };
+    };
+    get_knowledge_import_api_v1_admin_knowledge_imports__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    use_knowledge_import_api_v1_admin_knowledge_imports__job_id__use_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
