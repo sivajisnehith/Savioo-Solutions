@@ -6,9 +6,10 @@ import { api } from '../../api/client'
 import { errorMessage, isApiError } from '../../api/errors'
 import { ErrorState, PageHeader, Skeleton } from '../../components/ui'
 import { useDelayedFlag } from '../../lib/useDelayedFlag'
-import { callingKey, callQueueKey } from './calling-switch'
+import { callingKey, callQueueKey, testHoursKey } from './calling-switch'
 import { CallingSwitch } from './CallingSwitch'
 import { CallQueueSwitch } from './CallQueueSwitch'
+import { TestHoursCard } from './TestHoursCard'
 
 const LIVE_REFRESH_MS = 10_000 // the counts of live and waiting calls move on their own
 
@@ -23,14 +24,21 @@ export function SystemPage() {
     queryFn: ({ signal }) => api.get('/admin/system/call-queue', { signal }),
     refetchInterval: LIVE_REFRESH_MS,
   })
+  const testHours = useQuery({
+    queryKey: testHoursKey,
+    queryFn: ({ signal }) => api.get('/admin/system/test-hours', { signal }),
+  })
   return (
     <>
       <PageHeader title="System" description="Switches that act on every business at once." />
       <div className="flex flex-col gap-6">
         <Loaded query={calling}>{(state) => <CallingSwitch state={state} />}</Loaded>
-        {/* A server from before this switch answers "not found": then there is none to show. */}
+        {/* A server from before one of these answers "not found": then it is not shown. */}
         {!isApiError(queue.error, 'NOT_FOUND') && (
           <Loaded query={queue}>{(state) => <CallQueueSwitch state={state} />}</Loaded>
+        )}
+        {!isApiError(testHours.error, 'NOT_FOUND') && (
+          <Loaded query={testHours}>{(hours) => <TestHoursCard hours={hours} />}</Loaded>
         )}
       </div>
     </>

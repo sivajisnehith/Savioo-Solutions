@@ -208,6 +208,26 @@ test('a business is onboarded, blocked until ready, then submitted and approved'
   await queueOff.getByRole('button', { name: 'Switch off' }).click()
   await expect(queue.getByText('Off', { exact: true })).toBeVisible()
 
+  // Test hours: our own numbers may be called at night; then off again.
+  const testHours = page.getByRole('region', { name: 'Test hours' })
+  await testHours.getByRole('button', { name: 'Edit test hours' }).click()
+  const edit = page.getByRole('dialog', { name: 'Edit test hours' })
+  await edit.getByRole('checkbox').check()
+  await edit.getByLabel('From').fill('21:00')
+  await edit.getByLabel('To', { exact: true }).fill('02:00')
+  await edit.getByLabel('Test numbers', { exact: true }).fill('98480 22338')
+  await edit.getByLabel('Reason').fill('E2E check of test hours')
+  await shot(page, 'admin-test-hours-dialog')
+  await edit.getByRole('button', { name: 'Save test hours' }).click()
+  await expect(testHours.getByText('21:00 to 02:00 the next day, India time')).toBeVisible()
+  await expect(testHours.getByText('+919848022338')).toBeVisible()
+  await shot(page, 'admin-test-hours-on')
+  await testHours.getByRole('button', { name: 'Edit test hours' }).click()
+  await edit.getByRole('checkbox').uncheck()
+  await edit.getByLabel('Reason').fill('E2E check done')
+  await edit.getByRole('button', { name: 'Save test hours' }).click()
+  await expect(testHours.getByText('Off', { exact: true })).toBeVisible()
+
   // 10 Billing (Phase 4): every business this month, then one business's ledger, where
   // staff add a credit the owner sees.
   await page

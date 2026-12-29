@@ -727,6 +727,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/system/test-hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Test Hours
+         * @description When our own test numbers may be called. Shows full numbers, so not for support.
+         */
+        get: operations["get_test_hours_api_v1_admin_system_test_hours_get"];
+        /**
+         * Set Test Hours
+         * @description Let the given numbers be called at these hours, also outside the businesses' calling
+         *     hours. Every other number keeps them.
+         */
+        put: operations["set_test_hours_api_v1_admin_system_test_hours_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/google/callback": {
         parameters: {
             query?: never;
@@ -1572,7 +1597,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -2096,6 +2121,52 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HoursIn */
+        HoursIn: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * End
+             * @example 22:30
+             */
+            end: string;
+            /** Phones */
+            phones: string[];
+            /**
+             * Reason
+             * @description Kept in the audit log.
+             */
+            reason: string;
+            /**
+             * Start
+             * @example 22:30
+             */
+            start: string;
+        };
+        /** HoursOut */
+        HoursOut: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * End
+             * @description Not included. Earlier than start: past midnight.
+             */
+            end: string;
+            /**
+             * Phones
+             * @description The only numbers these hours apply to.
+             */
+            phones: string[];
+            /**
+             * Start
+             * @description HH:MM, India time.
+             */
+            start: string;
+            /** Updated At */
+            updated_at: string | null;
+            /** Updated By */
+            updated_by: string | null;
         };
         /** ImportIn */
         ImportIn: {
@@ -4498,6 +4569,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CallingSwitchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_test_hours_api_v1_admin_system_test_hours_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoursOut"];
+                };
+            };
+        };
+    };
+    set_test_hours_api_v1_admin_system_test_hours_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HoursIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HoursOut"];
                 };
             };
             /** @description Validation Error */
