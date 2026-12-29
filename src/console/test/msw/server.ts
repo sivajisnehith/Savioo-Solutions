@@ -56,8 +56,9 @@ export const defaultHandlers = [
   http.get(apiUrl('/admin/businesses/:id/knowledge/imports/latest'), () =>
     apiError(404, 'NOT_FOUND', 'This business has no website import.'),
   ),
-  // Owner app: no call going on.
+  // Owner app: no call going on or waiting.
   http.get(apiUrl('/calls/active'), () => HttpResponse.json({ call: null })),
+  http.get(apiUrl('/call-requests'), () => HttpResponse.json({ items: [] })),
   http.get(apiUrl('/calls'), () => HttpResponse.json({ items: [], next_cursor: null })),
 ]
 

@@ -1,6 +1,7 @@
 // Call: an owner rings a customer (Phase 3 F-3), then follows the call on a card until it
 // ends (F-4). A call going on when the page opens (also after a refresh) is shown first.
-import { useEffect, useId, useState } from 'react'
+// When the line is busy the call waits in the queue: WaitingCard, then the call's card.
+import { useCallback, useEffect, useId, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -25,6 +26,8 @@ import { CallCard } from './calls/CallCard'
 import { formatWait, normalizeIndiaMobile } from './calls/call-format'
 import { callKeys } from './calls/call-queries'
 import { refusalOf, type Refusal } from './calls/refusals'
+import { WaitingCalls } from './calls/WaitingCalls'
+import { WaitingCard } from './calls/WaitingCard'
 import { NoBusiness } from './NoBusiness'
 import { activeBusiness } from './owner-session'
 
@@ -50,6 +53,8 @@ function CallArea({ businessName }: { businessName: string }) {
   // The call this page follows: the business's live call when the page opens (also after
   // a refresh), or the one just started here. null: the owner chose to call someone else.
   const [following, setFollowing] = useState<string | null | undefined>(undefined)
+  // The waiting call this page follows, before it has a call id.
+  const [waitingFor, setWaitingFor] = useState<string | null>(null)
   const active = useQuery({
     queryKey: callKeys.active,
     queryFn: ({ signal }) => api.get('/calls/active', { signal }),
@@ -57,15 +62,35 @@ function CallArea({ businessName }: { businessName: string }) {
   })
   const slow = useDelayedFlag(active.isPending && following === undefined)
 
-  const follow = (call: OwnerCall) => {
-    queryClient.setQueryData(callKeys.one(call.call_id), call)
-    setFollowing(call.call_id)
+  const followStarted = (started: CallStarted) => {
+    if (started.call_id) {
+      const call = asLiveCall(started, started.call_id)
+      queryClient.setQueryData(callKeys.one(call.call_id), call)
+      setFollowing(call.call_id)
+    } else if (started.request) {
+      setWaitingFor(started.request.request_id)
+    }
   }
+  const followCalled = useCallback((callId: string) => {
+    setWaitingFor(null)
+    setFollowing(callId)
+  }, [])
   const callAnother = () => {
+    setWaitingFor(null)
     setFollowing(null)
     void queryClient.invalidateQueries({ queryKey: callKeys.all })
   }
 
+  if (waitingFor) {
+    return (
+      <WaitingCard
+        key={waitingFor}
+        requestId={waitingFor}
+        onCalled={followCalled}
+        onCallAnother={callAnother}
+      />
+    )
+  }
   if (following === undefined) {
     if (active.isPending) return slow ? <Skeleton className="h-64 w-full" /> : null
     if (active.isError) {
@@ -82,11 +107,15 @@ function CallArea({ businessName }: { businessName: string }) {
   const callId = following === undefined ? (active.data?.call?.call_id ?? null) : following
   if (callId) return <CallCard key={callId} callId={callId} onCallAnother={callAnother} />
   return (
-    <StartCallForm
-      businessName={businessName}
-      onStarted={follow}
-      onAlreadyActive={(id) => setFollowing(id)}
-    />
+    <>
+      <StartCallForm
+        businessName={businessName}
+        onStarted={followStarted}
+        onAlreadyActive={(id) => setFollowing(id)}
+        onAlreadyWaiting={setWaitingFor}
+      />
+      <WaitingCalls />
+    </>
   )
 }
 
@@ -109,9 +138,9 @@ const schema = z.object({
 type Values = z.infer<typeof schema>
 
 /** The call as GET /calls/active will report it, so the card shows at once. */
-function asLiveCall(started: CallStarted): OwnerCall {
+function asLiveCall(started: CallStarted, callId: string): OwnerCall {
   return {
-    call_id: started.call_id,
+    call_id: callId,
     status: started.status,
     outcome: null,
     source: 'owner',
@@ -128,12 +157,14 @@ function asLiveCall(started: CallStarted): OwnerCall {
 
 type FormProps = {
   businessName: string
-  onStarted: (call: OwnerCall) => void
+  onStarted: (started: CallStarted) => void
   /** CALL_ALREADY_ACTIVE: someone else started one (another phone, or Savioo staff). */
   onAlreadyActive: (callId: string) => void
+  /** CALL_ALREADY_WAITING: this customer is in the queue already. */
+  onAlreadyWaiting: (requestId: string) => void
 }
 
-function StartCallForm({ businessName, onStarted, onAlreadyActive }: FormProps) {
+function StartCallForm({ businessName, onStarted, onAlreadyActive, onAlreadyWaiting }: FormProps) {
   const consentId = useId()
   const [refusal, setRefusal] = useState<Refusal | null>(null)
   // One Idempotency-Key per call the owner means to make: a retry after a lost answer
@@ -177,12 +208,16 @@ function StartCallForm({ businessName, onStarted, onAlreadyActive }: FormProps) 
         onAlreadyActive(why.activeCallId)
         return
       }
+      if (why.waitingRequestId) {
+        onAlreadyWaiting(why.waitingRequestId)
+        return
+      }
       setRefusal(why)
       return
     }
     setIntent(null)
     form.reset()
-    onStarted(asLiveCall(started))
+    onStarted(started)
   })
 
   const consentError = form.formState.errors.consent?.message

@@ -35,6 +35,8 @@ export const KNOWN_CODES = [
   'NUMBER_OPTED_OUT',
   'LINE_BUSY',
   'CALL_ALREADY_ACTIVE',
+  'CALL_ALREADY_WAITING',
+  'TOO_MANY_WAITING',
   'CALL_FAILED',
   // Website import and "Test the agent" (Phase 5).
   'URL_NOT_ALLOWED',

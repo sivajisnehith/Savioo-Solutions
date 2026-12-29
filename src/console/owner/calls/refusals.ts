@@ -12,6 +12,8 @@ export type Refusal = {
   retryAfterSeconds?: number
   /** CALL_ALREADY_ACTIVE: the call that is going on. */
   activeCallId?: string
+  /** CALL_ALREADY_WAITING: the request already in the queue for this customer. */
+  waitingRequestId?: string
 }
 
 type Known = Omit<Refusal, 'text'> & { text?: string }
@@ -30,6 +32,8 @@ const BY_CODE: Partial<Record<ErrorCode, Known>> = {
   BUSINESS_NOT_ACTIVE: { tone: 'warning', title: 'Your business is not active for calls' },
   CALLING_OFF: { tone: 'info', title: 'Calling is paused' },
   CALL_ALREADY_ACTIVE: { tone: 'info', title: 'A call is already going on' },
+  CALL_ALREADY_WAITING: { tone: 'info', title: 'This customer is already in line' },
+  TOO_MANY_WAITING: { tone: 'info', title: 'Too many calls are waiting' },
   NOT_READY: { tone: 'warning', title: 'Your agent is not ready' },
   CALL_FAILED: { tone: 'danger', title: 'The call could not be placed' },
   RATE_LIMITED: { tone: 'info', title: 'Too many calls just now' },
@@ -49,6 +53,9 @@ export function refusalOf(error: unknown): Refusal {
   if (error.code === 'LINE_BUSY') refusal.retryAfterSeconds = error.retryAfterSeconds ?? 60
   if (error.code === 'CALL_ALREADY_ACTIVE' && typeof error.details.call_id === 'string') {
     refusal.activeCallId = error.details.call_id
+  }
+  if (error.code === 'CALL_ALREADY_WAITING' && typeof error.details.request_id === 'string') {
+    refusal.waitingRequestId = error.details.request_id
   }
   return refusal
 }
