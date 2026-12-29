@@ -1,4 +1,4 @@
-// The System page's calling switch (Phase 3 F-6).
+// The System page's switches: calling (Phase 3 F-6) and the call queue.
 import { http, HttpResponse } from 'msw'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -74,5 +74,82 @@ describe('system page', () => {
     await user.type(within(dialog).getByLabelText('Reason'), 'fixed')
     await user.click(within(dialog).getByRole('button', { name: 'Resume calling' }))
     expect(await within(dialog).findByText('You are not allowed to do this.')).toBeInTheDocument()
+  })
+})
+
+describe('call queue switch', () => {
+  function givenQueue(state: { enabled: boolean; waiting_calls: number }) {
+    given()
+    const sent: unknown[] = []
+    server.use(
+      http.get(apiUrl('/admin/system/call-queue'), () =>
+        HttpResponse.json({ ...state, updated_at: null, updated_by: null }),
+      ),
+      http.put(apiUrl('/admin/system/call-queue'), async ({ request }) => {
+        const body = (await request.json()) as { enabled: boolean }
+        sent.push(body)
+        return HttpResponse.json({
+          ...state,
+          enabled: body.enabled,
+          updated_at: '2026-12-29T05:00:00Z',
+          updated_by: 'staff:x',
+        })
+      }),
+    )
+    return sent
+  }
+
+  it('is switched on with a reason, without touching the calling switch', async () => {
+    const user = userEvent.setup()
+    const sent = givenQueue({ enabled: false, waiting_calls: 0 })
+    renderApp('/system')
+    const queue = await screen.findByRole('region', { name: 'Call queue' })
+    expect(within(queue).getByText('Off')).toBeInTheDocument()
+    await user.click(within(queue).getByRole('button', { name: 'Switch on the queue' }))
+    const dialog = await screen.findByRole('alertdialog', {
+      name: 'Switch on the call queue for every business?',
+    })
+    await user.click(within(dialog).getByRole('button', { name: 'Switch on' }))
+    expect(within(dialog).getByText('Say why, in at least 3 characters.')).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText('Reason'), 'first try{Enter}')
+    expect(await screen.findByText('Call queue switched on')).toBeInTheDocument()
+    expect(sent).toEqual([{ enabled: true, reason: 'first try' }])
+    expect(within(queue).getByText('On')).toBeInTheDocument()
+    const calling = screen.getByRole('region', { name: 'Calling' })
+    expect(within(calling).getByRole('button', { name: 'Pause all calling' })).toBeInTheDocument()
+    await expectNoA11yViolations(document.body)
+  })
+
+  it('says that calls already waiting still ring when it is switched off', async () => {
+    const user = userEvent.setup()
+    givenQueue({ enabled: true, waiting_calls: 3 })
+    renderApp('/system')
+    await user.click(await screen.findByRole('button', { name: 'Switch off the queue' }))
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent(
+      'The 3 calls already waiting still ring.',
+    )
+  })
+
+  it('that cannot be loaded leaves the calling switch usable', async () => {
+    given()
+    server.use(
+      http.get(apiUrl('/admin/system/call-queue'), () =>
+        apiError(403, 'FORBIDDEN', 'Not allowed.'),
+      ),
+    )
+    renderApp('/system')
+    expect(await screen.findByText('Not allowed.')).toBeInTheDocument()
+    expect(await screen.findByRole('region', { name: 'Calling' })).toBeInTheDocument()
+  })
+
+  it('is hidden on a server that does not have it yet', async () => {
+    given()
+    server.use(
+      http.get(apiUrl('/admin/system/call-queue'), () => apiError(404, 'NOT_FOUND', 'Not found.')),
+    )
+    renderApp('/system')
+    expect(await screen.findByRole('region', { name: 'Calling' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Call queue' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Not found.')).not.toBeInTheDocument()
   })
 })

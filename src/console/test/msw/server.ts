@@ -50,6 +50,9 @@ export const defaultHandlers = [
   http.get(apiUrl('/admin/system/calling'), () =>
     HttpResponse.json({ enabled: true, live_calls: 0, updated_at: null, updated_by: null }),
   ),
+  http.get(apiUrl('/admin/system/call-queue'), () =>
+    HttpResponse.json({ enabled: false, waiting_calls: 0, updated_at: null, updated_by: null }),
+  ),
   http.get(apiUrl('/admin/rate-plans'), () => HttpResponse.json({ items: [standardPlan] })),
   http.get(apiUrl('/admin/agent-options'), () => HttpResponse.json(agentOptions)),
   // No website import yet (the API answers 404 for a business that never had one).

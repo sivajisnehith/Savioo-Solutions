@@ -18,6 +18,7 @@ export const ACTION_LABELS: Record<AuditAction, string> = {
   'owner.reset_requested': 'Owner asked for a password reset email',
   'owner.password_changed': 'Owner changed their password',
   'system.calling_set': 'Switched calling on or off',
+  'system.call_queue_set': 'Switched the call queue on or off',
   'staff.access_reset': 'Reset staff access',
   'business.create': 'Created a business',
   'business.update': 'Edited a business',
