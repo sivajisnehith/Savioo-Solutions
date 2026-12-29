@@ -6,6 +6,7 @@ import { api } from '../../api/client'
 
 export const callingKey = ['system', 'calling'] as const
 export const callQueueKey = ['system', 'call-queue'] as const
+export const testHoursKey = ['system', 'test-hours'] as const
 const REFRESH_MS = 30_000
 
 export function useCallingSwitch() {

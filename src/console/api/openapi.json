@@ -548,7 +548,8 @@
           "billing.recharge_started",
           "billing.recharge_paid",
           "system.calling_set",
-          "system.call_queue_set"
+          "system.call_queue_set",
+          "system.test_hours_set"
         ],
         "title": "AuditAction",
         "type": "string"
@@ -2236,6 +2237,115 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HoursIn": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "end": {
+            "examples": [
+              "22:30"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "End",
+            "type": "string"
+          },
+          "phones": {
+            "items": {
+              "maxLength": 32,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Phones",
+            "type": "array"
+          },
+          "reason": {
+            "description": "Kept in the audit log.",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          },
+          "start": {
+            "examples": [
+              "22:30"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "start",
+          "end",
+          "phones",
+          "reason"
+        ],
+        "title": "HoursIn",
+        "type": "object"
+      },
+      "HoursOut": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "end": {
+            "description": "Not included. Earlier than start: past midnight.",
+            "title": "End",
+            "type": "string"
+          },
+          "phones": {
+            "description": "The only numbers these hours apply to.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Phones",
+            "type": "array"
+          },
+          "start": {
+            "description": "HH:MM, India time.",
+            "title": "Start",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          }
+        },
+        "required": [
+          "enabled",
+          "start",
+          "end",
+          "phones",
+          "updated_by",
+          "updated_at"
+        ],
+        "title": "HoursOut",
         "type": "object"
       },
       "ImportIn": {
@@ -6958,6 +7068,68 @@
           }
         },
         "summary": "Set Calling",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/system/test-hours": {
+      "get": {
+        "description": "When our own test numbers may be called. Shows full numbers, so not for support.",
+        "operationId": "get_test_hours_api_v1_admin_system_test_hours_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoursOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Test Hours",
+        "tags": [
+          "admin"
+        ]
+      },
+      "put": {
+        "description": "Let the given numbers be called at these hours, also outside the businesses' calling\nhours. Every other number keeps them.",
+        "operationId": "set_test_hours_api_v1_admin_system_test_hours_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HoursIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoursOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Test Hours",
         "tags": [
           "admin"
         ]
