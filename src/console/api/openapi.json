@@ -547,7 +547,8 @@
           "billing.adjustment_added",
           "billing.recharge_started",
           "billing.recharge_paid",
-          "system.calling_set"
+          "system.calling_set",
+          "system.call_queue_set"
         ],
         "title": "AuditAction",
         "type": "string"
@@ -1512,6 +1513,51 @@
         "title": "CallPageOut",
         "type": "object"
       },
+      "CallQueueSwitchOut": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "\"staff:<user id>\", or null: never set.",
+            "title": "Updated By"
+          },
+          "waiting_calls": {
+            "description": "Owners' calls that have not rung yet. Switching off lets them ring.",
+            "title": "Waiting Calls",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "updated_by",
+          "updated_at",
+          "waiting_calls"
+        ],
+        "title": "CallQueueSwitchOut",
+        "type": "object"
+      },
       "CallRequestListOut": {
         "properties": {
           "items": {
@@ -1752,28 +1798,6 @@
           "is_active"
         ],
         "title": "CallerIdOut",
-        "type": "object"
-      },
-      "CallingSwitchIn": {
-        "additionalProperties": false,
-        "properties": {
-          "enabled": {
-            "title": "Enabled",
-            "type": "boolean"
-          },
-          "reason": {
-            "description": "Kept in the audit log.",
-            "maxLength": 200,
-            "minLength": 3,
-            "title": "Reason",
-            "type": "string"
-          }
-        },
-        "required": [
-          "enabled",
-          "reason"
-        ],
-        "title": "CallingSwitchIn",
         "type": "object"
       },
       "CallingSwitchOut": {
@@ -4192,6 +4216,28 @@
           "business_id"
         ],
         "title": "SwitchBusinessIn",
+        "type": "object"
+      },
+      "SwitchIn": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "reason": {
+            "description": "Kept in the audit log.",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "reason"
+        ],
+        "title": "SwitchIn",
         "type": "object"
       },
       "TranscriptLineOut": {
@@ -6793,6 +6839,68 @@
         ]
       }
     },
+    "/api/v1/admin/system/call-queue": {
+      "get": {
+        "description": "Whether owners' calls wait for a free line. Any staff member may look.",
+        "operationId": "get_call_queue_api_v1_admin_system_call_queue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallQueueSwitchOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Call Queue",
+        "tags": [
+          "admin"
+        ]
+      },
+      "put": {
+        "description": "Switch the call queue for owners' calls on or off. On: a busy line means a place in\nthe queue. Off: a busy line is refused (LINE_BUSY); calls already waiting still ring.",
+        "operationId": "set_call_queue_api_v1_admin_system_call_queue_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallQueueSwitchOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Call Queue",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/admin/system/calling": {
       "get": {
         "description": "Whether calls may start, for every business. Any staff member may look.",
@@ -6821,7 +6929,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CallingSwitchIn"
+                "$ref": "#/components/schemas/SwitchIn"
               }
             }
           },

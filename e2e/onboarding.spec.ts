@@ -192,6 +192,22 @@ test('a business is onboarded, blocked until ready, then submitted and approved'
   await resume.getByRole('button', { name: 'Resume calling' }).click()
   await expect(calling.getByText('On', { exact: true })).toBeVisible()
 
+  // The call queue for owners' calls: on, then off again for the journeys that follow.
+  const queue = page.getByRole('region', { name: 'Call queue' })
+  await expect(queue.getByText('Off', { exact: true })).toBeVisible()
+  await queue.getByRole('button', { name: 'Switch on the queue' }).click()
+  const queueOn = page.getByRole('alertdialog', { name: /Switch on the call queue/ })
+  await queueOn.getByLabel('Reason').fill('E2E check of the queue')
+  await shot(page, 'admin-queue-dialog')
+  await queueOn.getByRole('button', { name: 'Switch on' }).click()
+  await expect(queue.getByText('On', { exact: true })).toBeVisible()
+  await shot(page, 'admin-system-queue-on')
+  await queue.getByRole('button', { name: 'Switch off the queue' }).click()
+  const queueOff = page.getByRole('alertdialog', { name: /Switch off the call queue/ })
+  await queueOff.getByLabel('Reason').fill('E2E check done')
+  await queueOff.getByRole('button', { name: 'Switch off' }).click()
+  await expect(queue.getByText('Off', { exact: true })).toBeVisible()
+
   // 10 Billing (Phase 4): every business this month, then one business's ledger, where
   // staff add a credit the owner sees.
   await page

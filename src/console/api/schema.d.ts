@@ -677,6 +677,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/system/call-queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Call Queue
+         * @description Whether owners' calls wait for a free line. Any staff member may look.
+         */
+        get: operations["get_call_queue_api_v1_admin_system_call_queue_get"];
+        /**
+         * Set Call Queue
+         * @description Switch the call queue for owners' calls on or off. On: a busy line means a place in
+         *     the queue. Off: a busy line is refused (LINE_BUSY); calls already waiting still ring.
+         */
+        put: operations["set_call_queue_api_v1_admin_system_call_queue_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/system/calling": {
         parameters: {
             query?: never;
@@ -1547,7 +1572,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -1846,6 +1871,23 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** CallQueueSwitchOut */
+        CallQueueSwitchOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Updated At */
+            updated_at: string | null;
+            /**
+             * Updated By
+             * @description "staff:<user id>", or null: never set.
+             */
+            updated_by: string | null;
+            /**
+             * Waiting Calls
+             * @description Owners' calls that have not rung yet. Switching off lets them ring.
+             */
+            waiting_calls: number;
+        };
         /** CallRequestListOut */
         CallRequestListOut: {
             /** Items */
@@ -1946,16 +1988,6 @@ export interface components {
             label: string;
             /** Phone E164 */
             phone_e164: string;
-        };
-        /** CallingSwitchIn */
-        CallingSwitchIn: {
-            /** Enabled */
-            enabled: boolean;
-            /**
-             * Reason
-             * @description Kept in the audit log.
-             */
-            reason: string;
         };
         /** CallingSwitchOut */
         CallingSwitchOut: {
@@ -2878,6 +2910,16 @@ export interface components {
              * Format: uuid
              */
             business_id: string;
+        };
+        /** SwitchIn */
+        SwitchIn: {
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Reason
+             * @description Kept in the audit log.
+             */
+            reason: string;
         };
         /** TranscriptLineOut */
         TranscriptLineOut: {
@@ -4363,6 +4405,59 @@ export interface operations {
             };
         };
     };
+    get_call_queue_api_v1_admin_system_call_queue_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallQueueSwitchOut"];
+                };
+            };
+        };
+    };
+    set_call_queue_api_v1_admin_system_call_queue_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallQueueSwitchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_calling_api_v1_admin_system_calling_get: {
         parameters: {
             query?: never;
@@ -4392,7 +4487,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CallingSwitchIn"];
+                "application/json": components["schemas"]["SwitchIn"];
             };
         };
         responses: {
