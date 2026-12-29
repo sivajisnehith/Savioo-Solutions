@@ -1512,6 +1512,122 @@
         "title": "CallPageOut",
         "type": "object"
       },
+      "CallRequestListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CallRequestOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "CallRequestListOut",
+        "type": "object"
+      },
+      "CallRequestOut": {
+        "properties": {
+          "call_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set once the status is `called`.",
+            "title": "Call Id"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "expected_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An estimate; null unless waiting.",
+            "title": "Expected Wait Seconds"
+          },
+          "expires_at": {
+            "description": "Not called after this.",
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "phone_masked": {
+            "title": "Phone Masked",
+            "type": "string"
+          },
+          "poll_after_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ask again after this long; null once settled.",
+            "title": "Poll After Ms"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "1: next. Null unless waiting. An estimate.",
+            "title": "Position"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OwnerRequestStatus"
+          }
+        },
+        "required": [
+          "request_id",
+          "status",
+          "customer_name",
+          "phone_masked",
+          "position",
+          "expected_wait_seconds",
+          "call_id",
+          "created_at",
+          "expires_at",
+          "poll_after_ms"
+        ],
+        "title": "CallRequestOut",
+        "type": "object"
+      },
       "CallSource": {
         "description": "Who asked for the call (Phase 3 E11).",
         "enum": [
@@ -1525,8 +1641,16 @@
       "CallStartedOut": {
         "properties": {
           "call_id": {
-            "title": "Call Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null while the call waits in the queue.",
+            "title": "Call Id"
           },
           "created_at": {
             "format": "date-time",
@@ -1557,12 +1681,24 @@
             "title": "Replayed",
             "type": "boolean"
           },
+          "request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallRequestOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when calls go through the queue: follow it at /call-requests/{id}."
+          },
           "status": {
             "$ref": "#/components/schemas/OwnerCallStatus"
           }
         },
         "required": [
           "call_id",
+          "request",
           "status",
           "customer_name",
           "phone_masked",
@@ -3174,6 +3310,18 @@
         ],
         "title": "OwnerOut",
         "type": "object"
+      },
+      "OwnerRequestStatus": {
+        "enum": [
+          "waiting",
+          "starting",
+          "called",
+          "cancelled",
+          "expired",
+          "not_called"
+        ],
+        "title": "OwnerRequestStatus",
+        "type": "string"
       },
       "OwnerSetupIn": {
         "properties": {
@@ -7642,6 +7790,115 @@
         ]
       }
     },
+    "/api/v1/call-requests": {
+      "get": {
+        "description": "The calls you asked for that have not rung yet, next first.",
+        "operationId": "waiting_calls_api_v1_call_requests_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallRequestListOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Waiting Calls",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
+    "/api/v1/call-requests/{request_id}": {
+      "get": {
+        "operationId": "get_call_request_api_v1_call_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallRequestOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Call Request",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
+    "/api/v1/call-requests/{request_id}/cancel": {
+      "post": {
+        "description": "Withdraw a waiting call. Repeating it is harmless; once it is ringing it is too\nlate (INVALID_STATE).",
+        "operationId": "cancel_call_request_api_v1_call_requests__request_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallRequestOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Call Request",
+        "tags": [
+          "calls"
+        ]
+      }
+    },
     "/api/v1/calls": {
       "get": {
         "description": "The business's calls, newest first. Pass `next_cursor` back as `cursor`.",
@@ -7705,7 +7962,7 @@
         ]
       },
       "post": {
-        "description": "Ring a customer now. Refusals each have a code: BUSINESS_NOT_ACTIVE, CALLING_OFF,\nOUTSIDE_WINDOW, DAILY_CAP_REACHED, NUMBER_OPTED_OUT, LINE_BUSY (with\n``retry_after_seconds``), CALL_ALREADY_ACTIVE (with ``call_id``). Sending the same\nIdempotency-Key again returns the same call and dials nobody.",
+        "description": "Ring a customer now. Refusals each have a code: BUSINESS_NOT_ACTIVE, CALLING_OFF,\nOUTSIDE_WINDOW, DAILY_CAP_REACHED, NUMBER_OPTED_OUT, LINE_BUSY (with\n``retry_after_seconds``), CALL_ALREADY_ACTIVE (with ``call_id``). With the call queue\non, a busy line is no refusal: the call waits (``request``), and the last two are\nreplaced by CALL_ALREADY_WAITING (with ``request_id``) and TOO_MANY_WAITING. Sending the same\nIdempotency-Key again returns the same call and dials nobody.",
         "operationId": "start_call_api_v1_calls_post",
         "parameters": [
           {

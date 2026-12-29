@@ -24,6 +24,7 @@
     "validate": "npm run lint && npm run format:check && npm run build && npm run test:console && node scripts/validate-local-tests.mjs",
     "test:console": "vitest run --config vitest.console.config.ts",
     "e2e:console": "playwright test --config playwright.console.config.ts",
+    "e2e:queue": "playwright test --config playwright.queue.config.ts",
     "gen:api": "npm --prefix tools/codegen run gen --silent"
   },
   "type": "module",

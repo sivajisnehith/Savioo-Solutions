@@ -1101,6 +1101,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/call-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Waiting Calls
+         * @description The calls you asked for that have not rung yet, next first.
+         */
+        get: operations["waiting_calls_api_v1_call_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/call-requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Call Request */
+        get: operations["get_call_request_api_v1_call_requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/call-requests/{request_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel Call Request
+         * @description Withdraw a waiting call. Repeating it is harmless; once it is ringing it is too
+         *     late (INVALID_STATE).
+         */
+        post: operations["cancel_call_request_api_v1_call_requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calls": {
         parameters: {
             query?: never;
@@ -1118,7 +1176,9 @@ export interface paths {
          * Start Call
          * @description Ring a customer now. Refusals each have a code: BUSINESS_NOT_ACTIVE, CALLING_OFF,
          *     OUTSIDE_WINDOW, DAILY_CAP_REACHED, NUMBER_OPTED_OUT, LINE_BUSY (with
-         *     ``retry_after_seconds``), CALL_ALREADY_ACTIVE (with ``call_id``). Sending the same
+         *     ``retry_after_seconds``), CALL_ALREADY_ACTIVE (with ``call_id``). With the call queue
+         *     on, a busy line is no refusal: the call waits (``request``), and the last two are
+         *     replaced by CALL_ALREADY_WAITING (with ``request_id``) and TOO_MANY_WAITING. Sending the same
          *     Idempotency-Key again returns the same call and dials nobody.
          */
         post: operations["start_call_api_v1_calls_post"];
@@ -1786,6 +1846,55 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** CallRequestListOut */
+        CallRequestListOut: {
+            /** Items */
+            items: components["schemas"]["CallRequestOut"][];
+        };
+        /** CallRequestOut */
+        CallRequestOut: {
+            /**
+             * Call Id
+             * @description Set once the status is `called`.
+             */
+            call_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Name */
+            customer_name: string | null;
+            /**
+             * Expected Wait Seconds
+             * @description An estimate; null unless waiting.
+             */
+            expected_wait_seconds: number | null;
+            /**
+             * Expires At
+             * Format: date-time
+             * @description Not called after this.
+             */
+            expires_at: string;
+            /** Phone Masked */
+            phone_masked: string;
+            /**
+             * Poll After Ms
+             * @description Ask again after this long; null once settled.
+             */
+            poll_after_ms: number | null;
+            /**
+             * Position
+             * @description 1: next. Null unless waiting. An estimate.
+             */
+            position: number | null;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            status: components["schemas"]["OwnerRequestStatus"];
+        };
         /**
          * CallSource
          * @description Who asked for the call (Phase 3 E11).
@@ -1794,8 +1903,11 @@ export interface components {
         CallSource: "owner" | "lead_form" | "operator";
         /** CallStartedOut */
         CallStartedOut: {
-            /** Call Id */
-            call_id: string;
+            /**
+             * Call Id
+             * @description Null while the call waits in the queue.
+             */
+            call_id: string | null;
             /**
              * Created At
              * Format: date-time
@@ -1812,6 +1924,8 @@ export interface components {
              * @description True: this Idempotency-Key had already started it.
              */
             replayed: boolean;
+            /** @description Set when calls go through the queue: follow it at /call-requests/{id}. */
+            request: components["schemas"]["CallRequestOut"] | null;
             status: components["schemas"]["OwnerCallStatus"];
         };
         /** CallerIdListOut */
@@ -2383,6 +2497,11 @@ export interface components {
              */
             user_id: string;
         };
+        /**
+         * OwnerRequestStatus
+         * @enum {string}
+         */
+        OwnerRequestStatus: "waiting" | "starting" | "called" | "cancelled" | "expired" | "not_called";
         /** OwnerSetupIn */
         OwnerSetupIn: {
             /** Password */
@@ -4931,6 +5050,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsagePageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    waiting_calls_api_v1_call_requests_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallRequestListOut"];
+                };
+            };
+        };
+    };
+    get_call_request_api_v1_call_requests__request_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_call_request_api_v1_call_requests__request_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CallRequestOut"];
                 };
             };
             /** @description Validation Error */
