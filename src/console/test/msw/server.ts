@@ -64,6 +64,24 @@ export const defaultHandlers = [
     }),
   ),
   http.get(apiUrl('/admin/rate-plans'), () => HttpResponse.json({ items: [standardPlan] })),
+  http.get(apiUrl('/admin/businesses/:id/prices'), () =>
+    HttpResponse.json({
+      rate_paise_per_minute: 1000,
+      pulse_seconds: 60,
+      source: 'plan',
+      items: [],
+    }),
+  ),
+  http.get(apiUrl('/admin/provider-costs'), () => HttpResponse.json({ items: [] })),
+  http.get(apiUrl('/admin/profit'), () =>
+    HttpResponse.json({
+      month: '2026-12',
+      items: [],
+      total_income_paise: 0,
+      total_cost_paise: 0,
+      total_left_paise: 0,
+    }),
+  ),
   http.get(apiUrl('/admin/agent-options'), () => HttpResponse.json(agentOptions)),
   // No website import yet (the API answers 404 for a business that never had one).
   http.get(apiUrl('/admin/businesses/:id/knowledge/imports/latest'), () =>

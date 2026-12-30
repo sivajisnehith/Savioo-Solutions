@@ -40,6 +40,8 @@ export const ACTION_LABELS: Record<AuditAction, string> = {
   'knowledge.import_finish': 'A website import finished',
   'billing.rate_plan_assign': 'Changed the rate plan',
   'billing.rate_plan_created': 'Created a rate plan',
+  'billing.price_set': 'Changed a call price',
+  'billing.provider_cost_added': 'Added a provider cost',
   'billing.adjustment_added': 'Corrected a balance',
   'billing.recharge_started': 'Started a recharge',
   'billing.recharge_paid': 'Recharge paid',

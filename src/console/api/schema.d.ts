@@ -413,6 +413,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/businesses/{business_id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Business Prices
+         * @description What this business pays a minute, and every price set for it alone.
+         */
+        get: operations["business_prices_api_v1_admin_businesses__business_id__prices_get"];
+        put?: never;
+        /**
+         * Set Business Price
+         * @description Set this business's own price; its owners are emailed. A price below cost is refused
+         *     (409 PRICE_BELOW_COST) unless `accept_below_cost` is true.
+         */
+        post: operations["set_business_price_api_v1_admin_businesses__business_id__prices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/businesses/{business_id}/prices/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Business Price
+         * @description What a price would leave on an average call. Changes nothing.
+         */
+        post: operations["preview_business_price_api_v1_admin_businesses__business_id__prices_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/businesses/{business_id}/rate-plan": {
         parameters: {
             query?: never;
@@ -655,6 +700,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/profit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profit */
+        get: operations["profit_api_v1_admin_profit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/profit.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profit Csv */
+        get: operations["profit_csv_api_v1_admin_profit_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/provider-costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Provider Costs */
+        get: operations["provider_costs_api_v1_admin_provider_costs_get"];
+        put?: never;
+        /**
+         * Add Provider Cost
+         * @description A new cost from a moment on (a past one corrects the estimate). Nothing is edited.
+         */
+        post: operations["add_provider_cost_api_v1_admin_provider_costs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/rate-plans": {
         parameters: {
             query?: never;
@@ -671,6 +771,51 @@ export interface paths {
          *     existing plan (200); the same name with other terms is refused (409).
          */
         post: operations["create_rate_plan_api_v1_admin_rate_plans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rate-plans/{rate_plan_id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Plan Prices
+         * @description The plan's price now, and every price it was given after its original one.
+         */
+        get: operations["plan_prices_api_v1_admin_rate_plans__rate_plan_id__prices_get"];
+        put?: never;
+        /**
+         * Set Plan Price
+         * @description Change the plan's price for every business on it without a price of its own; their
+         *     owners are emailed. Below cost: as for a business.
+         */
+        post: operations["set_plan_price_api_v1_admin_rate_plans__rate_plan_id__prices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rate-plans/{rate_plan_id}/prices/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Plan Price
+         * @description What a price would leave on an average call. Changes nothing.
+         */
+        post: operations["preview_plan_price_api_v1_admin_rate_plans__rate_plan_id__prices_preview_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1597,7 +1742,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.price_set" | "billing.provider_cost_added" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -1864,6 +2009,68 @@ export interface components {
             /** Website Url */
             website_url?: string | null;
         };
+        /** BusinessPreviewIn */
+        BusinessPreviewIn: {
+            /** Rate Paise Per Minute */
+            rate_paise_per_minute: number | null;
+        };
+        /** BusinessPriceIn */
+        BusinessPriceIn: {
+            /**
+             * Accept Below Cost
+             * @default false
+             */
+            accept_below_cost?: boolean;
+            /**
+             * Ends At
+             * @description For an offer; the price before it applies again afterwards.
+             */
+            ends_at?: string | null;
+            /**
+             * Rate Paise Per Minute
+             * @description null: back to the plan's price.
+             */
+            rate_paise_per_minute: number | null;
+            /**
+             * Reason
+             * @description For staff; the owner's email leaves it out.
+             */
+            reason: string;
+            /**
+             * Starts At
+             * @description Default: now.
+             */
+            starts_at?: string | null;
+        };
+        /** BusinessProfitOut */
+        BusinessProfitOut: {
+            /** Ai Paise */
+            ai_paise: number;
+            /**
+             * Business Id
+             * Format: uuid
+             */
+            business_id: string;
+            /**
+             * Calls
+             * @description Answered calls.
+             */
+            calls: number;
+            /** Display Name */
+            display_name: string;
+            /** Income Paise */
+            income_paise: number;
+            /** Left Paise */
+            left_paise: number;
+            /** Missing Costs */
+            missing_costs: string[];
+            /** Phone Paise */
+            phone_paise: number;
+            /** Speech Paise */
+            speech_paise: number;
+            /** Talk Seconds */
+            talk_seconds: number;
+        };
         /** BusinessRefOut */
         BusinessRefOut: {
             /** Code */
@@ -2052,6 +2259,11 @@ export interface components {
             /** Token */
             token: string;
         };
+        /**
+         * CostItem
+         * @enum {string}
+         */
+        CostItem: "phone_minute" | "stt_minute" | "tts_1000_characters" | "llm_input_million" | "llm_output_million";
         /** DraftCreateIn */
         DraftCreateIn: {
             /** Agent Name */
@@ -2660,6 +2872,36 @@ export interface components {
              */
             second_factor_required: boolean;
         };
+        /** PlanPreviewIn */
+        PlanPreviewIn: {
+            /** Rate Paise Per Minute */
+            rate_paise_per_minute: number;
+        };
+        /** PlanPriceIn */
+        PlanPriceIn: {
+            /**
+             * Accept Below Cost
+             * @default false
+             */
+            accept_below_cost?: boolean;
+            /**
+             * Ends At
+             * @description For an offer; the price before it applies again afterwards.
+             */
+            ends_at?: string | null;
+            /** Rate Paise Per Minute */
+            rate_paise_per_minute: number;
+            /**
+             * Reason
+             * @description For staff; the owner's email leaves it out.
+             */
+            reason: string;
+            /**
+             * Starts At
+             * @description Default: now.
+             */
+            starts_at?: string | null;
+        };
         /** PreviewIn */
         PreviewIn: {
             /**
@@ -2710,6 +2952,143 @@ export interface components {
             output_tokens: number;
             /** Reply */
             reply: string | null;
+        };
+        /**
+         * PriceEffectOut
+         * @description An estimate on the average answered call of the last 90 days, before fixed costs.
+         */
+        PriceEffectOut: {
+            /** Average Seconds */
+            average_seconds: number | null;
+            /** Below Cost */
+            below_cost: boolean;
+            /** Calls Measured */
+            calls_measured: number;
+            /** Cost Paise */
+            cost_paise: number | null;
+            /** Income Paise */
+            income_paise: number | null;
+            /** Left Paise */
+            left_paise: number | null;
+            /**
+             * Missing Costs
+             * @description Used but of unknown cost: cost is too low.
+             */
+            missing_costs: string[];
+            /** Rate Paise Per Minute */
+            rate_paise_per_minute: number;
+        };
+        /** PriceListOut */
+        PriceListOut: {
+            /**
+             * Items
+             * @description Latest start first, future prices included.
+             */
+            items: components["schemas"]["PriceOut"][];
+            /** Pulse Seconds */
+            pulse_seconds: number;
+            /**
+             * Rate Paise Per Minute
+             * @description What is paid now.
+             */
+            rate_paise_per_minute: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "business" | "plan";
+        };
+        /** PriceOut */
+        PriceOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /** Ends At */
+            ends_at: string | null;
+            /** Id */
+            id: number;
+            /**
+             * Rate Paise Per Minute
+             * @description null: back to the plan's price.
+             */
+            rate_paise_per_minute: number | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+        };
+        /**
+         * ProfitOut
+         * @description An estimate; the providers' invoices are the truth. Not included: channel rent,
+         *     servers, unanswered calls, and corrections made by staff.
+         */
+        ProfitOut: {
+            /** Items */
+            items: components["schemas"]["BusinessProfitOut"][];
+            /** Month */
+            month: string;
+            /** Total Cost Paise */
+            total_cost_paise: number;
+            /** Total Income Paise */
+            total_income_paise: number;
+            /** Total Left Paise */
+            total_left_paise: number;
+        };
+        /** ProviderCostIn */
+        ProviderCostIn: {
+            /** Amount Paise */
+            amount_paise: number;
+            item: components["schemas"]["CostItem"];
+            /**
+             * Model
+             * @description Needed for speech and AI costs, empty for the others.
+             * @default
+             */
+            model?: string;
+            /**
+             * Source
+             * @description Where the figure comes from.
+             */
+            source: string;
+            /**
+             * Starts At
+             * @description Default: now.
+             */
+            starts_at?: string | null;
+        };
+        /** ProviderCostListOut */
+        ProviderCostListOut: {
+            /** Items */
+            items: components["schemas"]["ProviderCostOut"][];
+        };
+        /** ProviderCostOut */
+        ProviderCostOut: {
+            /** Amount Paise */
+            amount_paise: number;
+            /** Created By */
+            created_by: string | null;
+            /** Id */
+            id: number;
+            item: components["schemas"]["CostItem"];
+            /** Model */
+            model: string;
+            /** Source */
+            source: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
         };
         /** RatePlanHistoryOut */
         RatePlanHistoryOut: {
@@ -3989,6 +4368,109 @@ export interface operations {
             };
         };
     };
+    business_prices_api_v1_admin_businesses__business_id__prices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_business_price_api_v1_admin_businesses__business_id__prices_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BusinessPriceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_business_price_api_v1_admin_businesses__business_id__prices_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BusinessPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceEffectOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_business_rate_plan_api_v1_admin_businesses__business_id__rate_plan_get: {
         parameters: {
             query?: never;
@@ -4423,6 +4905,125 @@ export interface operations {
             };
         };
     };
+    profit_api_v1_admin_profit_get: {
+        parameters: {
+            query: {
+                /** @description e.g. 2026-12 */
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfitOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    profit_csv_api_v1_admin_profit_csv_get: {
+        parameters: {
+            query: {
+                /** @description e.g. 2026-12 */
+                month: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One row per business. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    provider_costs_api_v1_admin_provider_costs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderCostListOut"];
+                };
+            };
+        };
+    };
+    add_provider_cost_api_v1_admin_provider_costs_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProviderCostIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProviderCostOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_rate_plans_api_v1_admin_rate_plans_get: {
         parameters: {
             query?: never;
@@ -4463,6 +5064,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RatePlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    plan_prices_api_v1_admin_rate_plans__rate_plan_id__prices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rate_plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_plan_price_api_v1_admin_rate_plans__rate_plan_id__prices_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                rate_plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanPriceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_plan_price_api_v1_admin_rate_plans__rate_plan_id__prices_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rate_plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceEffectOut"];
                 };
             };
             /** @description Validation Error */
