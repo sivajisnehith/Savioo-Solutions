@@ -1,3 +1,4 @@
+// How It Works is a section of the home view. The others are views of their own.
 export const pages = [
   { id: "how-it-works", label: "How It Works" },
   { id: "voices", label: "Voices" },

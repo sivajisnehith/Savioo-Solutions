@@ -78,13 +78,6 @@
 .flat .sheet:nth-of-type(even) {
   display: none;
 } /* small screens: the two call records sit below the phone */
-.flat .stack article {
-  position: relative;
-  top: 0;
-  min-height: 0;
-  transform: none;
-  background: var(--soft);
-}
 .flat .spark {
   display: none;
 }

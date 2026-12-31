@@ -1,5 +1,5 @@
 import { all, find } from "./dom.ts";
-import { enterView, flat, reduced, watchViewport } from "../motion/frames.ts";
+import { enterView, reduced, watchViewport } from "../motion/frames.ts";
 /** One continuous gradient across separately animated letters. */
 function alignGradients(view: HTMLElement) {
   for (const el of all(".gsplit", view)) {
@@ -33,12 +33,23 @@ const near = new IntersectionObserver((entries) => {
 const views = all(".view");
 let current: HTMLElement | undefined;
 let leaving = 0;
+// Mark a section’s link while the middle of the screen is inside that section.
+const passing = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries)
+      for (const link of all('.topics a[href="#' + target.id + '"]'))
+        if (isIntersecting) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+  },
+  { rootMargin: "-50% 0px" },
+);
 
 function highlight(view: HTMLElement) {
   const bar = find(".topics");
   for (const link of all("a", bar)) {
     if (link.getAttribute("href") !== "#" + view.id) {
-      link.removeAttribute("aria-current");
+      if (link.getAttribute("aria-current") === "page")
+        link.removeAttribute("aria-current");
       continue;
     }
     link.setAttribute("aria-current", "page");
@@ -63,7 +74,6 @@ function show(view: HTMLElement) {
     if (reduced) el.classList.add("in");
     else (el.hasAttribute("data-inview") ? half : seen).observe(el);
   }
-  if (flat) all(".stack article").forEach((el) => el.classList.add("in"));
   enterView(view);
   const anchor = document.getElementById(location.hash.slice(1));
   const target = anchor && view.contains(anchor) ? anchor : view;
@@ -79,8 +89,10 @@ function route() {
   clearTimeout(leaving);
   highlight(view);
   if (!current || current === view || reduced) {
-    if (current === view) current.classList.remove("leaving");
-    else show(view);
+    if (current === view) {
+      current.classList.remove("leaving");
+      if (!location.hash) scrollTo(0, 0);
+    } else show(view);
     return;
   }
   current.classList.add("leaving");
@@ -99,6 +111,10 @@ export function navigate() {
   history.scrollRestoration = "manual";
   all(".grad").forEach((el) => near.observe(el));
   all(".skip").forEach((el) => el.addEventListener("click", handleAnchor));
+  passing.observe(find("#how-it-works"));
+  all('#home a[href="#how-it-works"]').forEach((el) =>
+    el.addEventListener("click", handleAnchor),
+  );
   addEventListener("hashchange", route);
   watchViewport(() => {
     if (current) {

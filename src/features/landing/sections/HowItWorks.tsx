@@ -88,44 +88,47 @@ function LanguageStrip() {
 
 export function HowItWorks() {
   return (
-    <>
-      <section className="how-hero">
-        <h1 className="display gsplit">
-          <Letters text="How It Works" />
-        </h1>
-        <LanguageStrip />
-      </section>
-      <section className="growth">
-        <h2 className="display grad reveal">
+    <section id="how-it-works" tabIndex={-1} aria-labelledby="how-title">
+      <div className="how-split">
+        <header className="how-hero" data-inview="">
+          <h2 className="display gsplit" id="how-title">
+            <Letters text="How It Works" />
+          </h2>
+          <LanguageStrip />
+        </header>
+        <div className="stack">
+          {steps.map(({ icon, title, items }, index) => (
+            <article style={sequence(index)} key={title}>
+              <i className="dim" />
+              <div>
+                <DotIcon name={icon} />
+                <h3>
+                  <i>0{index + 1}</i> {title}
+                </h3>
+              </div>
+              <ol className="num" style={sequence(index + 1)}>
+                {items.map((item) =>
+                  typeof item === "string" ? (
+                    <li key={item}>{item}</li>
+                  ) : (
+                    <li key={item.speaker}>
+                      <b>{item.speaker}:</b>{" "}
+                      <span lang="te">“{item.quote}”</span>
+                    </li>
+                  ),
+                )}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div className="growth">
+        <p className="display grad reveal">
           You grow
           <br />
           the business.
-        </h2>
-      </section>
-      <section className="stack wrap">
-        {steps.map(({ icon, title, items }, index) => (
-          <article style={sequence(index)} key={title}>
-            <i className="dim" />
-            <div>
-              <DotIcon name={icon} />
-              <h2>
-                <i>0{index + 1}</i> {title}
-              </h2>
-            </div>
-            <ol className="num" style={sequence(index + 1)}>
-              {items.map((item) =>
-                typeof item === "string" ? (
-                  <li key={item}>{item}</li>
-                ) : (
-                  <li key={item.speaker}>
-                    <b>{item.speaker}:</b> <span lang="te">“{item.quote}”</span>
-                  </li>
-                ),
-              )}
-            </ol>
-          </article>
-        ))}
-      </section>
-    </>
+        </p>
+      </div>
+    </section>
   );
 }

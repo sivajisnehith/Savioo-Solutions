@@ -2,6 +2,7 @@ import { HeroChat } from "../components/HeroChat.tsx";
 import { DotIcon } from "../components/DotIcon.tsx";
 import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
+import { HowItWorks } from "./HowItWorks.tsx";
 
 function SampleLabel() {
   return (
@@ -66,6 +67,7 @@ export function Hero() {
     <>
       <Introduction />
       <Purpose />
+      <HowItWorks />
       <section className="section soft">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>
@@ -73,11 +75,6 @@ export function Hero() {
             See it, hear it. <span>From a filled form to a finished call.</span>
           </h2>
           <div className="cards">
-            <a className="card reveal" href="#how-it-works">
-              <DotIcon name="bars" />
-              <h3>How It Works</h3>
-              <p>What happens before, during and after each call.</p>
-            </a>
             <a className="card reveal" href="#voices">
               <DotIcon name="wave" />
               <h3>Voices</h3>
@@ -87,6 +84,11 @@ export function Hero() {
               <DotIcon name="target" />
               <h3>Pricing</h3>
               <p>Pay by the minute, and only when someone answers.</p>
+            </a>
+            <a className="card reveal" href="#promises">
+              <DotIcon name="check" />
+              <h3>Our Promises</h3>
+              <p>When we call, when we stop, and what we never do.</p>
             </a>
           </div>
         </div>

@@ -1,14 +1,12 @@
 @media (max-width: 899px) {
   .stack {
-    padding-bottom: 0;
+    gap: 14px;
   }
   .stack article {
     padding: 22px 20px 10px;
-    gap: 6px;
-    margin-bottom: 14px;
     border-radius: 20px;
   }
-  .stack article > div:first-of-type:not(.dim) {
+  .stack article > div {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -19,7 +17,7 @@
     flex: none;
     margin: 0;
   }
-  .stack h2 {
+  .stack h3 {
     margin: 0;
     font-size: 1.45rem;
   }

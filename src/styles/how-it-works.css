@@ -1,16 +1,17 @@
 .how-hero {
-  height: 62svh;
-  min-height: 27rem;
-  padding-top: calc(var(--nav-h) + 11svh);
+  padding: 5.8rem 0 4rem;
   text-align: center;
 }
-.how-hero h1 {
+.how-hero h2 {
   font-size: min(7.6rem, 9.6vw);
 }
 .how-hero .ch {
   opacity: 0;
   filter: blur(0.913rem);
   animation: chin 0.8s calc(var(--i, 0) * 75ms + 0.1s) forwards;
+}
+.enhanced .how-hero:not(.in) :is(.ch, .langs) {
+  animation-play-state: paused;
 }
 @keyframes chin {
   to {
@@ -20,7 +21,7 @@
 }
 .langs {
   overflow: hidden;
-  margin-top: 4.042rem;
+  margin-top: 2.6rem;
   mask-image: linear-gradient(
     90deg,
     transparent,
@@ -65,26 +66,22 @@
   place-items: center;
   text-align: center;
 }
-.growth h2 {
+.growth p {
   font-size: min(10rem, 16vw);
   padding-bottom: 0.15em;
 }
 .stack {
-  padding-bottom: 2svh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.564rem;
+  width: min(75rem, 100% - 48px);
+  margin-inline: auto;
 }
 .stack article {
-  position: sticky;
-  top: calc(var(--nav-h) + 1.304rem + var(--i, 0) * 0.456rem);
-  min-height: min(76svh, 46.935rem);
-  margin-bottom: 2.868rem;
+  position: relative;
   border-radius: 1.564rem;
   background: var(--soft);
-  will-change: transform;
-  transform-origin: 50% 0;
-  display: grid;
-  grid-template-columns: 43% 1fr;
-  align-items: center;
-  padding: 4.824rem 3.781rem;
+  padding: 2.6rem 2.738rem;
 }
 .stack .dim {
   position: absolute;
@@ -99,13 +96,14 @@
   height: 4.954rem;
   margin-bottom: 1.173rem;
 }
-.stack h2 {
-  font-size: min(2.7rem, 8vw);
+.stack h3 {
+  font-size: min(2.3rem, 8vw);
+  margin-bottom: 2rem;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.stack h2 i {
+.stack h3 i {
   font-style: normal;
   font-weight: 400;
   color: var(--muted);
@@ -136,4 +134,58 @@
 }
 .num b {
   font-weight: 700;
+}
+
+/* The title stays beside the cards until the last one has scrolled past. */
+@media (min-width: 900px) and (min-height: 540px) {
+  .how-split {
+    --card-h: min(66svh, 34rem);
+    --inset: calc((100svh - var(--nav-h) - var(--card-h)) / 2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    width: min(75rem, 100% - 48px);
+    margin-inline: auto;
+  }
+  .how-hero {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h));
+    min-width: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 100%;
+    align-content: center;
+    text-align: left;
+  }
+  .how-hero h2 {
+    font-size: min(7.6rem, 8.6vw);
+  }
+  .stack {
+    width: auto;
+    margin: 0;
+    padding-block: var(--inset);
+  }
+  .stack article {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--card-h);
+  }
+}
+/* Stack the cards only where the longest one fits, so none of its text is cut off. */
+@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .how-split {
+    --card-h: 36.5rem;
+    --step: 0.456rem;
+  }
+  .stack {
+    padding-block: calc(var(--inset) - 2.5 * var(--step));
+  }
+  .stack article {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--inset) + (var(--i, 0) - 2.5) * var(--step));
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
 }
