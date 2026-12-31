@@ -19,6 +19,7 @@ html:not(.enhanced) {
   }
   canvas,
   .play,
+  .voice-picks,
   .scrub,
   button.hero-sample {
     display: none;

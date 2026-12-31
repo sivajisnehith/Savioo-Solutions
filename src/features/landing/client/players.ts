@@ -4,15 +4,19 @@ import { redraw } from "../motion/frames.ts";
 import { heroWave } from "../motion/hero-wave.ts";
 import { waveform } from "../motion/waveform.ts";
 import { heroSample } from "../wave.ts";
+import { heroVoice } from "./hero-voice.ts";
+import { addVoice } from "./voice-demo.ts";
 
 const note = find("#audio-note");
 const hint = note.textContent;
-const error = find(".audio-error");
+const errors = all(".audio-error");
+const report = (message: string) =>
+  errors.forEach((error) => (error.textContent = message));
 let current: HTMLAudioElement | undefined;
 
 async function toggle(audio: HTMLAudioElement, name: string) {
   note.textContent = hint;
-  error.textContent = "";
+  report("");
   if (!audio.paused) {
     audio.pause();
     return;
@@ -27,8 +31,10 @@ async function toggle(audio: HTMLAudioElement, name: string) {
       (cause instanceof DOMException && cause.name === "AbortError")
     )
       return;
-    note.textContent = error.textContent =
+    const message =
       name + "’s recording could not be played. Please try again.";
+    note.textContent = message;
+    report(message);
     current = undefined;
   }
 }
@@ -39,6 +45,10 @@ function setPlayback(button: HTMLElement, playing: boolean, name: string) {
     return;
   }
   button.toggleAttribute("data-playing", playing);
+  if (button.classList.contains("voice-pick")) {
+    find(".sr", button).textContent = playing ? "Pause " : "Play ";
+    return;
+  }
   find("span", button).textContent = playing
     ? "Pause Telugu sample"
     : "Hear a Telugu sample";
@@ -86,7 +96,11 @@ function prepare({ name, file, loud }: (typeof recordings)[number]) {
   });
   show();
   waveform(canvasFor("canvas", card), audio, loud);
-  if (file === heroSample.file) heroWave(audio);
+  if (file === heroSample.file) {
+    heroWave(audio);
+    heroVoice(file, audio);
+  }
+  addVoice(file, audio, duration);
 }
 
 export function enablePlayers() {

@@ -1,0 +1,160 @@
+.voice-demo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 6rem;
+}
+.voice-demo > :first-child {
+  grid-area: 1 / 2;
+  align-self: end;
+}
+.voice-demo .chat-phone {
+  grid-area: 1 / 1 / 3;
+  width: 20.5em;
+}
+.voice-demo .h-split {
+  margin-bottom: 2rem;
+}
+.voice-picks {
+  display: grid;
+  gap: 0.6rem;
+}
+.voice-pick {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  width: 100%;
+  padding: 0.8rem 1.4rem 0.8rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 1.304rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+/* How far the recording has played */
+.voice-pick::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(var(--played, 0));
+  transform-origin: 0 0;
+}
+.voice-pick:hover {
+  background: color-mix(in srgb, var(--card), var(--accent) 7%);
+}
+.voice-pick[aria-current="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--bg), var(--accent) 7%);
+}
+.voice-pick b {
+  display: block;
+  font-size: max(1.2rem, 16px);
+  line-height: 1.3;
+}
+.voice-pick small {
+  color: #5f5e64;
+  font-size: max(0.978rem, 13px);
+}
+.voice-pick > small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.voice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: max(3rem, 40px);
+  height: max(3rem, 40px);
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+}
+.voice-pick[data-playing] .voice-icon {
+  background: var(--accent);
+}
+.voice-icon svg {
+  width: 36%;
+  fill: currentColor;
+}
+.voice-pick:not([data-playing]) .stop,
+.voice-pick[data-playing] .go {
+  display: none;
+}
+.voice-note {
+  grid-area: 2 / 2;
+  margin-top: 1.4rem;
+  font-size: max(0.978rem, 13px);
+  color: var(--muted);
+}
+.voice-note a {
+  color: #5636b3;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.voice-thread [lang] span {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.voice-thread [lang] .said {
+  opacity: 1;
+}
+/* The replay button belongs to the example chat, not to a recording. */
+.hero-chat.live .chat-controls button {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .speaking .voice-thread li {
+    animation: chat-arrive 0.32s ease-out;
+  }
+  .speaking .call-levels rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: call-level 0.9s ease-in-out infinite;
+    &:nth-child(3n) {
+      animation-delay: -0.3s;
+    }
+    &:nth-child(3n + 1) {
+      animation-delay: -0.65s;
+    }
+  }
+}
+@media (max-width: 899px) {
+  .voice-demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .voice-demo > * {
+    grid-area: auto !important;
+  }
+  .voice-demo .chat-phone {
+    width: min(100%, 20.5em);
+  }
+  /* Two columns keep the phone in view while choosing. */
+  .voice-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    scroll-margin-top: 104px;
+  }
+  .voice-note {
+    margin: 0;
+    text-align: center;
+  }
+  .voice-pick {
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 16px;
+  }
+  .voice-pick > small,
+  .voice-pick b + small {
+    display: none;
+  }
+}

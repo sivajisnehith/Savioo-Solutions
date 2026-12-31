@@ -5,13 +5,13 @@ const levels = [
   5, 12, 6, 12, 7, 12, 7, 14, 8, 15, 9, 15, 9, 16, 10, 17, 11, 17,
 ] as const;
 
-export function CallHeader() {
+export function CallHeader({ name = "Savioo" }: { readonly name?: string }) {
   return (
     <div className="call-header">
       <div className="call-avatar">
         <SaviooMark />
       </div>
-      <strong>Savioo</strong>
+      <strong>{name}</strong>
       <p>
         <span className="call-timer" aria-hidden="true">
           0:00

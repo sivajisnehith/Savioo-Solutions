@@ -140,7 +140,7 @@
     opacity: 0.3;
   }
   .robot {
-    padding-top: 20px;
+    padding: 20px 0 64px;
   }
   .robot > svg {
     width: 170px;

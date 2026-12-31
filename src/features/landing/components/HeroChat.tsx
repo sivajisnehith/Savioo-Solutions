@@ -1,7 +1,9 @@
 import { assembly, instalments } from "../example.ts";
-import { restingWave, wavePath } from "../wave.ts";
+import { voiceScripts } from "../scripts.ts";
+import { heroSample, restingWave, wavePath } from "../wave.ts";
 import { CallHeader, CallKeys } from "./LiveCall.tsx";
 import { PhoneFrame } from "./PhoneFrame.tsx";
+import { VoiceThread } from "./VoiceThread.tsx";
 
 function Wave() {
   return (
@@ -43,6 +45,11 @@ function Transcript() {
           ),
         )}
       </ol>
+      <VoiceThread
+        script={voiceScripts[heroSample.file].script}
+        titleId="chat-title"
+        hidden
+      />
     </div>
   );
 }
