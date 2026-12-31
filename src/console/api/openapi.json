@@ -190,7 +190,7 @@
             "type": "integer"
           },
           "system_instructions": {
-            "default": 8000,
+            "default": 4000,
             "title": "System Instructions",
             "type": "integer"
           }
@@ -2704,7 +2704,7 @@
           "system_instructions": {
             "anyOf": [
               {
-                "maxLength": 8000,
+                "maxLength": 4000,
                 "minLength": 1,
                 "type": "string"
               },
@@ -2848,7 +2848,7 @@
           "system_instructions": {
             "anyOf": [
               {
-                "maxLength": 8000,
+                "maxLength": 4000,
                 "minLength": 1,
                 "type": "string"
               },

@@ -174,7 +174,7 @@ export const agentOptions: AgentOptions = {
     agent_name: 60,
     greeting_template: 300,
     closing_text: 200,
-    system_instructions: 8000,
+    system_instructions: 4000,
     max_turns_min: 4,
     max_turns_max: 60,
   },

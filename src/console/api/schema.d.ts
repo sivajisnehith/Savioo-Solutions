@@ -1757,7 +1757,7 @@ export interface components {
             max_turns_min: number;
             /**
              * System Instructions
-             * @default 8000
+             * @default 4000
              */
             system_instructions: number;
         };

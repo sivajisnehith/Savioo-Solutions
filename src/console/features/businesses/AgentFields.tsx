@@ -119,8 +119,9 @@ export function AgentFields({
         label="Instructions"
         hint={
           <>
-            How the agent behaves and what it must not do. The business facts go in the knowledge
-            brief. <Counter value={instructions} max={limits.system_instructions} />
+            What the agent should do on the call, step by step, and what it must never do. How it
+            talks is taken care of. The business facts go in the knowledge brief.{' '}
+            <Counter value={instructions} max={limits.system_instructions} />
           </>
         }
         error={errors.system_instructions?.message}
