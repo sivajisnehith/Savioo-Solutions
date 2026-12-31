@@ -10,6 +10,7 @@ import { formatRupees } from '../../lib/billing'
 import { formatClock, formatDuration, phoneEnding } from './call-format'
 import { CallStatusBadge } from './CallStatusBadge'
 import { useCall, useTranscript } from './call-queries'
+import { SummaryView } from './SummaryView'
 import { TranscriptView } from './TranscriptView'
 
 type Props = { callId: string; onCallAnother: () => void }
@@ -57,7 +58,7 @@ function Card({ call, onCallAnother }: { call: OwnerCall; onCallAnother: () => v
         <div className="flex items-center gap-3">
           {!ended && call.answered_at && <RunningClock since={call.answered_at} />}
           <output aria-label="Call status">
-            <CallStatusBadge call={call} />
+            <CallStatusBadge call={{ status: call.status, outcome: call.outcome }} />
           </output>
         </div>
       </div>
@@ -66,6 +67,12 @@ function Card({ call, onCallAnother }: { call: OwnerCall; onCallAnother: () => v
           Talked for {formatDuration(call.duration_seconds)}.
           {call.charge_paise !== null && ` Cost ${formatRupees(call.charge_paise)}.`}
         </p>
+      )}
+      {call.summary && (
+        <div className="border-t border-border pt-4">
+          <h3 className="mb-3 text-sm font-semibold">Summary</h3>
+          <SummaryView summary={call.summary} />
+        </div>
       )}
       <div className="border-t border-border pt-4">
         <h3 className="mb-3 text-sm font-semibold">What was said</h3>

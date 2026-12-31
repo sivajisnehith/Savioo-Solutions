@@ -195,6 +195,7 @@ export const publishedAgent: AgentProfile = {
   tts_speaker: 'shubh',
   llm_model_id: 'apac.amazon.nova-pro-v1:0',
   max_turns: 20,
+  call_type: 'enquiry',
   created_at: '2026-12-09T06:40:00Z',
   created_by: staffMe.user.id,
   updated_at: '2026-12-09T06:45:00Z',

@@ -91,7 +91,7 @@ export function Hero() {
             <a className="card reveal" href="#pricing">
               <CardIcon icon={IndianRupee} />
               <h3>Pricing</h3>
-              <p>Pay by the minute, and only when someone answers.</p>
+              <p>Pay only for talk time, and only when someone answers.</p>
             </a>
             <a className="card reveal" href="#promises">
               <CardIcon icon={ShieldCheck} />

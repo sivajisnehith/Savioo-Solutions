@@ -18,11 +18,11 @@ function Answered() {
           </div>
           <div>
             <dt>Length</dt>
-            <dd>1 min 10 s</dd>
+            <dd>1 min 3 s</dd>
           </div>
           <div>
             <dt>Counted as</dt>
-            <dd>2 minutes</dd>
+            <dd>1 min 10 s</dd>
           </div>
         </dl>
       </article>

@@ -1,9 +1,9 @@
 // The owner's call history and a call's own page (Phase 3 step F-5).
 import { http, HttpResponse } from 'msw'
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { OwnerCall } from '../api/types'
+import type { CallSummary, OwnerCall } from '../api/types'
 import { ownerMe } from '../test/msw/fixtures'
 import { apiError, apiUrl, server } from '../test/msw/server'
 import { expectNoA11yViolations } from '../test/a11y'
@@ -24,6 +24,7 @@ function call(n: number, extra: Partial<OwnerCall> = {}): OwnerCall {
     ended_at: '2026-12-13T05:03:10Z',
     duration_seconds: 125,
     charge_paise: 3000,
+    summary: null,
     poll_after_ms: null,
     ...extra,
   }
@@ -118,6 +119,98 @@ describe('call history', () => {
         name: 'Calls',
       }),
     ).toHaveAttribute('aria-current', 'page')
+    await expectNoA11yViolations(document.body)
+  })
+
+  const summary: CallSummary = {
+    status: 'ready',
+    call_type: 'promotion',
+    result: 'interested',
+    happened: 'The customer asked about the fee.',
+    next_step: 'Call on Friday 1 January after 5 pm with the fee.',
+    unanswered: ['Is there a free trial?'],
+    promised: ['The team will tell the fee.'],
+    details: [{ key: 'best_time', text: 'after 5 pm' }],
+  }
+
+  function showCall(shown: CallSummary | null) {
+    loggedIn()
+    server.use(
+      http.get(apiUrl('/calls/:id'), () => HttpResponse.json(call(1, { summary: shown }))),
+      http.get(apiUrl('/calls/:id/transcript'), () =>
+        HttpResponse.json({
+          call_id: 'call_1',
+          status: 'ended',
+          complete: true,
+          lines: [],
+          poll_after_ms: null,
+        }),
+      ),
+    )
+    renderOwnerApp('/history/call_1')
+  }
+
+  it('shows the summary above what was said', async () => {
+    showCall(summary)
+    const panel = await screen.findByRole('region', { name: 'Summary' })
+    for (const text of [
+      'Interested',
+      'The customer asked about the fee.',
+      'Call on Friday 1 January after 5 pm with the fee.',
+      'Is there a free trial?',
+      'The team will tell the fee.',
+      'Best time',
+      'after 5 pm',
+    ]) {
+      expect(within(panel).getByText(text)).toBeInTheDocument()
+    }
+    await expectNoA11yViolations(document.body)
+  })
+
+  it('says when there is nothing to do, and leaves out what is empty', async () => {
+    showCall({ ...summary, next_step: null, unanswered: [], promised: [], details: [] })
+    const panel = await screen.findByRole('region', { name: 'Summary' })
+    expect(within(panel).getByText('Nothing to do.')).toBeInTheDocument()
+    expect(within(panel).queryByText('Not answered')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['writing', 'The summary is being written…'],
+    ['failed', 'The summary could not be written. What was said is below.'],
+  ] as const)('explains a summary that is %s', async (status, text) => {
+    showCall({ ...summary, status, result: null, happened: null, next_step: null })
+    expect(await screen.findByText(text)).toBeInTheDocument()
+  })
+
+  it('has no summary part for a call without one', async () => {
+    showCall(null)
+    await findHeading('Call with Customer 1')
+    expect(screen.queryByRole('region', { name: 'Summary' })).not.toBeInTheDocument()
+  })
+
+  it('shows results in the list and can keep only what needs the team', async () => {
+    const user = userEvent.setup()
+    loggedIn()
+    server.use(
+      http.get(apiUrl('/calls'), ({ request }) => {
+        const team = new URL(request.url).searchParams.get('needs_team') === 'true'
+        const done = call(2, { summary: { ...summary, result: 'solved', next_step: null } })
+        return HttpResponse.json({
+          items: team ? [call(1, { summary })] : [call(1, { summary }), done],
+          next_cursor: null,
+        })
+      }),
+    )
+    const { router } = renderOwnerApp('/history')
+    expect(await screen.findByText('Solved')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Needs your team' }))
+    await waitFor(() => expect(screen.queryByText('Solved')).not.toBeInTheDocument())
+    expect(await screen.findByText('Interested')).toBeInTheDocument()
+    expect(router.state.location.search).toBe('?show=needs-team')
+    expect(screen.getByRole('button', { name: 'Needs your team' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     await expectNoA11yViolations(document.body)
   })
 

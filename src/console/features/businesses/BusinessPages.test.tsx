@@ -310,7 +310,7 @@ describe('rate plan part', () => {
     )
     const { router } = renderApp(`/businesses/${ID}/rate-plan`)
     const plan = await screen.findByRole('radio', { name: 'Standard' })
-    expect(plan).toHaveAccessibleDescription('₹10.00 per minute, counted in 60-second steps')
+    expect(plan).toHaveAccessibleDescription('₹10.00 per minute, rounded up to the next 60 seconds')
     await user.click(plan)
     await user.click(screen.getByRole('button', { name: 'Save and continue' }))
     await waitFor(() => expect(currentPath(router)).toBe(`/businesses/${ID}/owner`))

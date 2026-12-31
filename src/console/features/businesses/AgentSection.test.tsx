@@ -93,6 +93,7 @@ describe('agent profile editor', () => {
       tts_speaker: 'priya',
       llm_model_id: 'apac.amazon.nova-pro-v1:0',
       max_turns: 20,
+      call_type: 'enquiry',
     })
     expect(seen[0]!.headers.get('Idempotency-Key')).toMatch(/^[0-9a-f-]{36}$/)
     await expectNoA11yViolations(document.body)

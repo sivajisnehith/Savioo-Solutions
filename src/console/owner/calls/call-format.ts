@@ -118,6 +118,7 @@ export function asLiveCall(started: CallStarted, callId: string): OwnerCall {
     ended_at: null,
     duration_seconds: null,
     charge_paise: null,
+    summary: null,
     poll_after_ms: started.poll_after_ms,
   }
 }

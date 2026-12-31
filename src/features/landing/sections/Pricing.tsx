@@ -47,11 +47,12 @@ function Benefits() {
           You add credit, and calls draw it down as they happen.
         </li>
         <li className="reveal">
-          You pay for minutes on the phone. Unanswered calls cost nothing.
+          You pay for time on the phone, rounded up to the next 10 seconds.
+          Unanswered calls cost nothing.
         </li>
         <li className="reveal">
-          As an example, 500 answered calls of 1 min 10 s count as 1,000
-          minutes, which comes to ₹5,000 to ₹10,000.
+          As an example, 500 answered calls of 1 min 3 s are charged as 1 min 10
+          s each, which comes to about ₹2,920 to ₹5,835.
         </li>
       </ol>
     </>
@@ -129,22 +130,22 @@ function RateTable() {
         </tr>
         <tr>
           <th scope="row">
-            <small>02</small>A Call of 45 Seconds
+            <small>02</small>A Call of 50 Seconds
           </th>
           <td>
-            <b className="price">₹5 to ₹10</b>
+            <b className="price">₹4.17 to ₹8.34</b>
           </td>
-          <td>Counted as 1 minute.</td>
+          <td>Counted as 50 seconds, not a full minute.</td>
         </tr>
         <tr>
           <th scope="row">
-            <small>03</small>A Call of 1 min 10 s
+            <small>03</small>A Call of 1 min 3 s
           </th>
           <td>
-            <b className="price">₹10 to ₹20</b>
+            <b className="price">₹5.84 to ₹11.67</b>
           </td>
           <td>
-            Calls are rounded up to the next minute, so this is 2 minutes.
+            Calls are rounded up to the next 10 seconds, so this is 1 min 10 s.
           </td>
         </tr>
       </tbody>

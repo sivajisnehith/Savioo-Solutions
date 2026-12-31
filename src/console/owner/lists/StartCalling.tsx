@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { errorMessage } from '../../api/errors'
-import type { ContactListDetail, ListEstimate } from '../../api/types'
-import { Alert, Button, Skeleton } from '../../components/ui'
+import type { CallType, ContactListDetail, ListEstimate } from '../../api/types'
+import { Alert, Button, Field, Select, Skeleton } from '../../components/ui'
 import { useCurrentUser } from '../../features/session/current-user'
+import { CALL_TYPE_LABEL, CALL_TYPES } from '../../lib/call-types'
 import { currentMonth, formatRupees } from '../../lib/billing'
 import { useSummary } from '../billing/billing-queries'
 import { activeBusiness } from '../owner-session'
@@ -21,12 +22,16 @@ export function StartCalling({ list }: { list: ContactListDetail }) {
   const [tried, setTried] = useState(false)
   // One key for this visit: a second press finds the calling already started.
   const [key] = useState(() => crypto.randomUUID())
+  const [callType, setCallType] = useState<CallType | ''>('')
   const missing = tried && !agreed
 
   function begin() {
     setTried(true)
     if (!agreed) return
-    start.mutate(key, { onSuccess: (c) => void navigate(`/lists/calling/${c.id}`) })
+    start.mutate(
+      { key, callType: callType || null },
+      { onSuccess: (c) => void navigate(`/lists/calling/${c.id}`) },
+    )
   }
 
   return (
@@ -43,6 +48,25 @@ export function StartCalling({ list }: { list: ContactListDetail }) {
       ) : (
         <Skeleton className="h-24 w-full" />
       )}
+      <Field
+        label="These calls are for"
+        hint="The summary of each call looks for what matters here."
+      >
+        {(control) => (
+          <Select
+            {...control}
+            value={callType}
+            onChange={(e) => setCallType(e.target.value as CallType | '')}
+          >
+            <option value="">What your agent usually calls for</option>
+            {CALL_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {CALL_TYPE_LABEL[type]}
+              </option>
+            ))}
+          </Select>
+        )}
+      </Field>
       <div className="flex flex-col gap-1.5">
         <label className="flex min-h-11 items-start gap-3 sm:min-h-0">
           <input
