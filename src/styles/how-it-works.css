@@ -164,7 +164,13 @@
   .stack article {
     position: sticky;
     top: calc(var(--nav-h) + var(--inset) + (var(--i, 0) - 2.5) * var(--step));
+    /* Paired margins let the fanned edges leave together at the end. */
+    margin-block: calc((var(--i, 0) - 6) * var(--step))
+      calc((5 - var(--i, 0)) * var(--step));
     transform-origin: 50% 0;
     will-change: transform;
+  }
+  .stack article:first-child {
+    margin-top: 0;
   }
 }
