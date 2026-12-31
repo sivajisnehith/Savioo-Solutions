@@ -9,20 +9,15 @@ try {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     const page = await browser.newPage({
+      reducedMotion: "reduce",
       viewport: { width: 1200, height: 630 },
     });
     await page.goto(server.resolvedUrls.local[0]);
+    await page.waitForSelector(".hero-copy.in");
     await page.addStyleTag({
-      content: `
- header nav,footer,section,.intro p,.intro a,#sample,.skip{display:none}
- header.wrap{border:0;height:144px}
- .brand{font-size:60px}
- .brand img{width:56px}
- .hero.wrap{display:block;padding:16px 0}
- h1{font-size:128px}
- `,
+      content:
+        ".nav,.begin{display:none}.hero{height:100vh}.hero-copy p{font-size:1.45rem}",
     });
-    await page.waitForSelector("h1");
     await page.evaluate(() => globalThis.document.fonts.ready);
     await page.screenshot({ path: "public/social.png" });
   } finally {

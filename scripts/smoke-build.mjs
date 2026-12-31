@@ -27,10 +27,16 @@ try {
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Log in" })).toHaveAttribute(
-    "href",
-    "/app/login",
-  );
+  await expect(
+    page.getByRole("link", { name: "Log in / Sign up" }),
+  ).toHaveAttribute("href", "https://voice.savioo.in/app");
+  await page.getByRole("link", { name: "Voices", exact: true }).click();
+  await expect(page.locator("#voices")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(6);
+  await page.getByRole("link", { name: "Get Started", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: /Book a Pilot/ }),
+  ).toHaveAttribute("href", /^mailto:/);
   await page.goto("/admin/login");
   await expect(page.getByLabel("Email")).toBeVisible();
   await page.goto("/app/login");

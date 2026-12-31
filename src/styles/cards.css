@@ -1,0 +1,50 @@
+.section {
+  padding: 5.8rem 0 6.4rem;
+}
+.soft {
+  background: var(--soft);
+  --card: var(--card-on-soft);
+}
+.h-split {
+  font-size: min(3.95rem, 8.6vw);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.17;
+  max-width: 14em;
+  margin: 0.782rem 0 2.7rem;
+}
+.h-split span {
+  color: var(--muted);
+  display: block;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.043rem;
+}
+.card {
+  background: var(--card);
+  border-radius: 1.304rem;
+  padding: 2.216rem 2.347rem 2.738rem;
+}
+.card .dots {
+  width: 4.824rem;
+  height: 4.824rem;
+  margin-bottom: 2.999rem;
+}
+.card h3 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 0.521rem;
+}
+.card p {
+  font-size: max(0.978rem, 12.5px);
+  color: var(--muted);
+}
+.cards > :nth-child(3n + 2) {
+  --d: 1;
+}
+.cards > :nth-child(3n) {
+  --d: 2;
+}

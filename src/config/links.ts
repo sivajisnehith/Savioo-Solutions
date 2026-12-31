@@ -1,5 +1,5 @@
 interface SiteLinks {
-  readonly pilotUrl: string;
+  readonly appUrl: string;
   readonly publicOrigin: string;
 }
 

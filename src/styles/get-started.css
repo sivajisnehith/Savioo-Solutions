@@ -1,0 +1,91 @@
+.page-hero {
+  height: 60svh;
+  min-height: 25rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+  padding-top: 3.911rem;
+}
+.page-hero h1 {
+  font-size: min(4.75rem, 11vw);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.page-hero p:last-of-type {
+  font-size: 1.239rem;
+  color: var(--muted);
+}
+.page-hero > :not(canvas) {
+  opacity: 0;
+  filter: blur(1.043rem);
+  position: relative;
+  animation: chin 0.9s calc(var(--i, 0) * 0.22s + 0.1s) forwards;
+}
+.page-hero canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.refs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.173rem;
+  position: relative;
+  padding-top: 1.304rem;
+}
+.ref {
+  display: flex;
+  gap: 2.086rem;
+  background: var(--card);
+  border-radius: 1.173rem;
+  padding: 2.086rem 2.216rem;
+  transition:
+    background 0.3s,
+    opacity 0.8s,
+    transform 0.8s;
+  min-height: 11.473rem;
+}
+.ref:hover,
+.ref:focus-visible {
+  --muted: #646369;
+  background: color-mix(in srgb, var(--card), var(--accent) 7%);
+}
+.ref .dots {
+  width: 4.824rem;
+  height: 4.824rem;
+  flex: none;
+}
+.ref .eyebrow {
+  font-size: max(0.75rem, 11px);
+}
+.ref h2 {
+  font-size: 1.36rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 3px 0 0.326rem;
+}
+.ref p {
+  font-size: max(0.945rem, 12.5px);
+  color: var(--muted);
+}
+.ref small {
+  display: block;
+  margin-top: 0.782rem;
+  font-size: max(0.75rem, 11px);
+  color: var(--muted);
+}
+.ref:nth-child(even) {
+  --d: 1;
+}
+.page-hero h1 {
+  --i: 1;
+}
+.page-hero p:last-child {
+  --i: 2;
+}

@@ -1,6 +1,6 @@
 # Savioo-Solutions
 
-## Saarthi marketing page
+## Savioo Solutions homepage
 
 Use Node 24.15 or a later Node 24 release and npm 11. From the repository root run
 
@@ -13,11 +13,13 @@ Setup installs the root and lint lockfiles. Run `npm run setup:ci` to include th
 
 ## Architecture
 
-Vite inserts metadata and page markup into the two comment markers in index.html. Native anchors and details elements handle navigation and FAQs. The shell lives in `src/app`, page composition in `src/features/landing`, and the Tailwind CSS 4 entry in `src/styles/index.css`.
+Vite inserts metadata and page markup into the two comment markers in index.html. Native anchors handle navigation between the six views. The shell lives in `src/app`, page composition in `src/features/landing`, and the Tailwind CSS 4 entry in `src/styles/index.css`.
 
 Vite renders the React page at build time. Only the static files in `dist/` belong on a public site. Keep business documents and review artifacts private.
 
-Edit `src/config/site.ts` for the brand, metadata, approved HTTPS pilot URL and production origin. Use an absolute HTTPS origin without a trailing slash. An empty pilot URL keeps both actions linked to the sample transcript. The public landing page runs without a backend connection. Update the preview-specific tests when activating a real destination.
+Edit `src/config/site.ts` for the brand, metadata, enquiry email, HTTPS app URL and production origin. Use an absolute HTTPS origin without a trailing slash. The homepage needs no backend connection.
+
+The static markup supports fragment navigation and native audio playback. A TypeScript module in `src/features/landing/client` enhances the tour with animated transitions, canvas drawings, waveform controls and the login video. It uses no React browser runtime. Media files in `public/savioo` load on demand, with the logo and Telugu font loaded up front.
 
 Run `node scripts/preview-image.mjs` with local Chrome installed after changing the brand or headline, then rebuild. The 1200 × 630 social image is in `public/social.png`.
 
