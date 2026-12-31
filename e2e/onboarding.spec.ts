@@ -15,6 +15,51 @@ async function expectSection(page: Page, name: string) {
   await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
 }
 
+async function expectAccessible(page: Page) {
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()
+  expect(axe.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+}
+
+/** The business's own price, then what providers charge us and the month's estimate. */
+async function priceJourney(page: Page) {
+  await page
+    .getByRole('navigation', { name: 'Business sections' })
+    .getByRole('link', { name: /^Rate plan/ })
+    .click()
+  await expect(page.getByText('₹10 per minute', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Change price' }).click()
+  const dialog = page.getByRole('dialog', { name: `Change the call price for ${NAME}` })
+  await dialog.getByLabel('Price per minute (₹)').fill('8.50')
+  await expect(dialog.getByText(/No answered calls in the last 90 days/)).toBeVisible()
+  await dialog.getByLabel('Reason').fill('Agreed for the first year')
+  await shot(page, 'admin-price-dialog')
+  await expectAccessible(page)
+  await dialog.getByRole('button', { name: 'Save price' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.getByText('₹8.50 per minute', { exact: true })).toBeVisible()
+  await expect(page.getByRole('cell', { name: 'Agreed for the first year' })).toBeVisible()
+  await shot(page, 'admin-price-tab')
+  await expectAccessible(page)
+
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Billing' })
+    .click()
+  await expect(page.getByRole('heading', { name: 'What is left (estimate)' })).toBeVisible()
+  await page.getByRole('button', { name: 'Add a cost' }).click()
+  const cost = page.getByRole('dialog', { name: 'Add a provider cost' })
+  await cost.getByLabel('Cost').selectOption({ label: 'Voice, per 1,000 characters' })
+  await cost.getByLabel('Model').fill('e2e-voice')
+  await cost.getByLabel('Amount (₹)').fill('3.50')
+  await cost.getByLabel('Source').fill('E2E price list')
+  await shot(page, 'admin-cost-dialog')
+  await cost.getByRole('button', { name: 'Add cost' }).click()
+  await expect(cost).toBeHidden()
+  await expect(page.getByRole('cell', { name: 'e2e-voice' })).toBeVisible()
+  await shot(page, 'admin-billing')
+  await expectAccessible(page)
+}
+
 test('a business is onboarded, blocked until ready, then submitted and approved', async ({
   page,
 }) => {
@@ -170,6 +215,8 @@ test('a business is onboarded, blocked until ready, then submitted and approved'
   await expect(access.getByText('Link sent')).toBeVisible()
   await expect(access.getByRole('button', { name: 'Create a new setup link' })).toBeVisible()
   await shot(page, 'admin-owner-tab')
+
+  await priceJourney(page)
 
   // 9 System: pause calling for every business, then resume it, each with a reason.
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'System' }).click()

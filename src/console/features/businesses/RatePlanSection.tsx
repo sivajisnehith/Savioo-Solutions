@@ -8,6 +8,7 @@ import { Button, ErrorState, Skeleton, Table, TBody, Td, Th, THead, Tr } from '.
 import { formatDateTime, formatPaise } from '../../lib/format'
 import { can } from '../../lib/permissions'
 import { useCurrentUser } from '../session/current-user'
+import { CallPricePanel } from '../billing/CallPricePanel'
 import { useBusinessContext } from './business-context'
 import { useAfterSave } from './form-utils'
 import { SaveError } from './forms'
@@ -128,6 +129,8 @@ export function RatePlanSection() {
           </div>
         )}
       </form>
+
+      {current && <CallPricePanel id={business.id} name={business.display_name} />}
 
       {assigned.data.history.length > 0 && (
         <section className="flex flex-col gap-3">

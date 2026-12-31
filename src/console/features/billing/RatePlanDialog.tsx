@@ -1,5 +1,4 @@
-// A new rate plan (Phase 4 B-4). Plans are never edited, so a price change is a new plan;
-// the name is the plan's identity: the same name with the same terms finds the existing
+// A new rate plan (Phase 4 B-4). Its price can change later (PriceDialog); the name is the plan's identity: the same name with the same terms finds the existing
 // plan, with other terms the server refuses it.
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -80,7 +79,7 @@ function RatePlanForm({ onDone }: { onDone: () => void }) {
   return (
     <DialogContent
       title="New rate plan"
-      description="Plans cannot be changed once made. Businesses keep their plan until it is replaced on their Rate plan tab."
+      description="How calls are counted cannot be changed later; the price can. Businesses keep their plan until it is replaced on their Rate plan tab."
     >
       <form noValidate onSubmit={submit} className="flex flex-col gap-4">
         {create.isError && !fieldError && (
