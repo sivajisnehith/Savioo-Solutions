@@ -31,7 +31,7 @@ function Introduction() {
       <div className="hero-inner">
         <div className="hero-copy">
           <h1>
-            Follow up with leads <span>everyday in Telugu.</span>
+            Follow up with leads <span>in everyday Telugu.</span>
           </h1>
           <p>
             Savioo’s AI calls people who opt in and answers their questions
