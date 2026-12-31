@@ -9,5 +9,5 @@ const { default: base } = await import("./playwright.console.config.ts");
 
 export default defineConfig(base, {
   testIgnore: [],
-  testMatch: "**/owner-queue.spec.ts",
+  testMatch: ["**/owner-list.spec.ts", "**/owner-queue.spec.ts"],
 });

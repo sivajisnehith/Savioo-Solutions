@@ -90,6 +90,7 @@ export function formatCallTime(iso: string): string {
 export const SOURCE_LABEL: Record<OwnerCall['source'], string> = {
   owner: 'From this app',
   lead_form: 'From your website form',
+  campaign: 'From a list you uploaded',
   operator: 'A test call by Savioo',
 }
 

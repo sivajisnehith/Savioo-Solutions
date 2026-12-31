@@ -2,7 +2,14 @@
 // they are a bar at the bottom, within reach of a thumb. One <nav> serves both, so
 // assistive tech meets it once.
 import { NavLink, Outlet } from 'react-router'
-import { CircleUser, LayoutDashboard, Phone, Wallet, type LucideIcon } from 'lucide-react'
+import {
+  CircleUser,
+  LayoutDashboard,
+  ListChecks,
+  Phone,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Me } from '../api/types'
 import { CurrentUserContext } from '../features/session/current-user'
 import { cx } from '../lib/cx'
@@ -13,6 +20,7 @@ type Section = { to: string; label: string; icon: LucideIcon; end?: boolean }
 const OWNER_SECTIONS: readonly Section[] = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/history', label: 'Calls', icon: Phone },
+  { to: '/lists', label: 'Lists', icon: ListChecks },
   { to: '/usage', label: 'Usage', icon: Wallet },
   { to: '/account', label: 'Account', icon: CircleUser },
 ]
