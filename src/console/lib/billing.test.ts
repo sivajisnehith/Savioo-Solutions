@@ -21,6 +21,7 @@ const standard = {
   pulse_seconds: 60,
   is_active: true,
 }
+const tenSeconds = { ...standard, pulse_seconds: 10 } // what the Standard plan is now
 const perSecond = { ...standard, pulse_seconds: 1 }
 
 describe('months', () => {
@@ -60,7 +61,8 @@ describe('money', () => {
 
   it('describes plans', () => {
     expect(describeRate(standard)).toBe('₹10 per started minute')
-    expect(describeRate(perSecond)).toBe('₹10 per minute, counted in 1-second steps')
+    expect(describeRate(perSecond)).toBe('₹10 per minute, charged per second')
+    expect(describeRate(tenSeconds)).toBe('₹10 per minute, rounded up to the next 10 seconds')
   })
 
   it('works out minutes and the smallest balance as the server does', () => {
@@ -68,7 +70,9 @@ describe('money', () => {
     expect(minutesAffordable(-500, standard)).toBe(0)
     expect(minutesAffordable(1000, perSecond)).toBe(1)
     expect(minutesAffordable(1000, { ...standard, rate_paise_per_minute: 0 })).toBeNull()
+    expect(minutesAffordable(2500, tenSeconds)).toBe(2)
     expect(minimumBalancePaise(standard)).toBe(1000)
+    expect(minimumBalancePaise(tenSeconds)).toBe(834)
     expect(minimumBalancePaise(perSecond)).toBe(750)
   })
 

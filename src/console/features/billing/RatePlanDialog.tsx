@@ -19,6 +19,7 @@ import { businessKeys } from '../businesses/queries'
 const PULSES = [
   { seconds: 60, label: 'Per started minute' },
   { seconds: 30, label: 'Per started 30 seconds' },
+  { seconds: 10, label: 'Per started 10 seconds' },
   { seconds: 6, label: 'Per started 6 seconds' },
   { seconds: 1, label: 'Per second' },
 ] as const
@@ -42,7 +43,7 @@ type Errors = { name?: string; rate?: string }
 function RatePlanForm({ onDone }: { onDone: () => void }) {
   const [name, setName] = useState('')
   const [rate, setRate] = useState('10')
-  const [pulse, setPulse] = useState<number>(60)
+  const [pulse, setPulse] = useState<number>(10)
   const [errors, setErrors] = useState<Errors>({})
   const queryClient = useQueryClient()
   const toast = useToast()

@@ -52,11 +52,12 @@ export function formatMonth(month: Month): string {
   return monthName.format(new Date(Date.UTC(year, m - 1, 1)))
 }
 
-/** "₹10 per minute" or "₹10 per minute, charged per second". */
+/** "₹10 per started minute" or "₹10 per minute, rounded up to the next 10 seconds". */
 export function describeRate(plan: RatePlan): string {
   const rate = formatRupees(plan.rate_paise_per_minute)
   if (plan.pulse_seconds === 60) return `${rate} per started minute`
-  return `${rate} per minute, counted in ${plan.pulse_seconds}-second steps`
+  if (plan.pulse_seconds === 1) return `${rate} per minute, charged per second`
+  return `${rate} per minute, rounded up to the next ${plan.pulse_seconds} seconds`
 }
 
 const wholeRupees = new Intl.NumberFormat(LOCALE, {
@@ -89,7 +90,7 @@ export function minutesAffordable(balancePaise: number, plan: RatePlan): number 
 // The server's rule (billing.rating): a call needs credit for 30 s plus a 15 s margin.
 const SHORTEST_CALL_SECONDS = 30 + 15
 
-/** The smallest balance that can start a call: ₹10 on the Standard plan. */
+/** The smallest balance that can start a call: ₹8.34 on the Standard plan. */
 export function minimumBalancePaise(plan: RatePlan): number {
   const pulses = Math.ceil(SHORTEST_CALL_SECONDS / plan.pulse_seconds)
   return Math.ceil((pulses * plan.pulse_seconds * plan.rate_paise_per_minute) / 60)

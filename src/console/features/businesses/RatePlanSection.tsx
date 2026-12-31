@@ -15,7 +15,7 @@ import { SaveError } from './forms'
 import { businessKeys } from './queries'
 
 function describePlan(plan: RatePlan): string {
-  return `${formatPaise(plan.rate_paise_per_minute)} per minute, counted in ${plan.pulse_seconds}-second steps`
+  return `${formatPaise(plan.rate_paise_per_minute)} per minute, rounded up to the next ${plan.pulse_seconds} seconds`
 }
 
 export function RatePlanSection() {
