@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Metadata } from "./src/app/Metadata.tsx";
 import { App } from "./src/app/App.tsx";
+import { site } from "./src/config/site.ts";
 
 const consolePages: Connect.NextHandleFunction = (req, _res, next) => {
   const path = (req.url ?? "").split("?")[0] ?? "";
@@ -45,13 +46,20 @@ export default defineConfig({
               "Missing static page insertion point in index.html",
             );
           }
-          return html
+          const page = html
             .replace("<!--meta-->", () =>
               renderToStaticMarkup(createElement(Metadata)),
             )
             .replace("<!--landing-->", () =>
               renderToStaticMarkup(createElement(App)),
             );
+          // Only the dev server has ctx.server: a build keeps the live address.
+          return ctx.server
+            ? page.replaceAll(
+                `href="${site.appUrl}"`,
+                `href="${site.localAppUrl}"`,
+              )
+            : page;
         },
       },
     },

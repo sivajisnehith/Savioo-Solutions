@@ -25,7 +25,7 @@ function SummaryBody({ summary }: { readonly summary: CallSummary }) {
   if (summary.status === 'failed' || summary.result === null) {
     return (
       <p className="text-sm text-text-muted">
-        The summary could not be written. What was said is below.
+        The summary could not be written. Read what was said instead.
       </p>
     )
   }

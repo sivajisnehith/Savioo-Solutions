@@ -2,11 +2,12 @@ import { all } from "./dom.ts";
 import { reduced } from "../motion/frames.ts";
 import { site } from "../../../config/site.ts";
 
+const appUrl = import.meta.env.DEV ? site.localAppUrl : site.appUrl;
 const screen = document.querySelector("dialog.opening");
 let timer = 0;
 function go() {
   if (screen instanceof HTMLDialogElement && screen.open)
-    location.assign(site.appUrl);
+    location.assign(appUrl);
 }
 function leave() {
   if (!screen || screen.classList.contains("out")) return;
@@ -18,7 +19,7 @@ export function enableLogin(pause: () => void) {
   const video = screen?.querySelector("video");
   if (!(screen instanceof HTMLDialogElement) || !video) return;
   for (const link of all("a")) {
-    if (link.getAttribute("href") !== site.appUrl) continue;
+    if (link.getAttribute("href") !== appUrl) continue;
     link.addEventListener("click", (event) => {
       if (
         event.button ||
