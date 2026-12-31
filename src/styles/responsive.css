@@ -1,113 +1,170 @@
-@media (max-width: 420px) {
-  header.wrap {
-    height: auto;
+@media (max-width: 899px) {
+  .topics a span {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  /* phones: logo and button on top, all five pages in a row below */
+  :root {
+    --nav-h: 92px;
+  }
+  .nav .wrap {
     flex-wrap: wrap;
-    gap: 0 12px;
-    padding-top: 12px;
+    align-content: center;
+    gap: 4px 12px;
+    width: 100%;
+    padding-inline: 16px;
   }
-  header nav {
-    flex-basis: 100%;
+  .topics {
+    order: 3;
+    width: 100%;
     justify-content: space-between;
+    gap: 0;
+  }
+  .topics a {
+    font-size: clamp(11px, 3.3vw, 13.5px);
+    padding: 9px clamp(4px, 1.9vw, 10px);
   }
 }
-@media (min-width: theme(--breakpoint-medium)) {
-  .wrap {
-    width: min(86%, var(--container-site));
+@media (max-width: 899px) {
+  html {
+    font-size: 16px;
   }
-  header {
-    height: 96px;
+  .same-t {
+    white-space: normal;
   }
-  nav {
-    font-size: 15px;
+  .cards,
+  .refs,
+  .duo,
+  .panel .wrap,
+  .stack article {
+    grid-template-columns: 1fr;
   }
-  .brand {
-    font-size: 40px;
-    gap: 8px;
+
+  .table thead {
+    display: none;
   }
-  .brand img {
-    width: 36px;
+  .table tr,
+  .table td,
+  .table tbody th {
+    display: block;
+    width: auto;
   }
-  .hero {
-    padding-top: 60px;
-    gap: 44px;
+  .table td {
+    border: 0;
+    padding: 4px 0 10px;
   }
-  .intro p {
-    font-size: 19px;
-    margin: 28px 0 32px;
+  .table tbody th {
+    padding: 22px 0 4px;
   }
-  .paper {
-    padding: 32px;
+  .table td::before {
+    content: attr(data-l);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--faint);
   }
-  .paperHead svg {
-    width: 94px;
+  .prose li {
+    padding-left: 42px;
   }
-  .paperHead h2 {
-    font-size: var(--text-dialogue);
+  .next-row {
+    gap: 18px;
   }
-  .paper li p {
-    font-size: var(--text-dialogue);
+  .ref {
+    padding: 24px;
+    gap: 20px;
   }
-  .paper li,
-  .paper aside {
-    gap: var(--spacing-gutter);
-  }
-  .paper li img,
-  .person {
-    width: 36px;
-    height: 36px;
-  }
-  .paper ol {
-    gap: var(--spacing-block);
-    padding: 28px 0;
-  }
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5%;
-  }
-  .section,
-  .closing {
-    padding: 80px 0;
-  }
-}
-@media (min-width: theme(--breakpoint-wide)) {
-  .hero,
-  .split {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 6%;
-    align-items: center;
-  }
-  .hero {
-    padding: clamp(68px, 6vw, 100px) 0;
-  }
-  h1 {
-    font-size: min(6.22vw, 90px);
-  }
-  .intro p {
-    max-width: 41ch;
-    line-height: 1.55;
-  }
-  .split {
-    align-items: start;
-  }
-  .closing {
-    display: flex;
-    padding-top: 32px;
-  }
-  .closing h2 {
-    font-size: 56px;
-  }
-  #faq details:first-child summary {
-    padding-top: 8px;
+  .ask-box {
+    transform: none;
+    font-size: 17px;
   }
   .section {
-    padding: 96px 0;
+    padding: 56px 0;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
+  .h-split {
+    margin-bottom: 28px;
+    font-size: min(3.2rem, 8.4vw);
   }
-  .action {
-    transition: none;
+  .next {
+    padding-top: 28px;
+  }
+  .foot {
+    padding: 40px 0 28px;
+  }
+  .how-hero {
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--nav-h) + 56px) 0 20px;
+  }
+  .how-hero h1 {
+    font-size: min(7rem, 14vw);
+  }
+  .langs {
+    margin-top: 26px;
+  }
+  .growth {
+    min-height: 0;
+    padding: 56px 0 64px;
+  }
+  .growth h2 {
+    font-size: 14.5vw;
+  }
+  .voices-hero {
+    height: 64svh;
+    min-height: 400px;
+  }
+  .panel {
+    padding: 34px 0 !important;
+  }
+  .panel .wrap {
+    gap: 18px;
+  }
+  .pricing-hero {
+    height: 52svh;
+    min-height: 340px;
+  }
+  .pricing-hero h1 {
+    font-size: 10vw;
+    padding-top: 40px;
+  }
+  .slow {
+    min-height: 0;
+    padding: 70px 0;
+  }
+  .page-hero {
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--nav-h) + 64px) 24px 56px;
+  }
+  .page-hero h1 {
+    font-size: min(4.5rem, 12.5vw);
+  }
+  .page-hero canvas {
+    opacity: 0.3;
+  }
+  .robot {
+    padding-top: 20px;
+  }
+  .robot > svg {
+    width: 170px;
+    margin: 0 auto 32px;
+  }
+  .robot h2 {
+    font-size: min(4rem, 8.9vw);
+    margin-bottom: 34px;
+  }
+  .prose li {
+    padding-bottom: 26px;
+    font-size: 17px;
+  }
+  .ask {
+    height: 170px;
+  }
+  .flat .call-demo .stage,
+  .call-demo .stage {
+    padding: 8px 0 24px;
+  }
+  .flat .phone {
+    zoom: 0.74;
   }
 }

@@ -1,0 +1,31 @@
+/* Fragment links and native audio keep the whole tour usable without the enhancements. */
+html:not(.enhanced) {
+  .view:not(#home, :target, :has(:target)),
+  main:has(.view:not(#home):is(:target, :has(:target))) #home {
+    display: none;
+  }
+  .reveal,
+  .dots g,
+  .voices-hero h1,
+  .w,
+  .slow .ch,
+  .slow .to,
+  .robot h2 .ch {
+    opacity: 1;
+    transform: none;
+  }
+  .gsplit .ch {
+    color: var(--accent);
+    background: none;
+  }
+  canvas,
+  .play,
+  .scrub,
+  button.hero-sample {
+    display: none;
+  }
+}
+.enhanced audio,
+.enhanced a.hero-sample {
+  display: none;
+}

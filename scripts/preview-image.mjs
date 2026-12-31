@@ -9,20 +9,23 @@ try {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     const page = await browser.newPage({
+      reducedMotion: "reduce",
       viewport: { width: 1200, height: 630 },
     });
     await page.goto(server.resolvedUrls.local[0]);
+    await page.waitForSelector("html.enhanced .chat-phone");
     await page.addStyleTag({
       content: `
- header nav,footer,section,.intro p,.intro a,#sample,.skip{display:none}
- header.wrap{border:0;height:144px}
- .brand{font-size:60px}
- .brand img{width:56px}
- .hero.wrap{display:block;padding:16px 0}
- h1{font-size:128px}
- `,
+        * { transition: none !important }
+        .topics, .login, .bar, .hero-actions, .chat-controls { display: none }
+        .nav { top: 55px; background: transparent }
+        .nav .wrap { width: 88vw }
+        .brand img { height: 56px; filter: brightness(0) invert(1) }
+        .hero { min-height: 100vh; padding: 0 }
+        .hero-copy p { margin-bottom: 0 }
+        .chat-phone { zoom: 0.9 }
+      `,
     });
-    await page.waitForSelector("h1");
     await page.evaluate(() => globalThis.document.fonts.ready);
     await page.screenshot({ path: "public/social.png" });
   } finally {

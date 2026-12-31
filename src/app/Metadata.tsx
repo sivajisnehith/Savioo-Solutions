@@ -5,7 +5,7 @@ export function Metadata() {
     <>
       <title>{site.title}</title>
       <meta name="description" content={site.description} />
-      <meta name="theme-color" content="#fbf8f0" />
+      <meta name="theme-color" content="#ffffff" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:title" content={site.title} />
@@ -16,9 +16,7 @@ export function Metadata() {
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content={
-          site.name + " — Follow up by phone. Answer questions on the spot."
-        }
+        content={site.name + " — Follow up with leads everyday in Telugu."}
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={site.title} />
