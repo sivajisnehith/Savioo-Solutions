@@ -18,14 +18,12 @@ html:not(.enhanced) {
     background: none;
   }
   canvas,
-  .play,
   .voice-picks,
-  .scrub,
   button.hero-sample {
     display: none;
   }
 }
-.enhanced audio,
+.enhanced .voice-files,
 .enhanced a.hero-sample {
   display: none;
 }

@@ -19,38 +19,26 @@
   font-size: max(1.25rem, 16px);
   color: #f7f8ff;
 }
-.pilot-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 28px;
-  margin-top: 2.4rem;
-  font-size: 17px;
-  font-weight: 600;
-}
-.pilot-actions a {
-  display: flex;
+.pilot a {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
   min-height: 54px;
-}
-.pilot-actions a:first-child {
+  margin-top: 2.4rem;
   padding: 0 26px;
   border-radius: 60px;
+  font-size: 17px;
+  font-weight: 600;
   color: #0d1b60;
   background: white;
 }
-.pilot-actions a:first-child:hover {
+.pilot a:hover {
   background: #f2f3ff;
 }
-.pilot-actions a:last-child:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.27em;
-}
-.pilot-actions :focus-visible {
+.pilot a:focus-visible {
   outline-color: white;
 }
-.pilot-actions svg {
+.pilot a svg {
   width: 20px;
   height: 20px;
 }

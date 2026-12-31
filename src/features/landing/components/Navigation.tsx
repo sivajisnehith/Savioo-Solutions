@@ -22,9 +22,14 @@ export function Navigation() {
               </a>
             ))}
           </nav>
-          <a className="login" href={site.appUrl}>
-            Log in / Sign up
-          </a>
+          <div className="nav-actions">
+            <a className="nav-button" href="#book-a-pilot">
+              Book a Pilot
+            </a>
+            <a className="nav-button login" href={site.appUrl}>
+              Log in / Sign up
+            </a>
+          </div>
         </div>
         <div className="bar" />
       </header>

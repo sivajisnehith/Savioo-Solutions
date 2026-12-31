@@ -62,9 +62,3 @@
 .duo .num > li:last-child {
   padding-bottom: 0;
 }
-
-.plain h2.c {
-  text-align: center;
-  font-size: min(4.15rem, 9.5vw);
-  margin-bottom: 4.042rem;
-}

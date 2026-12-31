@@ -71,40 +71,6 @@
     transform: scale(0.58);
     transform-origin: 0 0;
   }
-  .voice {
-    display: block;
-    padding: 16px 18px;
-  }
-  .voice h3 {
-    margin: 0;
-  }
-  .scrub {
-    height: 46px;
-    margin-top: 10px;
-  }
-  .more {
-    margin-top: 22px;
-    font-size: 15px;
-  }
-  .refs {
-    gap: 12px;
-    padding-top: 0;
-  }
-  .ref {
-    min-height: 0;
-    padding: 18px;
-    gap: 16px;
-    border-radius: 18px;
-  }
-  .ref .card-icon {
-    --size: 46px;
-  }
-  .ref h2 {
-    font-size: 1.22rem;
-  }
-  .ref p {
-    font-size: 15px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

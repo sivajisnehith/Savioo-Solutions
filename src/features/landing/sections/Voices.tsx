@@ -1,43 +1,24 @@
+import { VoiceDemo } from "../components/VoiceDemo.tsx";
 import { VoiceStory } from "../components/VoiceStory.tsx";
 import { Letters } from "../components/Letters.tsx";
-import { clockText, recordings } from "../recordings.ts";
+import { recordings } from "../recordings.ts";
 
-function VoiceCard({ name, file, loud }: (typeof recordings)[number]) {
+/** Shown only when the enhancement script has not run. */
+function PlainPlayers() {
   return (
-    <article className="card voice reveal">
-      <header>
-        <button
-          type="button"
-          className="play"
-          data-play={file}
-          aria-label={"Play " + name}
-        >
-          <svg viewBox="0 0 14 14" aria-hidden="true">
-            <path className="go" d="M3 0l11 7-11 7z" />
-            <path className="stop" d="M1 0h4v14H1zM9 0h4v14H9z" />
-          </svg>
-        </button>
-        <h3>{name}</h3>
-        <small>{clockText(loud.length / 20)}</small>
-      </header>
-      <div className="scrub">
-        <canvas aria-hidden="true" />
-        <input
-          type="range"
-          min="0"
-          max="100"
-          step="0.5"
-          defaultValue="0"
-          aria-label={"Position in " + name + "’s recording"}
-        />
-      </div>
-      <audio
-        controls
-        preload="none"
-        aria-label={name}
-        src={"/savioo/voices/" + file}
-      />
-    </article>
+    <ul className="wrap voice-files">
+      {recordings.map(({ name, file }) => (
+        <li key={file}>
+          {name}
+          <audio
+            controls
+            preload="none"
+            aria-label={name}
+            src={"/savioo/voices/" + file}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -85,20 +66,16 @@ export function Voices() {
       </section>
       <div className="fall" aria-hidden="true" />
       <VoiceStory />
-      <section className="section plain">
-        <div className="wrap">
-          <h2 className="c reveal" id="recordings" tabIndex={-1}>
+      <section className="section">
+        <VoiceDemo
+          phoneTitleId="voices-phone-title"
+          note="Sample recordings, not customer calls."
+        >
+          <h2 className="h-split reveal" id="recordings" tabIndex={-1}>
             Hear the Voices
           </h2>
-          <div className="cards voices">
-            {recordings.map((recording) => (
-              <VoiceCard key={recording.file} {...recording} />
-            ))}
-          </div>
-          <p className="more reveal" role="status" id="audio-note">
-            Sample recordings, not customer calls.
-          </p>
-        </div>
+        </VoiceDemo>
+        <PlainPlayers />
       </section>
       <FollowUp />
     </>

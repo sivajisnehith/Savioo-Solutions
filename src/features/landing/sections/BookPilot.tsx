@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import { site } from "../../../config/site.ts";
 
 export function BookPilot() {
@@ -6,6 +6,7 @@ export function BookPilot() {
     <section
       className="section"
       id="book-a-pilot"
+      tabIndex={-1}
       aria-labelledby="pilot-title"
     >
       <div className="wrap">
@@ -14,16 +15,10 @@ export function BookPilot() {
             Start with a pilot. <span>One type of enquiry is enough.</span>
           </h2>
           <p>Tell us what you sell and what people keep asking about it.</p>
-          <div className="pilot-actions">
-            <a href={site.pilot}>
-              <CalendarCheck aria-hidden="true" />
-              Book a Pilot
-            </a>
-            <a href="#get-started">
-              What you need
-              <ArrowRight aria-hidden="true" />
-            </a>
-          </div>
+          <a href={site.pilot}>
+            <CalendarCheck aria-hidden="true" />
+            Book a Pilot
+          </a>
         </div>
       </div>
     </section>

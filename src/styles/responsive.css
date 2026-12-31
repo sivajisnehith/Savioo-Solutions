@@ -3,8 +3,8 @@
     display: none;
   }
 }
-@media (max-width: 599px) {
-  /* phones: logo and button on top, all five pages in a row below */
+@media (max-width: 799px) {
+  /* phones and small tablets: logo and buttons on top, all pages in a row below */
   :root {
     --nav-h: 92px;
   }
@@ -26,6 +26,22 @@
     padding: 9px clamp(4px, 1.9vw, 10px);
   }
 }
+@media (max-width: 429px) {
+  .brand img {
+    height: 30px;
+  }
+  .nav .wrap {
+    padding-inline: 12px;
+    column-gap: 6px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .nav-button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
 @media (max-width: 899px) {
   html {
     font-size: 16px;
@@ -34,19 +50,11 @@
     white-space: normal;
   }
   .cards,
-  .refs,
   .duo,
   .panel .wrap {
     grid-template-columns: 1fr;
   }
 
-  .next-row {
-    gap: 18px;
-  }
-  .ref {
-    padding: 24px;
-    gap: 20px;
-  }
   .ask-box {
     transform: none;
     font-size: 17px;
@@ -57,12 +65,6 @@
   .h-split {
     margin-bottom: 28px;
     font-size: min(3.2rem, 8.4vw);
-  }
-  .next {
-    padding-top: 28px;
-  }
-  .foot {
-    padding: 40px 0 28px;
   }
   .how-hero {
     padding: 56px 0 28px;
@@ -101,17 +103,6 @@
   .slow {
     min-height: 0;
     padding: 70px 0;
-  }
-  .page-hero {
-    height: auto;
-    min-height: 0;
-    padding: calc(var(--nav-h) + 64px) 24px 56px;
-  }
-  .page-hero h1 {
-    font-size: min(4.5rem, 12.5vw);
-  }
-  .page-hero canvas {
-    opacity: 0.3;
   }
   .robot {
     padding: 20px 0 64px;
