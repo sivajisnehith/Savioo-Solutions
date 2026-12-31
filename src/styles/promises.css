@@ -64,8 +64,3 @@
     font-size: 15px;
   }
 }
-@media (min-width: 900px) {
-  .cards.pair {
-    grid-template-columns: 1fr 1fr;
-  }
-}

@@ -50,10 +50,7 @@ function FollowUp() {
           <article className="card anim-card reveal">
             <canvas data-toy="rocket" aria-hidden="true"></canvas>
             <h3>Follow Up</h3>
-            <p>
-              Each enquiry from your website form, Google Form, or Facebook and
-              Instagram lead ads gets a call.
-            </p>
+            <p>Each customer you add or upload gets a call.</p>
           </article>
           <article className="card anim-card reveal">
             <canvas data-toy="watch" aria-hidden="true"></canvas>

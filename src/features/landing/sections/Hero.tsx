@@ -1,14 +1,9 @@
-import {
-  AudioLines,
-  BadgeCheck,
-  CalendarCheck,
-  MessagesSquare,
-  PhoneCall,
-} from "lucide-react";
+import { BadgeCheck, MessagesSquare, PhoneCall } from "lucide-react";
 import { HeroChat } from "../components/HeroChat.tsx";
 import { CardIcon } from "../components/CardIcon.tsx";
 import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
+import { BookPilot } from "./BookPilot.tsx";
 import { Faq } from "./Faq.tsx";
 import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
@@ -85,26 +80,7 @@ export function Hero() {
       <Pricing />
       <Promises />
       <Faq />
-      <section className="section soft">
-        <div className="wrap">
-          <p className="eyebrow grad-s reveal">Take the tour</p>
-          <h2 className="h-split reveal">
-            See it, hear it. <span>From a filled form to a finished call.</span>
-          </h2>
-          <div className="cards pair">
-            <a className="card reveal" href="#voices">
-              <CardIcon icon={AudioLines} />
-              <h3>Voices</h3>
-              <p>Six recordings you can play right now.</p>
-            </a>
-            <a className="card reveal" href="#get-started">
-              <CardIcon icon={CalendarCheck} />
-              <h3>Get Started</h3>
-              <p>Begin with one type of enquiry and a few approved answers.</p>
-            </a>
-          </div>
-        </div>
-      </section>
+      <BookPilot />
     </>
   );
 }
