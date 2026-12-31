@@ -85,7 +85,7 @@ function values(b: Business): Values {
     calling_window_start: b.calling_window_start,
     calling_window_end: b.calling_window_end,
     calling_enabled: b.calling_enabled,
-    campaigns_enabled: b.campaigns_enabled,
+    campaigns_enabled: Boolean(b.campaigns_enabled),
     daily_call_cap: String(b.daily_call_cap),
     max_call_minutes: String(Math.round(b.max_call_seconds / 60)),
     monthly_spend_cap_rupees:
@@ -263,11 +263,14 @@ export function TelephonySection() {
           hint="Turn this off to stop new calls at once, without suspending the business. A call already running finishes."
           field={form.register('calling_enabled')}
         />
-        <Switch
-          label="The owner may call contact lists"
-          hint="The owner can upload a CSV file and call everybody on it. Turning this off stops lists being called now."
-          field={form.register('campaigns_enabled')}
-        />
+        {/* The website is released before the server: an older server has no such field. */}
+        {'campaigns_enabled' in business && (
+          <Switch
+            label="The owner may call contact lists"
+            hint="The owner can upload a CSV file and call everybody on it. Turning this off stops lists being called now."
+            field={form.register('campaigns_enabled')}
+          />
+        )}
       </fieldset>
       {editable && (
         <div className="flex justify-end">
