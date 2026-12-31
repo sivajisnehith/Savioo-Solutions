@@ -9,8 +9,11 @@ export function Section({
 }) {
   const id = `section-${title.toLowerCase().replace(/\W+/g, '-')}`
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-3 border-t border-border pt-6">
-      <h2 id={id} className="text-base font-semibold">
+    <section
+      aria-labelledby={id}
+      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 sm:p-5"
+    >
+      <h2 id={id} className="text-md font-semibold">
         {title}
       </h2>
       {children}

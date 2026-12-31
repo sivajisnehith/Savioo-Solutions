@@ -51,13 +51,15 @@ export function MonthSection({
       ) : (
         <Skeleton className="h-16 w-full" />
       )}
-      <ChargedCalls month={month} />
-      <CreditHistory month={month} />
+      <div className="grid items-start gap-6 xl:grid-cols-2">
+        <ChargedCalls month={month} />
+        <CreditHistory month={month} />
+      </div>
     </section>
   )
 }
 
-function MonthFigures({ summary }: { readonly summary: BillingSummary }) {
+export function MonthFigures({ summary }: { readonly summary: BillingSummary }) {
   const cap = summary.spend_cap_paise
   const figures: [string, string][] = [
     ['Calls charged', String(summary.calls_charged)],
@@ -66,8 +68,8 @@ function MonthFigures({ summary }: { readonly summary: BillingSummary }) {
   ]
   if (cap !== null) figures.push(['Monthly limit', `${formatRupees(cap)}`])
   return (
-    <div className="flex flex-col gap-2">
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+    <div className="@container flex flex-col gap-2">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 @lg:grid-cols-4">
         {figures.map(([label, value]) => (
           <div key={label} className="flex flex-col gap-0.5">
             <dt className="text-sm text-text-muted">{label}</dt>

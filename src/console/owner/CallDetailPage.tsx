@@ -19,7 +19,9 @@ import { callCost, formatDuration, phoneEnding, SOURCE_LABEL } from './calls/cal
 import { useCall, useTranscript } from './calls/call-queries'
 import { CallStatusBadge } from './calls/CallStatusBadge'
 import { TranscriptView } from './calls/TranscriptView'
+import { Details } from './AccountSection'
 import { OWNER_LINK } from './owner-text'
+import { Panel } from './Panel'
 
 function BackLink() {
   return (
@@ -90,23 +92,16 @@ function CallDetail({ call }: { call: OwnerCall }) {
     <>
       <BackLink />
       <PageHeader title={`Call with ${who}`} app={OWNER_APP_NAME} />
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
-        {rows.map(([term, value]) => (
-          <div key={term} className="contents">
-            <dt className="text-sm text-text-muted">{term}</dt>
-            <dd className="-mt-2 min-w-0 sm:mt-0">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <section
-        aria-labelledby="transcript-title"
-        className="flex flex-col gap-3 border-t border-border pt-6"
-      >
-        <h2 id="transcript-title" className="text-base font-semibold">
-          What was said
-        </h2>
-        <Transcript call={call} />
-      </section>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 lg:order-1">
+          <Panel title="About this call">
+            <Details rows={rows} />
+          </Panel>
+        </div>
+        <Panel title="What was said">
+          <Transcript call={call} />
+        </Panel>
+      </div>
     </>
   )
 }

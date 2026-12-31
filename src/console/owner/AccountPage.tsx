@@ -19,19 +19,21 @@ export function AccountPage() {
   return (
     <>
       <PageHeader title="Account" app={OWNER_APP_NAME} />
-      <BusinessSection me={me} />
-      <AccountDetails account={account} />
-      <Section title="Log out">
-        <p className="text-text-muted">{OWNER_HELP}</p>
-        <Button
-          size="lg"
-          className="self-start"
-          loading={logout.isPending}
-          onClick={() => logout.mutate()}
-        >
-          Log out
-        </Button>
-      </Section>
+      <div className="gap-6 *:mb-6 *:break-inside-avoid xl:columns-2">
+        <BusinessSection me={me} />
+        <AccountDetails account={account} />
+        <Section title="Log out">
+          <p className="text-text-muted">{OWNER_HELP}</p>
+          <Button
+            size="lg"
+            className="self-start"
+            loading={logout.isPending}
+            onClick={() => logout.mutate()}
+          >
+            Log out
+          </Button>
+        </Section>
+      </div>
     </>
   )
 }

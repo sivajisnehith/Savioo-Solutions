@@ -34,7 +34,7 @@ export const ownerRoutes: RouteObject[] = [
     children: [
       {
         index: true,
-        lazy: async () => ({ Component: (await import('./CallPage')).CallPage }),
+        lazy: async () => ({ Component: (await import('./OverviewPage')).OverviewPage }),
       },
       {
         path: 'history',

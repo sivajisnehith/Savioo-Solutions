@@ -13,7 +13,7 @@ export function WaitingCalls() {
   if (!waiting.data) {
     if (!waiting.isError) return null
     return (
-      <p className="mt-8 text-sm text-danger-fg">
+      <p className="text-sm text-danger-fg">
         Your waiting calls could not be loaded. {errorMessage(waiting.error)}
       </p>
     )
@@ -21,8 +21,11 @@ export function WaitingCalls() {
   // A refused cancel usually means the call started and left the list: still say so.
   if (waiting.data.length === 0 && !cancel.isError) return null
   return (
-    <section aria-labelledby="waiting-title" className="mt-8 flex flex-col gap-3">
-      <h2 id="waiting-title" className="text-base font-semibold">
+    <section
+      aria-labelledby="waiting-title"
+      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 sm:p-5"
+    >
+      <h2 id="waiting-title" className="text-md font-semibold">
         Waiting calls
       </h2>
       {cancel.isError && <CancelError error={cancel.error} />}
