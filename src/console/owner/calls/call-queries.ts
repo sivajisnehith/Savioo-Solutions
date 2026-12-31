@@ -2,13 +2,23 @@
 // for (poll_after_ms); finished ones stop polling (the server sends null).
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../../api/client'
+import type { OwnerCall } from '../../api/types'
 
 export const callKeys = {
   all: ['owner', 'calls'] as const,
   active: ['owner', 'calls', 'active'] as const,
   history: ['owner', 'calls', 'history'] as const,
+  recent: ['owner', 'calls', 'recent'] as const,
   one: (callId: string) => ['owner', 'calls', 'one', callId] as const,
   transcript: (callId: string) => ['owner', 'calls', 'one', callId, 'transcript'] as const,
+}
+
+const LIVE_REFRESH_MS = 5_000
+
+/** How often to read a list again: only while a call in it is live, so its row turns into
+ * how it went. */
+export function whileLive(calls: readonly OwnerCall[] = []): number | false {
+  return calls.some((call) => call.status !== 'ended') ? LIVE_REFRESH_MS : false
 }
 
 export function useCall(callId: string) {

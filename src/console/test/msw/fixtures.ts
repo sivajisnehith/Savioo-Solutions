@@ -1,5 +1,6 @@
 // Example API data for tests, typed by the generated contract so it cannot drift.
 import type {
+  BillingSummary,
   AgentOptions,
   AgentProfile,
   AuditPage,
@@ -73,6 +74,7 @@ export const business: BusinessListItem = {
   calling_window_end: '19:00',
   default_caller_id: null,
   calling_enabled: true,
+  campaigns_enabled: false,
   daily_call_cap: 30,
   max_call_seconds: 300,
   monthly_spend_cap_paise: null,
@@ -254,4 +256,20 @@ export const ownerAccount: OwnerAccount = {
   phone_e164: '+919876543210',
   password_set: true,
   google_linked: false,
+}
+
+export const billingSummary: BillingSummary = {
+  month: '2026-12',
+  timezone: 'Asia/Kolkata',
+  starts_at: '2026-11-30T18:30:00Z',
+  ends_at: '2026-12-31T18:30:00Z',
+  calls_charged: 2,
+  billable_seconds: 290,
+  charged_paise: 6000,
+  adjustments_paise: 0,
+  recharged_paise: 50_000,
+  spent_paise: 6000,
+  balance_paise: 44_000,
+  spend_cap_paise: null,
+  rate_plan: standardPlan,
 }

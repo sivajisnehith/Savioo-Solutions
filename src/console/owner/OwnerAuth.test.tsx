@@ -54,7 +54,7 @@ describe('owner login', () => {
     await user.type(screen.getByLabelText('Password'), 'correct horse battery')
     await user.click(screen.getByRole('button', { name: 'Log in' }))
 
-    await findHeading('Call a customer')
+    await findHeading('Overview')
     expect(currentPath(router)).toBe('/')
     expect(sent).toEqual([{ email: 'ravi@example.test', password: 'correct horse battery' }])
   })
@@ -104,7 +104,7 @@ describe('owner login', () => {
     await user.type(screen.getByLabelText('Email'), 'ravi@example.test')
     await user.type(screen.getByLabelText('Password'), 'correct horse battery')
     await user.click(screen.getByRole('button', { name: 'Log in' }))
-    await findHeading('Call a customer')
+    await findHeading('Overview')
   })
 
   it('a staff session is pointed to the staff console', async () => {
@@ -235,7 +235,7 @@ describe('setting a password from a link', () => {
 
     await user.type(password, 'a long enough password')
     await user.click(screen.getByRole('button', { name: 'Save and log in' }))
-    await findHeading('Call a customer')
+    await findHeading('Overview')
     expect(currentPath(router)).toBe('/')
     expect(bodies).toEqual([{ token: TOKEN, password: 'a long enough password' }])
   })

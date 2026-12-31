@@ -266,6 +266,33 @@ describe('telephony part', () => {
       calling_enabled: false,
     })
   })
+
+  it('lets the owner call lists, sending only that change', async () => {
+    signedInAs(admin)
+    const user = userEvent.setup()
+    const seen = record('patch', '/admin/businesses/:id', () => HttpResponse.json(draftBusiness))
+    renderApp(`/businesses/${ID}/telephony`)
+    await user.click(await screen.findByLabelText('The owner may call contact lists'))
+    await user.click(screen.getByRole('button', { name: 'Save and continue' }))
+    await waitFor(() => expect(seen).toHaveLength(1))
+    expect(seen[0]!.body).toEqual({ campaigns_enabled: true })
+  })
+
+  it('works with a server that does not know contact lists yet', async () => {
+    signedInAs(admin)
+    const { campaigns_enabled: _unknown, ...older } = draftBusiness
+    server.use(http.get(apiUrl('/admin/businesses/:id'), () => HttpResponse.json(older)))
+    const user = userEvent.setup()
+    const seen = record('patch', '/admin/businesses/:id', () => HttpResponse.json(older))
+    renderApp(`/businesses/${ID}/telephony`)
+    const cap = await screen.findByLabelText('Calls per day')
+    expect(screen.queryByLabelText('The owner may call contact lists')).toBeNull()
+    await user.clear(cap)
+    await user.type(cap, '55')
+    await user.click(screen.getByRole('button', { name: 'Save and continue' }))
+    await waitFor(() => expect(seen).toHaveLength(1))
+    expect(seen[0]!.body).toEqual({ daily_call_cap: 55 })
+  })
 })
 
 describe('rate plan part', () => {

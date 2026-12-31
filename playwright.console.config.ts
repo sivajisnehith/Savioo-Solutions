@@ -9,7 +9,7 @@ const BASE_URL = "http://localhost:5173"; // "localhost": browsers keep Secure c
 
 export default defineConfig({
   testDir: "e2e",
-  testIgnore: ["**/owner-queue.spec.ts"], // needs a backend with the call queue on
+  testIgnore: ["**/owner-queue.spec.ts", "**/owner-list.spec.ts"], // need a backend with the call queue on
   fullyParallel: false,
   workers: 1,
   retries: 0,
