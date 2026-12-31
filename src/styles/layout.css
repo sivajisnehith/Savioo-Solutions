@@ -90,12 +90,13 @@
 .topics a:focus-visible {
   outline-offset: -2px;
 }
-:where(#purpose) {
+:where(#purpose, #how-it-works) {
   scroll-margin-top: var(--nav-h);
 }
 .view:focus,
 #main:focus,
 #purpose:focus,
+#how-it-works:focus,
 #recordings:focus {
   outline: none;
 }

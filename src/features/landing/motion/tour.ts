@@ -1,6 +1,6 @@
 import { all, find, canvasFor, item } from "../client/dom.ts";
 import { disc, textDots, fit } from "./canvas.ts";
-import { unit, flat, reduced, effect, redraw } from "./frames.ts";
+import { unit, reduced, effect, redraw } from "./frames.ts";
 import { gradAt, span, easeOut, TAU, rng } from "./math.ts";
 for (const link of all(".next-link")) {
   const canvas = canvasFor("canvas", link),
@@ -77,27 +77,26 @@ const cards = all(".stack article"),
 effect(find(".stack"), {
   animate: () => false,
   frame() {
-    if (flat) {
+    const styles = cards.map((card) => getComputedStyle(card));
+    if (item(styles, 0).position !== "sticky") {
       last.length = 0;
       cards.forEach((card) => {
         card.style.transform = "";
-        card.classList.add("in");
       });
       dims.forEach((dim) => (dim.style.opacity = "0"));
       return;
     }
-    const tops = cards.map((c) => c.getBoundingClientRect().top),
-      rest = (i: number) => (75 + i * 7.3) * unit;
+    const tops = cards.map((card) => card.getBoundingClientRect().top),
+      rests = styles.map(({ top }) => parseFloat(top));
     cards.forEach((card, i) => {
       let depth = 0;
       for (let j = i + 1; j < cards.length; j++)
-        depth += span(item(tops, j), innerHeight * 0.9, rest(j));
+        depth += span(item(tops, j), innerHeight * 0.9, item(rests, j));
       if (depth !== last[i]) {
         last[i] = depth;
         card.style.transform = depth ? `scale(${1 - depth * 0.013})` : "";
         item(dims, i).style.opacity = String(depth * 0.045);
       }
-      if (item(tops, i) < innerHeight * 0.85) card.classList.add("in");
     });
   },
 });

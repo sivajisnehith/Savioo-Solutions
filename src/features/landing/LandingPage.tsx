@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { site } from "../../config/site.ts";
 import { pages } from "./pages.ts";
 import { Hero } from "./sections/Hero.tsx";
-import { HowItWorks } from "./sections/HowItWorks.tsx";
 import { Voices } from "./sections/Voices.tsx";
 import { Pricing } from "./sections/Pricing.tsx";
 import { Promises } from "./sections/Promises.tsx";
@@ -50,14 +49,11 @@ function View({ page, next, children }: ViewProps) {
 }
 
 export function LandingPage() {
-  const [how, voices, pricing, promises, start] = pages;
+  const [, voices, pricing, promises, start] = pages;
   return (
     <>
-      <View page={{ id: "home", label: "Home" }} next={how}>
+      <View page={{ id: "home", label: "Home" }} next={voices}>
         <Hero />
-      </View>
-      <View page={how} next={voices}>
-        <HowItWorks />
       </View>
       <View page={voices} next={pricing}>
         <Voices />

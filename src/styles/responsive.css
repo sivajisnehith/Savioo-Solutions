@@ -36,8 +36,7 @@
   .cards,
   .refs,
   .duo,
-  .panel .wrap,
-  .stack article {
+  .panel .wrap {
     grid-template-columns: 1fr;
   }
 
@@ -92,11 +91,9 @@
     padding: 40px 0 28px;
   }
   .how-hero {
-    height: auto;
-    min-height: 0;
-    padding: calc(var(--nav-h) + 56px) 0 20px;
+    padding: 56px 0 28px;
   }
-  .how-hero h1 {
+  .how-hero h2 {
     font-size: min(7rem, 14vw);
   }
   .langs {
@@ -106,7 +103,7 @@
     min-height: 0;
     padding: 56px 0 64px;
   }
-  .growth h2 {
+  .growth p {
     font-size: 14.5vw;
   }
   .voices-hero {

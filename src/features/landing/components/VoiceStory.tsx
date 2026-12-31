@@ -1,5 +1,6 @@
+import { Ban, Mic } from "lucide-react";
 import { sequence } from "./Letters.tsx";
-import { DotIcon } from "./DotIcon.tsx";
+import { CardIcon } from "./CardIcon.tsx";
 function Comparison() {
   return (
     <section className="same">
@@ -17,7 +18,7 @@ function Comparison() {
         <div className="duo">
           <article>
             <header>
-              <DotIcon name="mic" />
+              <CardIcon icon={Mic} />
               <h3>What It Does</h3>
             </header>
             <ol className="num" style={sequence(1)}>
@@ -30,7 +31,7 @@ function Comparison() {
           </article>
           <article>
             <header>
-              <DotIcon name="check" />
+              <CardIcon icon={Ban} />
               <h3>What It Never Does</h3>
             </header>
             <ol className="num" style={sequence(2)}>

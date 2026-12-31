@@ -1,8 +1,16 @@
+import {
+  AudioLines,
+  CalendarCheck,
+  IndianRupee,
+  ListChecks,
+  LogIn,
+  ShieldCheck,
+} from "lucide-react";
 import { site } from "../../../config/site.ts";
-import { DotIcon } from "../components/DotIcon.tsx";
+import { CardIcon } from "../components/CardIcon.tsx";
 const links = [
   {
-    icon: "phone",
+    icon: CalendarCheck,
     tag: "Start here",
     title: "Book a Pilot",
     text: "Begin with one type of enquiry and a few approved answers.",
@@ -10,7 +18,7 @@ const links = [
     note: "Send an email",
   },
   {
-    icon: "target",
+    icon: IndianRupee,
     tag: "Pricing",
     title: "Ask for Your Rate",
     text: "Tell us how many enquiries you get, and we agree a rate with you.",
@@ -18,7 +26,7 @@ const links = [
     note: "Send an email",
   },
   {
-    icon: "wave",
+    icon: AudioLines,
     tag: "Listen",
     title: "Hear the Voices",
     text: "Play all six recordings and pick the one that sounds like your team.",
@@ -26,7 +34,7 @@ const links = [
     note: "Voices",
   },
   {
-    icon: "list",
+    icon: ListChecks,
     tag: "Prepare",
     title: "What You Need",
     text: "One type of enquiry, a few questions with answers, and the topics that need a person.",
@@ -34,7 +42,7 @@ const links = [
     note: "How It Works",
   },
   {
-    icon: "check",
+    icon: ShieldCheck,
     tag: "Trust",
     title: "Our Promises",
     text: "When we call, when we stop, and what we never do.",
@@ -42,7 +50,7 @@ const links = [
     note: "Promises",
   },
   {
-    icon: "doc",
+    icon: LogIn,
     tag: "Customers",
     title: "Log In or Sign Up",
     text: "Already with us? See your calls, transcripts and usage.",
@@ -64,7 +72,7 @@ export function GetStarted() {
       <section className="refs wrap">
         {links.map(({ icon, tag, title, text, url, note }) => (
           <a href={url} key={title} className="ref reveal">
-            <DotIcon name={icon} />
+            <CardIcon icon={icon} />
             <div>
               <p className="eyebrow grad-s">{tag}</p>
               <h2>{title}</h2>

@@ -1,7 +1,16 @@
+import {
+  AudioLines,
+  BadgeCheck,
+  IndianRupee,
+  MessagesSquare,
+  PhoneCall,
+  ShieldCheck,
+} from "lucide-react";
 import { HeroChat } from "../components/HeroChat.tsx";
-import { DotIcon } from "../components/DotIcon.tsx";
+import { CardIcon } from "../components/CardIcon.tsx";
 import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
+import { HowItWorks } from "./HowItWorks.tsx";
 
 function SampleLabel() {
   return (
@@ -22,7 +31,7 @@ function Introduction() {
       <div className="hero-inner">
         <div className="hero-copy">
           <h1>
-            Follow up with leads <span>everyday in Telugu.</span>
+            Follow up with leads <span>in everyday Telugu.</span>
           </h1>
           <p>
             Savioo’s AI calls people who opt in and answers their questions
@@ -66,6 +75,7 @@ export function Hero() {
     <>
       <Introduction />
       <Purpose />
+      <HowItWorks />
       <section className="section soft">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>
@@ -73,20 +83,20 @@ export function Hero() {
             See it, hear it. <span>From a filled form to a finished call.</span>
           </h2>
           <div className="cards">
-            <a className="card reveal" href="#how-it-works">
-              <DotIcon name="bars" />
-              <h3>How It Works</h3>
-              <p>What happens before, during and after each call.</p>
-            </a>
             <a className="card reveal" href="#voices">
-              <DotIcon name="wave" />
+              <CardIcon icon={AudioLines} />
               <h3>Voices</h3>
               <p>Six recordings you can play right now.</p>
             </a>
             <a className="card reveal" href="#pricing">
-              <DotIcon name="target" />
+              <CardIcon icon={IndianRupee} />
               <h3>Pricing</h3>
               <p>Pay by the minute, and only when someone answers.</p>
+            </a>
+            <a className="card reveal" href="#promises">
+              <CardIcon icon={ShieldCheck} />
+              <h3>Our Promises</h3>
+              <p>When we call, when we stop, and what we never do.</p>
             </a>
           </div>
         </div>
@@ -105,7 +115,7 @@ function Purpose() {
         </h2>
         <div className="cards">
           <article className="card reveal">
-            <DotIcon name="phone" />
+            <CardIcon icon={PhoneCall} />
             <h3>Calls Your Enquiries</h3>
             <p>
               Rings people who filled in your form or lead ad and agreed to a
@@ -113,12 +123,12 @@ function Purpose() {
             </p>
           </article>
           <article className="card reveal">
-            <DotIcon name="chat" />
+            <CardIcon icon={MessagesSquare} />
             <h3>Talks Like a Person</h3>
             <p>Everyday Telugu, with the English words everyone uses.</p>
           </article>
           <article className="card reveal">
-            <DotIcon name="check" />
+            <CardIcon icon={BadgeCheck} />
             <h3>Answers What You Approve</h3>
             <p>Uses your own information, and leaves the rest to your team.</p>
           </article>

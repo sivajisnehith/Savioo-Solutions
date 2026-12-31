@@ -16,7 +16,7 @@ export function Metadata() {
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content={site.name + " — Follow up with leads everyday in Telugu."}
+        content={site.name + " — Follow up with leads in everyday Telugu."}
       />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={site.title} />
