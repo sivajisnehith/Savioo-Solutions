@@ -5,7 +5,7 @@
   position: relative;
   text-align: center;
 }
-.pricing-hero h1 {
+.pricing-hero h2 {
   font-size: min(8.6rem, 9.6vw);
   font-weight: 600;
 }
@@ -22,68 +22,4 @@
   height: 2.738rem;
   border-radius: 50%;
   opacity: 0;
-}
-.table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-size: 1.1rem;
-}
-.table th {
-  text-align: left;
-  font-weight: 700;
-  vertical-align: top;
-}
-.table thead th {
-  font-size: max(0.717rem, 11px);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-bottom: 1.304rem;
-}
-.table td,
-.table tbody th {
-  padding: 1.043rem 2.868rem 2.216rem 0;
-  border-top: 1px solid var(--line);
-  vertical-align: top;
-}
-.table tr > :last-child {
-  padding-right: 0;
-}
-.rates h2 {
-  text-align: center;
-  width: fit-content;
-  margin: 0 auto 3.911rem;
-  padding-bottom: 0.12em;
-  font-size: min(6.1rem, 12vw);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.rates .table {
-  font-size: 1.08rem;
-  color: var(--muted);
-}
-.rates tbody th {
-  font-size: 1.45rem;
-  line-height: 1.35;
-  color: var(--ink);
-  width: auto;
-}
-.rates thead th:first-child {
-  width: 30%;
-}
-.plain thead th:first-child {
-  width: 26%;
-}
-.price {
-  font-size: 1.45rem;
-  color: var(--ink);
-}
-.rates tbody th small {
-  display: block;
-  font-size: max(0.717rem, 11px);
-  font-weight: 400;
-  color: var(--faint);
-  margin-bottom: 0.261rem;
 }

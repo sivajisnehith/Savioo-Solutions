@@ -1,7 +1,7 @@
 import {
   AudioLines,
   BadgeCheck,
-  IndianRupee,
+  CalendarCheck,
   MessagesSquare,
   PhoneCall,
   ShieldCheck,
@@ -12,6 +12,7 @@ import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
 import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
+import { Pricing } from "./Pricing.tsx";
 import { SetUp } from "./SetUp.tsx";
 
 function SampleLabel() {
@@ -80,6 +81,7 @@ export function Hero() {
       <HowItWorks />
       <SetUp />
       <HearVoices />
+      <Pricing />
       <section className="section soft">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>
@@ -92,15 +94,15 @@ export function Hero() {
               <h3>Voices</h3>
               <p>Six recordings you can play right now.</p>
             </a>
-            <a className="card reveal" href="#pricing">
-              <CardIcon icon={IndianRupee} />
-              <h3>Pricing</h3>
-              <p>Pay only for talk time, and only when someone answers.</p>
-            </a>
             <a className="card reveal" href="#promises">
               <CardIcon icon={ShieldCheck} />
               <h3>Our Promises</h3>
               <p>When we call, when we stop, and what we never do.</p>
+            </a>
+            <a className="card reveal" href="#get-started">
+              <CardIcon icon={CalendarCheck} />
+              <h3>Get Started</h3>
+              <p>Begin with one type of enquiry and a few approved answers.</p>
             </a>
           </div>
         </div>

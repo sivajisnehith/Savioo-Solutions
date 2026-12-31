@@ -40,29 +40,6 @@
     grid-template-columns: 1fr;
   }
 
-  .table thead {
-    display: none;
-  }
-  .table tr,
-  .table td,
-  .table tbody th {
-    display: block;
-    width: auto;
-  }
-  .table td {
-    border: 0;
-    padding: 4px 0 10px;
-  }
-  .table tbody th {
-    padding: 22px 0 4px;
-  }
-  .table td::before {
-    content: attr(data-l);
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
   .prose li {
     padding-left: 42px;
   }
@@ -120,7 +97,7 @@
     height: 52svh;
     min-height: 340px;
   }
-  .pricing-hero h1 {
+  .pricing-hero h2 {
     font-size: 10vw;
     padding-top: 40px;
   }

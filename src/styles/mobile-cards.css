@@ -105,29 +105,6 @@
   .ref p {
     font-size: 15px;
   }
-  .rates tr {
-    display: grid !important;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-  }
-  .rates .table tbody th,
-  .rates .table td {
-    padding: 0;
-    border: 0;
-  }
-  .rates .table td::before {
-    display: none;
-  }
-  .rates .table td:last-child {
-    grid-column: 1 / -1;
-    margin-top: 6px;
-    font-size: 15px;
-  }
-  .rates h2 {
-    font-size: min(4rem, 9.4vw);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
