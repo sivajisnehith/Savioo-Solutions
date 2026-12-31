@@ -96,19 +96,19 @@ function CallDetail({ call }: { call: OwnerCall }) {
     <>
       <BackLink />
       <PageHeader title={`Call with ${who}`} app={OWNER_APP_NAME} />
-      {/* On a phone the summary comes first; on a wide screen the facts stand beside it. */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        {call.summary && (
-          <Panel title="Summary">
-            <SummaryView summary={call.summary} />
-          </Panel>
-        )}
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      {/* The facts and the summary stand beside what was said; on a phone they come first. */}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-start-2 lg:row-start-1">
           <Panel title="About this call">
             <Details rows={rows} />
           </Panel>
+          {call.summary && (
+            <Panel title="Summary">
+              <SummaryView summary={call.summary} />
+            </Panel>
+          )}
         </div>
-        <div className="min-w-0 lg:col-start-1">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <Panel title="What was said">
             <Transcript call={call} />
           </Panel>

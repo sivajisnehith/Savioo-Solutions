@@ -150,9 +150,12 @@ describe('call history', () => {
     renderOwnerApp('/history/call_1')
   }
 
-  it('shows the summary above what was said', async () => {
+  it('shows the summary under the facts of the call', async () => {
     showCall(summary)
     const panel = await screen.findByRole('region', { name: 'Summary' })
+    expect(panel.previousElementSibling).toBe(
+      screen.getByRole('region', { name: 'About this call' }),
+    )
     for (const text of [
       'Interested',
       'The customer asked about the fee.',
@@ -176,7 +179,7 @@ describe('call history', () => {
 
   it.each([
     ['writing', 'The summary is being written…'],
-    ['failed', 'The summary could not be written. What was said is below.'],
+    ['failed', 'The summary could not be written. Read what was said instead.'],
   ] as const)('explains a summary that is %s', async (status, text) => {
     showCall({ ...summary, status, result: null, happened: null, next_step: null })
     expect(await screen.findByText(text)).toBeInTheDocument()
