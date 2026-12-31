@@ -90,7 +90,7 @@
 .topics a:focus-visible {
   outline-offset: -2px;
 }
-:where(#purpose, #how-it-works, #pricing) {
+:where(#purpose, #how-it-works, #pricing, #promises) {
   scroll-margin-top: var(--nav-h);
 }
 .view:focus,
@@ -98,6 +98,7 @@
 #purpose:focus,
 #how-it-works:focus,
 #pricing:focus,
+#promises:focus,
 #recordings:focus {
   outline: none;
 }

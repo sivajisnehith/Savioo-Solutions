@@ -3,7 +3,6 @@ import { site } from "../../config/site.ts";
 import { pages } from "./pages.ts";
 import { Hero } from "./sections/Hero.tsx";
 import { Voices } from "./sections/Voices.tsx";
-import { Promises } from "./sections/Promises.tsx";
 import { GetStarted } from "./sections/GetStarted.tsx";
 
 function UpNext({ id, label }: (typeof pages)[number]) {
@@ -48,17 +47,14 @@ function View({ page, next, children }: ViewProps) {
 }
 
 export function LandingPage() {
-  const [, voices, , promises, start] = pages;
+  const [, voices, , , start] = pages;
   return (
     <>
       <View page={{ id: "home", label: "Home" }} next={voices}>
         <Hero />
       </View>
-      <View page={voices} next={promises}>
+      <View page={voices} next={start}>
         <Voices />
-      </View>
-      <View page={promises} next={start}>
-        <Promises />
       </View>
       <View page={start}>
         <GetStarted />

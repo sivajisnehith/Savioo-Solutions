@@ -4,7 +4,6 @@ import {
   CalendarCheck,
   MessagesSquare,
   PhoneCall,
-  ShieldCheck,
 } from "lucide-react";
 import { HeroChat } from "../components/HeroChat.tsx";
 import { CardIcon } from "../components/CardIcon.tsx";
@@ -13,6 +12,7 @@ import { heroSample as sample } from "../wave.ts";
 import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
 import { Pricing } from "./Pricing.tsx";
+import { Promises } from "./Promises.tsx";
 import { SetUp } from "./SetUp.tsx";
 
 function SampleLabel() {
@@ -82,22 +82,18 @@ export function Hero() {
       <SetUp />
       <HearVoices />
       <Pricing />
-      <section className="section soft">
+      <Promises />
+      <section className="section">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>
           <h2 className="h-split reveal">
             See it, hear it. <span>From a filled form to a finished call.</span>
           </h2>
-          <div className="cards">
+          <div className="cards pair">
             <a className="card reveal" href="#voices">
               <CardIcon icon={AudioLines} />
               <h3>Voices</h3>
               <p>Six recordings you can play right now.</p>
-            </a>
-            <a className="card reveal" href="#promises">
-              <CardIcon icon={ShieldCheck} />
-              <h3>Our Promises</h3>
-              <p>When we call, when we stop, and what we never do.</p>
             </a>
             <a className="card reveal" href="#get-started">
               <CardIcon icon={CalendarCheck} />

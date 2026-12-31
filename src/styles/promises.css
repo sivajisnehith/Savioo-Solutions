@@ -1,32 +1,71 @@
-.prose {
-  width: min(56rem, 100% - 48px);
-  margin-inline: auto;
+.promises {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  align-items: start;
+  gap: 4rem;
 }
-.prose li {
-  position: relative;
-  padding: 0 0 2.4rem 5.606rem;
-  font-size: 1.48rem;
-  line-height: 1.5;
+/* The title stays in view while the promises scroll past it. */
+.promises header {
+  position: sticky;
+  top: calc(var(--nav-h) + 4rem);
 }
-.prose li::before {
-  counter-increment: q;
-  content: counter(q, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0.456rem;
-  font-size: max(0.782rem, 11px);
-  color: var(--faint);
+.promises .h-split {
+  margin-bottom: 1rem;
 }
-.prose {
-  counter-reset: q;
+.promises header > :last-child {
+  font-size: 1.25rem;
+  color: var(--muted);
 }
-.prose h2 {
-  font-size: 1.499rem;
+.promises ul {
+  display: grid;
+  gap: 1.043rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.promises li {
+  display: flex;
+  gap: 1.7rem;
+  padding: 2rem 2.2rem;
+  border-radius: 1.304rem;
+  background: var(--card);
+}
+.promises h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.3;
-  margin-bottom: 0.521rem;
 }
-.prose h2 + p {
+.promises li p {
   font-size: max(1.076rem, 12.5px);
+  line-height: 1.5;
   color: var(--muted);
+}
+@media (max-width: 899px) {
+  .promises {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .promises header {
+    position: static;
+  }
+  .promises li {
+    gap: 16px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .promises .card-icon {
+    --size: 46px;
+  }
+  .promises h3 {
+    font-size: 1.22rem;
+  }
+  .promises li p {
+    font-size: 15px;
+  }
+}
+@media (min-width: 900px) {
+  .cards.pair {
+    grid-template-columns: 1fr 1fr;
+  }
 }

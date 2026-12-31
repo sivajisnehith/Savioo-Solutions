@@ -40,9 +40,6 @@
     grid-template-columns: 1fr;
   }
 
-  .prose li {
-    padding-left: 42px;
-  }
   .next-row {
     gap: 18px;
   }
@@ -126,10 +123,6 @@
   .robot h2 {
     font-size: min(4rem, 8.9vw);
     margin-bottom: 34px;
-  }
-  .prose li {
-    padding-bottom: 26px;
-    font-size: 17px;
   }
   .ask {
     height: 170px;
