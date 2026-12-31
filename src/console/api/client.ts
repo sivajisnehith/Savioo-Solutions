@@ -51,6 +51,12 @@ export function createApiClient(config: ClientConfig = {}) {
     ): Result<P, 'put'> {
       return change('PUT', path, body, options) as Result<P, 'put'>
     },
+    delete<P extends PathFor<'delete'>>(
+      path: P,
+      options: ChangeOptions & PathOption<Operation<P, 'delete'>>,
+    ): Result<P, 'delete'> {
+      return change('DELETE', path, undefined, options) as Result<P, 'delete'>
+    },
     me: refreshSession,
     setSession,
   }

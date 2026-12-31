@@ -549,6 +549,12 @@
           "billing.adjustment_added",
           "billing.recharge_started",
           "billing.recharge_paid",
+          "contact_list.created",
+          "contact_list.deleted",
+          "campaign.started",
+          "campaign.paused",
+          "campaign.resumed",
+          "campaign.cancelled",
           "system.calling_set",
           "system.call_queue_set",
           "system.test_hours_set"
@@ -878,6 +884,11 @@
             "title": "Calling Window Start",
             "type": "string"
           },
+          "campaigns_enabled": {
+            "description": "Whether the owner may call contact lists.",
+            "title": "Campaigns Enabled",
+            "type": "boolean"
+          },
           "category": {
             "anyOf": [
               {
@@ -1013,6 +1024,7 @@
           "calling_window_end",
           "default_caller_id",
           "calling_enabled",
+          "campaigns_enabled",
           "daily_call_cap",
           "max_call_seconds",
           "monthly_spend_cap_paise",
@@ -1093,6 +1105,11 @@
           "calling_window_start": {
             "title": "Calling Window Start",
             "type": "string"
+          },
+          "campaigns_enabled": {
+            "description": "Whether the owner may call contact lists.",
+            "title": "Campaigns Enabled",
+            "type": "boolean"
           },
           "category": {
             "anyOf": [
@@ -1217,6 +1234,7 @@
           "calling_window_end",
           "default_caller_id",
           "calling_enabled",
+          "campaigns_enabled",
           "daily_call_cap",
           "max_call_seconds",
           "monthly_spend_cap_paise",
@@ -1318,6 +1336,17 @@
               }
             ],
             "title": "Calling Window Start"
+          },
+          "campaigns_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaigns Enabled"
           },
           "category": {
             "anyOf": [
@@ -1831,6 +1860,7 @@
         "enum": [
           "owner",
           "lead_form",
+          "campaign",
           "operator"
         ],
         "title": "CallSource",
@@ -1997,6 +2027,307 @@
         "title": "CallingSwitchOut",
         "type": "object"
       },
+      "CampaignAction": {
+        "enum": [
+          "pause",
+          "resume",
+          "cancel"
+        ],
+        "title": "CampaignAction",
+        "type": "string"
+      },
+      "CampaignCallOut": {
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "call_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The newest call.",
+            "title": "Call Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "next_attempt_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when nobody answered yet.",
+            "title": "Next Attempt At"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallOutcome"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the newest call went."
+          },
+          "phone_masked": {
+            "title": "Phone Masked",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CampaignCallStatus"
+          }
+        },
+        "required": [
+          "id",
+          "customer_name",
+          "phone_masked",
+          "status",
+          "attempts",
+          "next_attempt_at",
+          "call_id",
+          "outcome"
+        ],
+        "title": "CampaignCallOut",
+        "type": "object"
+      },
+      "CampaignCallStatus": {
+        "enum": [
+          "waiting",
+          "calling",
+          "reached",
+          "not_reached",
+          "left_out",
+          "not_called"
+        ],
+        "title": "CampaignCallStatus",
+        "type": "string"
+      },
+      "CampaignCallsOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CampaignCallOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pass as `after` for the next page.",
+            "title": "Next After"
+          }
+        },
+        "required": [
+          "items",
+          "next_after"
+        ],
+        "title": "CampaignCallsOut",
+        "type": "object"
+      },
+      "CampaignIn": {
+        "additionalProperties": false,
+        "properties": {
+          "consent": {
+            "const": true,
+            "description": "The owner confirms these customers agreed to be called (must be true).",
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "list_id": {
+            "format": "uuid",
+            "title": "List Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "list_id",
+          "consent"
+        ],
+        "title": "CampaignIn",
+        "type": "object"
+      },
+      "CampaignListOut": {
+        "properties": {
+          "items": {
+            "description": "The newest 50.",
+            "items": {
+              "$ref": "#/components/schemas/CampaignOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "CampaignListOut",
+        "type": "object"
+      },
+      "CampaignOut": {
+        "properties": {
+          "calling": {
+            "title": "Calling",
+            "type": "integer"
+          },
+          "contact_count": {
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "expires_at": {
+            "description": "Nobody is called after this.",
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "held_back": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HeldBack"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "left_out": {
+            "title": "Left Out",
+            "type": "integer"
+          },
+          "list_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null once the list is deleted.",
+            "title": "List Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "not_called": {
+            "title": "Not Called",
+            "type": "integer"
+          },
+          "not_reached": {
+            "title": "Not Reached",
+            "type": "integer"
+          },
+          "poll_after_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Ask again after this long; null once over.",
+            "title": "Poll After Ms"
+          },
+          "reached": {
+            "title": "Reached",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CampaignStatus"
+          },
+          "waiting": {
+            "title": "Waiting",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "list_id",
+          "name",
+          "status",
+          "held_back",
+          "contact_count",
+          "waiting",
+          "calling",
+          "reached",
+          "not_reached",
+          "left_out",
+          "not_called",
+          "created_at",
+          "expires_at",
+          "ended_at",
+          "poll_after_ms"
+        ],
+        "title": "CampaignOut",
+        "type": "object"
+      },
+      "CampaignStatus": {
+        "enum": [
+          "running",
+          "paused",
+          "cancelled",
+          "finished"
+        ],
+        "title": "CampaignStatus",
+        "type": "string"
+      },
       "CheckOut": {
         "properties": {
           "hint": {
@@ -2057,6 +2388,191 @@
           "code"
         ],
         "title": "CompleteSetupIn",
+        "type": "object"
+      },
+      "ContactListDetailOut": {
+        "properties": {
+          "contact_count": {
+            "description": "How many can be called.",
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "invalid_count": {
+            "title": "Invalid Count",
+            "type": "integer"
+          },
+          "left_out": {
+            "description": "The first 200 rows that are not called.",
+            "items": {
+              "$ref": "#/components/schemas/LeftOutRow"
+            },
+            "title": "Left Out",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "opted_out_count": {
+            "title": "Opted Out Count",
+            "type": "integer"
+          },
+          "repeated_count": {
+            "title": "Repeated Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "contact_count",
+          "invalid_count",
+          "repeated_count",
+          "opted_out_count",
+          "created_at",
+          "left_out"
+        ],
+        "title": "ContactListDetailOut",
+        "type": "object"
+      },
+      "ContactListIn": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ContactRowIn"
+            },
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "rows"
+        ],
+        "title": "ContactListIn",
+        "type": "object"
+      },
+      "ContactListOut": {
+        "properties": {
+          "contact_count": {
+            "description": "How many can be called.",
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "invalid_count": {
+            "title": "Invalid Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "opted_out_count": {
+            "title": "Opted Out Count",
+            "type": "integer"
+          },
+          "repeated_count": {
+            "title": "Repeated Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "contact_count",
+          "invalid_count",
+          "repeated_count",
+          "opted_out_count",
+          "created_at"
+        ],
+        "title": "ContactListOut",
+        "type": "object"
+      },
+      "ContactListsOut": {
+        "properties": {
+          "enabled": {
+            "description": "Whether this business may call whole lists.",
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ContactListOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "enabled",
+          "items"
+        ],
+        "title": "ContactListsOut",
+        "type": "object"
+      },
+      "ContactRowIn": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "phone": {
+            "description": "As written; the server checks it.",
+            "maxLength": 200,
+            "title": "Phone",
+            "type": "string"
+          },
+          "row": {
+            "description": "The row's number in the owner's file.",
+            "maximum": 10000000.0,
+            "minimum": 1.0,
+            "title": "Row",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "row",
+          "phone"
+        ],
+        "title": "ContactRowIn",
         "type": "object"
       },
       "CostItem": {
@@ -2388,6 +2904,49 @@
         "title": "EnrollmentOut",
         "type": "object"
       },
+      "EstimateOut": {
+        "properties": {
+          "all_in_time": {
+            "description": "False: some are not called before the 7 days are over.",
+            "title": "All In Time",
+            "type": "boolean"
+          },
+          "calls_per_day": {
+            "title": "Calls Per Day",
+            "type": "integer"
+          },
+          "contacts": {
+            "title": "Contacts",
+            "type": "integer"
+          },
+          "days": {
+            "description": "Calling days to try everybody once. An estimate.",
+            "title": "Days",
+            "type": "integer"
+          },
+          "highest_cost_paise": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "If everybody answers and talks as long as allowed. Null: calls are free.",
+            "title": "Highest Cost Paise"
+          }
+        },
+        "required": [
+          "contacts",
+          "calls_per_day",
+          "days",
+          "all_in_time",
+          "highest_cost_paise"
+        ],
+        "title": "EstimateOut",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2400,6 +2959,18 @@
         },
         "title": "HTTPValidationError",
         "type": "object"
+      },
+      "HeldBack": {
+        "description": "Why nothing rings although the campaign is running. It goes on by itself.",
+        "enum": [
+          "credits",
+          "daily_limit",
+          "spend_limit",
+          "outside_hours",
+          "calling_off"
+        ],
+        "title": "HeldBack",
+        "type": "string"
       },
       "HoursIn": {
         "additionalProperties": false,
@@ -3159,6 +3730,33 @@
           "next_cursor"
         ],
         "title": "LedgerPageOut",
+        "type": "object"
+      },
+      "LeftOut": {
+        "description": "Why a row of the file is not called.",
+        "enum": [
+          "invalid_phone",
+          "repeated",
+          "opted_out"
+        ],
+        "title": "LeftOut",
+        "type": "string"
+      },
+      "LeftOutRow": {
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/LeftOut"
+          },
+          "row": {
+            "title": "Row",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "row",
+          "reason"
+        ],
+        "title": "LeftOutRow",
         "type": "object"
       },
       "LlmModelOut": {
@@ -9459,6 +10057,430 @@
         "summary": "Get Transcript",
         "tags": [
           "calls"
+        ]
+      }
+    },
+    "/api/v1/campaigns": {
+      "get": {
+        "operationId": "campaigns_api_v1_campaigns_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignListOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Campaigns",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "post": {
+        "description": "Call everybody on a list, in turn with all other calls. Sending the same\nIdempotency-Key again returns the campaign it started.",
+        "operationId": "start_campaign_api_v1_campaigns_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Campaign",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{campaign_id}": {
+      "get": {
+        "operationId": "get_campaign_api_v1_campaigns__campaign_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Campaign",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{campaign_id}/calls": {
+      "get": {
+        "description": "Each customer of the list and how it went, in the order of the file, 50 at a time.",
+        "operationId": "campaign_calls_api_v1_campaigns__campaign_id__calls_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignCallsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Campaign Calls",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/campaigns/{campaign_id}/{action}": {
+      "post": {
+        "description": "Pause, resume or cancel. Repeating one is harmless; a call going on finishes.",
+        "operationId": "change_campaign_api_v1_campaigns__campaign_id___action__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "campaign_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Campaign Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CampaignAction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Campaign",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/contact-lists": {
+      "get": {
+        "operationId": "contact_lists_api_v1_contact_lists_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactListsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Contact Lists",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "post": {
+        "description": "Save names and numbers. The file itself stays in the browser. Every row is checked\nagain here; rows that cannot be called are listed, not saved.",
+        "operationId": "create_contact_list_api_v1_contact_lists_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactListIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactListDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Contact List",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/contact-lists/{list_id}": {
+      "delete": {
+        "description": "Delete the names and numbers. The history of its calls stays.",
+        "operationId": "delete_contact_list_api_v1_contact_lists__list_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "List Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Contact List",
+        "tags": [
+          "campaigns"
+        ]
+      },
+      "get": {
+        "operationId": "get_contact_list_api_v1_contact_lists__list_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "List Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactListDetailOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Contact List",
+        "tags": [
+          "campaigns"
+        ]
+      }
+    },
+    "/api/v1/contact-lists/{list_id}/estimate": {
+      "get": {
+        "description": "What calling this list would take and cost at most.",
+        "operationId": "estimate_contact_list_api_v1_contact_lists__list_id__estimate_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "list_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "List Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Estimate Contact List",
+        "tags": [
+          "campaigns"
         ]
       }
     },

@@ -45,6 +45,22 @@ export const ownerRoutes: RouteObject[] = [
         lazy: async () => ({ Component: (await import('./CallDetailPage')).CallDetailPage }),
       },
       {
+        path: 'lists',
+        lazy: async () => ({ Component: (await import('./lists/ListsPage')).ListsPage }),
+      },
+      {
+        path: 'lists/new',
+        lazy: async () => ({ Component: (await import('./lists/NewListPage')).NewListPage }),
+      },
+      {
+        path: 'lists/calling/:campaignId',
+        lazy: async () => ({ Component: (await import('./lists/CampaignPage')).CampaignPage }),
+      },
+      {
+        path: 'lists/:listId',
+        lazy: async () => ({ Component: (await import('./lists/ListPage')).ListPage }),
+      },
+      {
         path: 'usage',
         lazy: async () => ({ Component: (await import('./UsagePage')).UsagePage }),
       },

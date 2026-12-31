@@ -74,6 +74,7 @@ export const business: BusinessListItem = {
   calling_window_end: '19:00',
   default_caller_id: null,
   calling_enabled: true,
+  campaigns_enabled: false,
   daily_call_cap: 30,
   max_call_seconds: 300,
   monthly_spend_cap_paise: null,

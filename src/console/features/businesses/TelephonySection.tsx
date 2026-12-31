@@ -1,6 +1,6 @@
 // Caller ID, calling hours and the business's own limits.
 import { useCallback, useId } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type UseFormRegisterReturn } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
@@ -37,6 +37,7 @@ const schema = z
     calling_window_start: z.string().regex(/^\d\d:\d\d$/, 'Enter a time.'),
     calling_window_end: z.string().regex(/^\d\d:\d\d$/, 'Enter a time.'),
     calling_enabled: z.boolean(),
+    campaigns_enabled: z.boolean(),
     daily_call_cap: whole('The daily limit', 1, DAILY_CAP_MAX),
     max_call_minutes: whole('The longest call', MINUTES_MIN, MINUTES_MAX),
     monthly_spend_cap_rupees: z
@@ -84,6 +85,7 @@ function values(b: Business): Values {
     calling_window_start: b.calling_window_start,
     calling_window_end: b.calling_window_end,
     calling_enabled: b.calling_enabled,
+    campaigns_enabled: Boolean(b.campaigns_enabled),
     daily_call_cap: String(b.daily_call_cap),
     max_call_minutes: String(Math.round(b.max_call_seconds / 60)),
     monthly_spend_cap_rupees:
@@ -97,6 +99,7 @@ function body(v: Values) {
     calling_window_start: v.calling_window_start,
     calling_window_end: v.calling_window_end,
     calling_enabled: v.calling_enabled,
+    campaigns_enabled: v.campaigns_enabled,
     daily_call_cap: Number(v.daily_call_cap),
     max_call_seconds: Number(v.max_call_minutes) * 60,
     monthly_spend_cap_paise:
@@ -110,6 +113,7 @@ const SENDS: Record<keyof Values, keyof ReturnType<typeof body>> = {
   calling_window_start: 'calling_window_start',
   calling_window_end: 'calling_window_end',
   calling_enabled: 'calling_enabled',
+  campaigns_enabled: 'campaigns_enabled',
   daily_call_cap: 'daily_call_cap',
   max_call_minutes: 'max_call_seconds',
   monthly_spend_cap_rupees: 'monthly_spend_cap_paise',
@@ -146,7 +150,6 @@ export function TelephonySection() {
     },
     onError: (error) => applyFieldErrors(form, error, FIELDS),
   })
-  const callingId = useId()
   const editable = can(me, 'admin:business:write')
   const errors = form.formState.errors
   const choices = callerIds.data?.items ?? []
@@ -255,24 +258,19 @@ export function TelephonySection() {
             />
           )}
         </Field>
-        <div className="flex items-start gap-3">
-          <input
-            id={callingId}
-            type="checkbox"
-            aria-describedby={`${callingId}-hint`}
-            {...form.register('calling_enabled')}
-            className="mt-0.5 size-4 accent-accent"
+        <Switch
+          label="Calling is on for this business"
+          hint="Turn this off to stop new calls at once, without suspending the business. A call already running finishes."
+          field={form.register('calling_enabled')}
+        />
+        {/* The website is released before the server: an older server has no such field. */}
+        {'campaigns_enabled' in business && (
+          <Switch
+            label="The owner may call contact lists"
+            hint="The owner can upload a CSV file and call everybody on it. Turning this off stops lists being called now."
+            field={form.register('campaigns_enabled')}
           />
-          <div className="flex flex-col gap-0.5">
-            <label htmlFor={callingId} className="font-medium">
-              Calling is on for this business
-            </label>
-            <p id={`${callingId}-hint`} className="text-sm text-text-muted">
-              Turn this off to stop new calls at once, without suspending the business. A call
-              already running finishes.
-            </p>
-          </div>
-        </div>
+        )}
       </fieldset>
       {editable && (
         <div className="flex justify-end">
@@ -283,5 +281,30 @@ export function TelephonySection() {
       )}
       <UnsavedChangesGuard dirty={form.formState.isDirty && !save.isPending} />
     </form>
+  )
+}
+
+type SwitchProps = { label: string; hint: string; field: UseFormRegisterReturn }
+
+function Switch({ label, hint, field }: SwitchProps) {
+  const id = useId()
+  return (
+    <div className="flex items-start gap-3">
+      <input
+        id={id}
+        type="checkbox"
+        aria-describedby={`${id}-hint`}
+        {...field}
+        className="mt-0.5 size-4 accent-accent"
+      />
+      <div className="flex flex-col gap-0.5">
+        <label htmlFor={id} className="font-medium">
+          {label}
+        </label>
+        <p id={`${id}-hint`} className="text-sm text-text-muted">
+          {hint}
+        </p>
+      </div>
+    </div>
   )
 }

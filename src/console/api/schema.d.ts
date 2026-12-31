@@ -1441,6 +1441,148 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campaigns */
+        get: operations["campaigns_api_v1_campaigns_get"];
+        put?: never;
+        /**
+         * Start Campaign
+         * @description Call everybody on a list, in turn with all other calls. Sending the same
+         *     Idempotency-Key again returns the campaign it started.
+         */
+        post: operations["start_campaign_api_v1_campaigns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{campaign_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Campaign */
+        get: operations["get_campaign_api_v1_campaigns__campaign_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{campaign_id}/calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Campaign Calls
+         * @description Each customer of the list and how it went, in the order of the file, 50 at a time.
+         */
+        get: operations["campaign_calls_api_v1_campaigns__campaign_id__calls_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/campaigns/{campaign_id}/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change Campaign
+         * @description Pause, resume or cancel. Repeating one is harmless; a call going on finishes.
+         */
+        post: operations["change_campaign_api_v1_campaigns__campaign_id___action__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contact-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Contact Lists */
+        get: operations["contact_lists_api_v1_contact_lists_get"];
+        put?: never;
+        /**
+         * Create Contact List
+         * @description Save names and numbers. The file itself stays in the browser. Every row is checked
+         *     again here; rows that cannot be called are listed, not saved.
+         */
+        post: operations["create_contact_list_api_v1_contact_lists_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contact-lists/{list_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Contact List */
+        get: operations["get_contact_list_api_v1_contact_lists__list_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Contact List
+         * @description Delete the names and numbers. The history of its calls stays.
+         */
+        delete: operations["delete_contact_list_api_v1_contact_lists__list_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contact-lists/{list_id}/estimate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Estimate Contact List
+         * @description What calling this list would take and cost at most.
+         */
+        get: operations["estimate_contact_list_api_v1_contact_lists__list_id__estimate_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -1742,7 +1884,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.price_set" | "billing.provider_cost_added" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.price_set" | "billing.provider_cost_added" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "contact_list.created" | "contact_list.deleted" | "campaign.started" | "campaign.paused" | "campaign.resumed" | "campaign.cancelled" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -1849,6 +1991,11 @@ export interface components {
             calling_window_end: string;
             /** Calling Window Start */
             calling_window_start: string;
+            /**
+             * Campaigns Enabled
+             * @description Whether the owner may call contact lists.
+             */
+            campaigns_enabled: boolean;
             /** Category */
             category: string | null;
             /**
@@ -1926,6 +2073,11 @@ export interface components {
             calling_window_end: string;
             /** Calling Window Start */
             calling_window_start: string;
+            /**
+             * Campaigns Enabled
+             * @description Whether the owner may call contact lists.
+             */
+            campaigns_enabled: boolean;
             /** Category */
             category: string | null;
             /**
@@ -1990,6 +2142,8 @@ export interface components {
             calling_window_end?: string | null;
             /** Calling Window Start */
             calling_window_start?: string | null;
+            /** Campaigns Enabled */
+            campaigns_enabled?: boolean | null;
             /** Category */
             category?: string | null;
             /** Daily Call Cap */
@@ -2174,7 +2328,7 @@ export interface components {
          * @description Who asked for the call (Phase 3 E11).
          * @enum {string}
          */
-        CallSource: "owner" | "lead_form" | "operator";
+        CallSource: "owner" | "lead_form" | "campaign" | "operator";
         /** CallStartedOut */
         CallStartedOut: {
             /**
@@ -2238,6 +2392,129 @@ export interface components {
              */
             updated_by: string | null;
         };
+        /**
+         * CampaignAction
+         * @enum {string}
+         */
+        CampaignAction: "pause" | "resume" | "cancel";
+        /** CampaignCallOut */
+        CampaignCallOut: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Call Id
+             * @description The newest call.
+             */
+            call_id: string | null;
+            /** Customer Name */
+            customer_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Next Attempt At
+             * @description Set when nobody answered yet.
+             */
+            next_attempt_at: string | null;
+            /** @description How the newest call went. */
+            outcome: components["schemas"]["CallOutcome"] | null;
+            /** Phone Masked */
+            phone_masked: string;
+            status: components["schemas"]["CampaignCallStatus"];
+        };
+        /**
+         * CampaignCallStatus
+         * @enum {string}
+         */
+        CampaignCallStatus: "waiting" | "calling" | "reached" | "not_reached" | "left_out" | "not_called";
+        /** CampaignCallsOut */
+        CampaignCallsOut: {
+            /** Items */
+            items: components["schemas"]["CampaignCallOut"][];
+            /**
+             * Next After
+             * @description Pass as `after` for the next page.
+             */
+            next_after: string | null;
+        };
+        /** CampaignIn */
+        CampaignIn: {
+            /**
+             * Consent
+             * @description The owner confirms these customers agreed to be called (must be true).
+             * @constant
+             */
+            consent: true;
+            /**
+             * List Id
+             * Format: uuid
+             */
+            list_id: string;
+        };
+        /** CampaignListOut */
+        CampaignListOut: {
+            /**
+             * Items
+             * @description The newest 50.
+             */
+            items: components["schemas"]["CampaignOut"][];
+        };
+        /** CampaignOut */
+        CampaignOut: {
+            /** Calling */
+            calling: number;
+            /** Contact Count */
+            contact_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /**
+             * Expires At
+             * Format: date-time
+             * @description Nobody is called after this.
+             */
+            expires_at: string;
+            held_back: components["schemas"]["HeldBack"] | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Left Out */
+            left_out: number;
+            /**
+             * List Id
+             * @description Null once the list is deleted.
+             */
+            list_id: string | null;
+            /** Name */
+            name: string;
+            /** Not Called */
+            not_called: number;
+            /** Not Reached */
+            not_reached: number;
+            /**
+             * Poll After Ms
+             * @description Ask again after this long; null once over.
+             */
+            poll_after_ms: number | null;
+            /** Reached */
+            reached: number;
+            status: components["schemas"]["CampaignStatus"];
+            /** Waiting */
+            waiting: number;
+        };
+        /**
+         * CampaignStatus
+         * @enum {string}
+         */
+        CampaignStatus: "running" | "paused" | "cancelled" | "finished";
         /** CheckOut */
         CheckOut: {
             /** Hint */
@@ -2258,6 +2535,95 @@ export interface components {
             password: string;
             /** Token */
             token: string;
+        };
+        /** ContactListDetailOut */
+        ContactListDetailOut: {
+            /**
+             * Contact Count
+             * @description How many can be called.
+             */
+            contact_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Invalid Count */
+            invalid_count: number;
+            /**
+             * Left Out
+             * @description The first 200 rows that are not called.
+             */
+            left_out: components["schemas"]["LeftOutRow"][];
+            /** Name */
+            name: string;
+            /** Opted Out Count */
+            opted_out_count: number;
+            /** Repeated Count */
+            repeated_count: number;
+        };
+        /** ContactListIn */
+        ContactListIn: {
+            /** Name */
+            name: string;
+            /** Rows */
+            rows: components["schemas"]["ContactRowIn"][];
+        };
+        /** ContactListOut */
+        ContactListOut: {
+            /**
+             * Contact Count
+             * @description How many can be called.
+             */
+            contact_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Invalid Count */
+            invalid_count: number;
+            /** Name */
+            name: string;
+            /** Opted Out Count */
+            opted_out_count: number;
+            /** Repeated Count */
+            repeated_count: number;
+        };
+        /** ContactListsOut */
+        ContactListsOut: {
+            /**
+             * Enabled
+             * @description Whether this business may call whole lists.
+             */
+            enabled: boolean;
+            /** Items */
+            items: components["schemas"]["ContactListOut"][];
+        };
+        /** ContactRowIn */
+        ContactRowIn: {
+            /** Name */
+            name?: string | null;
+            /**
+             * Phone
+             * @description As written; the server checks it.
+             */
+            phone: string;
+            /**
+             * Row
+             * @description The row's number in the owner's file.
+             */
+            row: number;
         };
         /**
          * CostItem
@@ -2329,11 +2695,39 @@ export interface components {
             /** Secret */
             secret: string;
         };
+        /** EstimateOut */
+        EstimateOut: {
+            /**
+             * All In Time
+             * @description False: some are not called before the 7 days are over.
+             */
+            all_in_time: boolean;
+            /** Calls Per Day */
+            calls_per_day: number;
+            /** Contacts */
+            contacts: number;
+            /**
+             * Days
+             * @description Calling days to try everybody once. An estimate.
+             */
+            days: number;
+            /**
+             * Highest Cost Paise
+             * @description If everybody answers and talks as long as allowed. Null: calls are free.
+             */
+            highest_cost_paise: number | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /**
+         * HeldBack
+         * @description Why nothing rings although the campaign is running. It goes on by itself.
+         * @enum {string}
+         */
+        HeldBack: "credits" | "daily_limit" | "spend_limit" | "outside_hours" | "calling_off";
         /** HoursIn */
         HoursIn: {
             /** Enabled */
@@ -2639,6 +3033,18 @@ export interface components {
             items: components["schemas"]["LedgerLineOut"][];
             /** Next Cursor */
             next_cursor: string | null;
+        };
+        /**
+         * LeftOut
+         * @description Why a row of the file is not called.
+         * @enum {string}
+         */
+        LeftOut: "invalid_phone" | "repeated" | "opted_out";
+        /** LeftOutRow */
+        LeftOutRow: {
+            reason: components["schemas"]["LeftOut"];
+            /** Row */
+            row: number;
         };
         /** LlmModelOut */
         LlmModelOut: {
@@ -6206,6 +6612,303 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TranscriptOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    campaigns_api_v1_campaigns_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignListOut"];
+                };
+            };
+        };
+    };
+    start_campaign_api_v1_campaigns_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_campaign_api_v1_campaigns__campaign_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campaign_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    campaign_calls_api_v1_campaigns__campaign_id__calls_get: {
+        parameters: {
+            query?: {
+                after?: string | null;
+            };
+            header?: never;
+            path: {
+                campaign_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignCallsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_campaign_api_v1_campaigns__campaign_id___action__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                campaign_id: string;
+                action: components["schemas"]["CampaignAction"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    contact_lists_api_v1_contact_lists_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactListsOut"];
+                };
+            };
+        };
+    };
+    create_contact_list_api_v1_contact_lists_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactListIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactListDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_contact_list_api_v1_contact_lists__list_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactListDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_contact_list_api_v1_contact_lists__list_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    estimate_contact_list_api_v1_contact_lists__list_id__estimate_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstimateOut"];
                 };
             };
             /** @description Validation Error */
