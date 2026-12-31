@@ -10,6 +10,7 @@ import { HeroChat } from "../components/HeroChat.tsx";
 import { CardIcon } from "../components/CardIcon.tsx";
 import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
+import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
 import { SetUp } from "./SetUp.tsx";
 
@@ -78,6 +79,7 @@ export function Hero() {
       <Purpose />
       <HowItWorks />
       <SetUp />
+      <HearVoices />
       <section className="section soft">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>

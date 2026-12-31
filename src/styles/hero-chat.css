@@ -99,19 +99,19 @@
   outline: 2px solid white;
   outline-offset: -3px;
 }
-.chat-thread {
+:is(.chat-thread, .voice-thread) {
   width: 100%;
   padding: 1em 1em 0.2em;
 }
-.chat-thread li {
+:is(.chat-thread, .voice-thread) li {
   position: relative;
   width: fit-content;
   max-width: 89%;
 }
-.chat-thread li + li {
+:is(.chat-thread, .voice-thread) li + li {
   margin-top: 0.7em;
 }
-.chat-thread .customer {
+:is(.chat-thread, .voice-thread) .customer {
   margin-left: auto;
 }
 .chat-bubble {
