@@ -1,5 +1,7 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "./theme.css";
 @import "./base.css";
 @import "./layout.css";
@@ -23,6 +25,8 @@
 @import "./get-started.css";
 @import "./unpinned.css";
 @import "./responsive.css";
+@import "./mobile-cards.css";
+@import "./fallback.css";
 @import "./mobile-cards.css";
 @import "./fallback.css";
 @source "../app";

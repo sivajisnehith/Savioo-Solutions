@@ -124,7 +124,45 @@ export function HowItWorks() {
               )}
             </ol>
           </article>
+    <>
+      <section className="how-hero">
+        <h1 className="display gsplit">
+          <Letters text="How It Works" />
+        </h1>
+        <LanguageStrip />
+      </section>
+      <section className="growth">
+        <h2 className="display grad reveal">
+          You grow
+          <br />
+          the business.
+        </h2>
+      </section>
+      <section className="stack wrap">
+        {steps.map(({ icon, title, items }, index) => (
+          <article style={sequence(index)} key={title}>
+            <i className="dim" />
+            <div>
+              <DotIcon name={icon} />
+              <h2>
+                <i>0{index + 1}</i> {title}
+              </h2>
+            </div>
+            <ol className="num" style={sequence(index + 1)}>
+              {items.map((item) =>
+                typeof item === "string" ? (
+                  <li key={item}>{item}</li>
+                ) : (
+                  <li key={item.speaker}>
+                    <b>{item.speaker}:</b> <span lang="te">“{item.quote}”</span>
+                  </li>
+                ),
+              )}
+            </ol>
+          </article>
         ))}
+      </section>
+    </>
       </section>
     </>
   );

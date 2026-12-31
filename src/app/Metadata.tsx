@@ -6,6 +6,7 @@ export function Metadata() {
       <title>{site.title}</title>
       <meta name="description" content={site.description} />
       <meta name="theme-color" content="#ffffff" />
+      <meta name="theme-color" content="#ffffff" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:title" content={site.title} />
