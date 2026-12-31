@@ -10,6 +10,7 @@ try {
   try {
     const page = await browser.newPage({
       reducedMotion: "reduce",
+      reducedMotion: "reduce",
       viewport: { width: 1200, height: 630 },
     });
     await page.goto(server.resolvedUrls.local[0]);
