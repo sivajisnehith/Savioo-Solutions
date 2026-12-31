@@ -2,7 +2,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, idempotent } from '../../api/client'
 import { isApiError } from '../../api/errors'
-import type { Campaign, ContactLists } from '../../api/types'
+import type { CallType, Campaign, ContactLists } from '../../api/types'
 import type { ContactRow } from './columns'
 
 const listKeys = {
@@ -79,8 +79,12 @@ export function useCampaigns(enabled: boolean) {
 export function useStartCampaign(listId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (key: string) =>
-      api.post('/campaigns', { list_id: listId, consent: true }, { headers: idempotent(key) }),
+    mutationFn: ({ key, callType }: { key: string; callType: CallType | null }) =>
+      api.post(
+        '/campaigns',
+        { list_id: listId, consent: true, ...(callType && { call_type: callType }) },
+        { headers: idempotent(key) },
+      ),
     onSuccess: (campaign) => {
       queryClient.setQueryData(listKeys.campaign(campaign.id), campaign)
       return queryClient.invalidateQueries({ queryKey: listKeys.campaigns })

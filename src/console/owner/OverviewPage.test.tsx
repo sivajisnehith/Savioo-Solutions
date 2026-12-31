@@ -21,6 +21,7 @@ const CALL: OwnerCall = {
   ended_at: '2026-12-13T05:03:10Z',
   duration_seconds: 125,
   charge_paise: 3000,
+  summary: null,
   poll_after_ms: null,
 }
 

@@ -1792,6 +1792,7 @@ export interface components {
              * Format: uuid
              */
             business_id: string;
+            call_type: components["schemas"]["CallType"];
             /** Closing Text */
             closing_text: string;
             /**
@@ -2356,6 +2357,40 @@ export interface components {
             request: components["schemas"]["CallRequestOut"] | null;
             status: components["schemas"]["OwnerCallStatus"];
         };
+        /**
+         * CallSummaryOut
+         * @description Written by a language model from the transcript, some seconds after the call.
+         */
+        CallSummaryOut: {
+            call_type: components["schemas"]["CallType"];
+            /** Details */
+            details: components["schemas"]["SummaryDetailOut"][];
+            /** Happened */
+            happened: string | null;
+            /**
+             * Next Step
+             * @description What the team must do; null: nothing.
+             */
+            next_step: string | null;
+            /**
+             * Promised
+             * @description What the agent said the business will do.
+             */
+            promised: string[];
+            /** @description Null unless ready, as is `happened`. */
+            result: components["schemas"]["SummaryResult"] | null;
+            status: components["schemas"]["SummaryStatus"];
+            /**
+             * Unanswered
+             * @description Questions the agent could not answer.
+             */
+            unanswered: string[];
+        };
+        /**
+         * CallType
+         * @enum {string}
+         */
+        CallType: "enquiry" | "promotion" | "service" | "booking";
         /** CallerIdListOut */
         CallerIdListOut: {
             /** Items */
@@ -2441,6 +2476,8 @@ export interface components {
         };
         /** CampaignIn */
         CampaignIn: {
+            /** @description What these calls are for. Null: what the agent's calls are for. */
+            call_type?: components["schemas"]["CallType"] | null;
             /**
              * Consent
              * @description The owner confirms these customers agreed to be called (must be true).
@@ -2630,10 +2667,17 @@ export interface components {
          * @enum {string}
          */
         CostItem: "phone_minute" | "stt_minute" | "tts_1000_characters" | "llm_input_million" | "llm_output_million";
+        /**
+         * DetailKey
+         * @enum {string}
+         */
+        DetailKey: "need" | "for_whom" | "budget" | "wanted_by" | "liked" | "objection" | "best_time" | "problem" | "agreed" | "unhappy" | "new_time";
         /** DraftCreateIn */
         DraftCreateIn: {
             /** Agent Name */
             agent_name?: string | null;
+            /** @description What its calls are for; their summaries look for that. */
+            call_type?: components["schemas"]["CallType"] | null;
             /** Closing Text */
             closing_text?: string | null;
             /**
@@ -2667,6 +2711,8 @@ export interface components {
         DraftPatchIn: {
             /** Agent Name */
             agent_name?: string | null;
+            /** @description What its calls are for; their summaries look for that. */
+            call_type?: components["schemas"]["CallType"] | null;
             /** Closing Text */
             closing_text?: string | null;
             /** Default Language */
@@ -3164,11 +3210,13 @@ export interface components {
             phone_masked: string;
             /**
              * Poll After Ms
-             * @description Ask again after this long; null once ended.
+             * @description Ask again after this long; null once ended and its summary is written.
              */
             poll_after_ms: number | null;
             source: components["schemas"]["CallSource"];
             status: components["schemas"]["OwnerCallStatus"];
+            /** @description Null while live, for calls nobody answered, and when summaries are off. */
+            summary: components["schemas"]["CallSummaryOut"] | null;
         };
         /**
          * OwnerCallStatus
@@ -3707,6 +3755,12 @@ export interface components {
              */
             phone: string;
         };
+        /** SummaryDetailOut */
+        SummaryDetailOut: {
+            key: components["schemas"]["DetailKey"];
+            /** Text */
+            text: string;
+        };
         /** SummaryOut */
         SummaryOut: {
             /**
@@ -3759,6 +3813,16 @@ export interface components {
             /** Timezone */
             timezone: string;
         };
+        /**
+         * SummaryResult
+         * @enum {string}
+         */
+        SummaryResult: "interested" | "call_back" | "not_interested" | "undecided" | "solved" | "needs_team" | "confirmed" | "wants_change" | "cancelled" | "unclear" | "wrong_person" | "opted_out" | "too_short";
+        /**
+         * SummaryStatus
+         * @enum {string}
+         */
+        SummaryStatus: "writing" | "ready" | "failed";
         /** SwitchBusinessIn */
         SwitchBusinessIn: {
             /**
@@ -6479,6 +6543,8 @@ export interface operations {
             query?: {
                 cursor?: string | null;
                 limit?: number;
+                /** @description Only calls that leave the team something to do. */
+                needs_team?: boolean;
             };
             header?: never;
             path?: never;

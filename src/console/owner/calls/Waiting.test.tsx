@@ -84,6 +84,7 @@ describe('a call that waits for the line', () => {
               ended_at: null,
               duration_seconds: null,
               charge_paise: null,
+              summary: null,
               poll_after_ms: null,
             }),
       ),

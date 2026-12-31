@@ -18,6 +18,7 @@ import { formatDateTime } from '../lib/format'
 import { callCost, formatDuration, phoneEnding, SOURCE_LABEL } from './calls/call-format'
 import { useCall, useTranscript } from './calls/call-queries'
 import { CallStatusBadge } from './calls/CallStatusBadge'
+import { SummaryView } from './calls/SummaryView'
 import { TranscriptView } from './calls/TranscriptView'
 import { Details } from './AccountSection'
 import { OWNER_LINK } from './owner-text'
@@ -75,7 +76,10 @@ function CallDetail({ call }: { call: OwnerCall }) {
       </time>,
     ],
     ['Mobile', phoneEnding(call.phone_masked)],
-    ['How it went', <CallStatusBadge key="outcome" call={call} />],
+    [
+      'How it went',
+      <CallStatusBadge key="outcome" call={{ status: call.status, outcome: call.outcome }} />,
+    ],
     [
       'Length',
       call.duration_seconds !== null
@@ -92,15 +96,23 @@ function CallDetail({ call }: { call: OwnerCall }) {
     <>
       <BackLink />
       <PageHeader title={`Call with ${who}`} app={OWNER_APP_NAME} />
+      {/* On a phone the summary comes first; on a wide screen the facts stand beside it. */}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 lg:order-1">
+        {call.summary && (
+          <Panel title="Summary">
+            <SummaryView summary={call.summary} />
+          </Panel>
+        )}
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <Panel title="About this call">
             <Details rows={rows} />
           </Panel>
         </div>
-        <Panel title="What was said">
-          <Transcript call={call} />
-        </Panel>
+        <div className="min-w-0 lg:col-start-1">
+          <Panel title="What was said">
+            <Transcript call={call} />
+          </Panel>
+        </div>
       </div>
     </>
   )

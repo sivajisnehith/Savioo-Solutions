@@ -1,5 +1,6 @@
 // The agent profile form: rules (from the server's limits), labels and conversions.
 import { z } from 'zod'
+import { CALL_TYPE_LABEL } from '../../lib/call-types'
 import type { AgentDraftBody, AgentOptions, AgentProfile, Business } from '../../api/types'
 
 type Language = NonNullable<AgentDraftBody['default_language']>
@@ -71,6 +72,7 @@ export function agentSchema(options: AgentOptions) {
     system_instructions: text('instructions', limits.system_instructions),
     default_language: z.string(),
     language_policy: z.enum(['match_customer', 'business_instructions']),
+    call_type: z.enum(['enquiry', 'promotion', 'service', 'booking']),
     voice: z.string().min(1, 'Choose a voice.'),
     llm_model_id: z.string().min(1, 'Choose a model.'),
     max_turns: z
@@ -101,6 +103,7 @@ export function agentValues(options: AgentOptions, profile?: AgentProfile): Agen
     system_instructions: profile?.system_instructions ?? '',
     default_language: profile?.default_language ?? 'hi-IN',
     language_policy: profile?.language_policy ?? 'match_customer',
+    call_type: profile?.call_type ?? 'enquiry',
     voice: profile
       ? voiceKey(profile.tts_model, profile.tts_speaker)
       : voice
@@ -121,6 +124,7 @@ export function agentBody(values: AgentValues) {
     // One of options.languages, which the select offers; the server checks it again.
     default_language: values.default_language as Language,
     language_policy: values.language_policy,
+    call_type: values.call_type,
     tts_model: values.voice.slice(0, cut),
     tts_speaker: values.voice.slice(cut + 1),
     llm_model_id: values.llm_model_id,
@@ -136,6 +140,7 @@ export const AGENT_FIELDS = {
   system_instructions: 'system_instructions',
   default_language: 'default_language',
   language_policy: 'language_policy',
+  call_type: 'call_type',
   tts_model: 'voice',
   tts_speaker: 'voice',
   llm_model_id: 'llm_model_id',
@@ -162,6 +167,7 @@ export const AGENT_COMPARED: ReadonlyArray<{
     label: 'Language choice',
     show: (p) => POLICY_LABELS[p.language_policy] ?? p.language_policy,
   },
+  { key: 'call_type', label: 'Calls are for', show: (p) => CALL_TYPE_LABEL[p.call_type] },
   { key: 'tts_speaker', label: 'Voice', show: (p) => `${p.tts_speaker} (${p.tts_model})` },
   { key: 'llm_model_id', label: 'Model' },
   { key: 'max_turns', label: 'Most replies per call' },

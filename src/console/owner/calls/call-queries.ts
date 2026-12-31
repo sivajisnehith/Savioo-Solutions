@@ -7,7 +7,7 @@ import type { OwnerCall } from '../../api/types'
 export const callKeys = {
   all: ['owner', 'calls'] as const,
   active: ['owner', 'calls', 'active'] as const,
-  history: ['owner', 'calls', 'history'] as const,
+  history: (needsTeam: boolean) => ['owner', 'calls', 'history', { needsTeam }] as const,
   recent: ['owner', 'calls', 'recent'] as const,
   one: (callId: string) => ['owner', 'calls', 'one', callId] as const,
   transcript: (callId: string) => ['owner', 'calls', 'one', callId, 'transcript'] as const,
@@ -15,10 +15,10 @@ export const callKeys = {
 
 const LIVE_REFRESH_MS = 5_000
 
-/** How often to read a list again: only while a call in it is live, so its row turns into
- * how it went. */
+/** How often to read a list again: only while a call in it is live or its summary is being
+ * written, so its row turns into how it went. */
 export function whileLive(calls: readonly OwnerCall[] = []): number | false {
-  return calls.some((call) => call.status !== 'ended') ? LIVE_REFRESH_MS : false
+  return calls.some((call) => call.poll_after_ms !== null) ? LIVE_REFRESH_MS : false
 }
 
 export function useCall(callId: string) {

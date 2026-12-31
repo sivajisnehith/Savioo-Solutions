@@ -279,6 +279,9 @@
             "title": "Business Id",
             "type": "string"
           },
+          "call_type": {
+            "$ref": "#/components/schemas/CallType"
+          },
           "closing_text": {
             "title": "Closing Text",
             "type": "string"
@@ -381,6 +384,7 @@
           "tts_speaker",
           "llm_model_id",
           "max_turns",
+          "call_type",
           "created_by",
           "created_at",
           "updated_at",
@@ -1937,6 +1941,96 @@
         "title": "CallStartedOut",
         "type": "object"
       },
+      "CallSummaryOut": {
+        "description": "Written by a language model from the transcript, some seconds after the call.",
+        "properties": {
+          "call_type": {
+            "$ref": "#/components/schemas/CallType"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/SummaryDetailOut"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "happened": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Happened"
+          },
+          "next_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the team must do; null: nothing.",
+            "title": "Next Step"
+          },
+          "promised": {
+            "description": "What the agent said the business will do.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Promised",
+            "type": "array"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SummaryResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null unless ready, as is `happened`."
+          },
+          "status": {
+            "$ref": "#/components/schemas/SummaryStatus"
+          },
+          "unanswered": {
+            "description": "Questions the agent could not answer.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Unanswered",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "call_type",
+          "result",
+          "happened",
+          "next_step",
+          "unanswered",
+          "promised",
+          "details"
+        ],
+        "title": "CallSummaryOut",
+        "type": "object"
+      },
+      "CallType": {
+        "enum": [
+          "enquiry",
+          "promotion",
+          "service",
+          "booking"
+        ],
+        "title": "CallType",
+        "type": "string"
+      },
       "CallerIdListOut": {
         "properties": {
           "items": {
@@ -2160,6 +2254,17 @@
       "CampaignIn": {
         "additionalProperties": false,
         "properties": {
+          "call_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What these calls are for. Null: what the agent's calls are for."
+          },
           "consent": {
             "const": true,
             "description": "The owner confirms these customers agreed to be called (must be true).",
@@ -2586,6 +2691,23 @@
         "title": "CostItem",
         "type": "string"
       },
+      "DetailKey": {
+        "enum": [
+          "need",
+          "for_whom",
+          "budget",
+          "wanted_by",
+          "liked",
+          "objection",
+          "best_time",
+          "problem",
+          "agreed",
+          "unhappy",
+          "new_time"
+        ],
+        "title": "DetailKey",
+        "type": "string"
+      },
       "DraftCreateIn": {
         "additionalProperties": false,
         "properties": {
@@ -2601,6 +2723,17 @@
               }
             ],
             "title": "Agent Name"
+          },
+          "call_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What its calls are for; their summaries look for that."
           },
           "closing_text": {
             "anyOf": [
@@ -2758,6 +2891,17 @@
               }
             ],
             "title": "Agent Name"
+          },
+          "call_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What its calls are for; their summaries look for that."
           },
           "closing_text": {
             "anyOf": [
@@ -4060,7 +4204,7 @@
                 "type": "null"
               }
             ],
-            "description": "Ask again after this long; null once ended.",
+            "description": "Ask again after this long; null once ended and its summary is written.",
             "title": "Poll After Ms"
           },
           "source": {
@@ -4068,6 +4212,17 @@
           },
           "status": {
             "$ref": "#/components/schemas/OwnerCallStatus"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallSummaryOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null while live, for calls nobody answered, and when summaries are off."
           }
         },
         "required": [
@@ -4082,6 +4237,7 @@
           "ended_at",
           "duration_seconds",
           "charge_paise",
+          "summary",
           "poll_after_ms"
         ],
         "title": "OwnerCallOut",
@@ -5383,6 +5539,23 @@
         "title": "StartCallIn",
         "type": "object"
       },
+      "SummaryDetailOut": {
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/DetailKey"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text"
+        ],
+        "title": "SummaryDetailOut",
+        "type": "object"
+      },
       "SummaryOut": {
         "properties": {
           "adjustments_paise": {
@@ -5476,6 +5649,34 @@
         ],
         "title": "SummaryOut",
         "type": "object"
+      },
+      "SummaryResult": {
+        "enum": [
+          "interested",
+          "call_back",
+          "not_interested",
+          "undecided",
+          "solved",
+          "needs_team",
+          "confirmed",
+          "wants_change",
+          "cancelled",
+          "unclear",
+          "wrong_person",
+          "opted_out",
+          "too_short"
+        ],
+        "title": "SummaryResult",
+        "type": "string"
+      },
+      "SummaryStatus": {
+        "enum": [
+          "writing",
+          "ready",
+          "failed"
+        ],
+        "title": "SummaryStatus",
+        "type": "string"
       },
       "SwitchBusinessIn": {
         "properties": {
@@ -9853,6 +10054,18 @@
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
+            }
+          },
+          {
+            "description": "Only calls that leave the team something to do.",
+            "in": "query",
+            "name": "needs_team",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Only calls that leave the team something to do.",
+              "title": "Needs Team",
+              "type": "boolean"
             }
           }
         ],

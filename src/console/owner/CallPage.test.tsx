@@ -26,6 +26,7 @@ const LIVE: OwnerCall = {
   ended_at: null,
   duration_seconds: null,
   charge_paise: null,
+  summary: null,
   poll_after_ms: 30, // fast, so tests see the call move on
 }
 
