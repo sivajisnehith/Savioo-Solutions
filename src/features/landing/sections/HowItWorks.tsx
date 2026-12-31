@@ -16,8 +16,8 @@ const steps = [
     title: "An Enquiry",
     items: [
       "Someone asks about your business and agrees to a call.",
-      "It can come from your website form or a Google Form.",
-      "It can also come from a Facebook or Instagram lead ad.",
+      "You add them yourself or upload a contact list.",
+      "Website forms and lead ads are coming soon.",
     ],
   },
   {

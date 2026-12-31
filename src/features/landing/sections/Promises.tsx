@@ -5,7 +5,7 @@ const promises = [
   {
     icon: UserCheck,
     title: "No cold calling.",
-    text: "Savioo only rings people who already enquired with you and expect a follow-up call.",
+    text: "Savioo only rings people who agreed to a call from your business.",
   },
   {
     icon: Clock,

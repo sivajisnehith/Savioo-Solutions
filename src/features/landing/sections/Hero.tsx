@@ -9,6 +9,7 @@ import { HeroChat } from "../components/HeroChat.tsx";
 import { CardIcon } from "../components/CardIcon.tsx";
 import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
+import { Faq } from "./Faq.tsx";
 import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
 import { Pricing } from "./Pricing.tsx";
@@ -83,7 +84,8 @@ export function Hero() {
       <HearVoices />
       <Pricing />
       <Promises />
-      <section className="section">
+      <Faq />
+      <section className="section soft">
         <div className="wrap">
           <p className="eyebrow grad-s reveal">Take the tour</p>
           <h2 className="h-split reveal">
