@@ -1,0 +1,143 @@
+.words {
+  flex: 1;
+  min-height: 0;
+  align-self: stretch;
+  margin: 1.1rem 0 0.7rem;
+  overflow: hidden;
+  transition: opacity 0.5s;
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 16%,
+    #000 78%,
+    transparent
+  );
+  mask-image: linear-gradient(transparent, #000 16%, #000 78%, transparent);
+}
+.words p {
+  height: 4.5rem;
+  padding: 0 1.5rem;
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0.3;
+  transition: opacity 0.45s;
+}
+.words p.now {
+  opacity: 1;
+}
+.words small {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+}
+.words .us small {
+  color: #ffb834;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 4.1rem);
+  gap: 0.95rem 1.25rem;
+  justify-items: center;
+  margin-bottom: 1.9rem;
+  transition: opacity 0.5s;
+}
+.keys div {
+  width: 4.1rem;
+  height: 4.1rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+  display: grid;
+  place-items: center;
+}
+.keys svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: #fff;
+}
+.keys .end {
+  grid-column: 2;
+  background: #eb3b30;
+}
+.keys .end svg {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  bottom: 0.5rem;
+  width: 7rem;
+  height: 0.28rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+}
+.ended .words {
+  opacity: 0.22;
+}
+.ended .keys {
+  opacity: 0.3;
+}
+.sheet {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--nav-h) / 2);
+  width: 22rem;
+  height: 17rem;
+  margin: -8.5rem 0 0 -11rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 0.7rem;
+  background: #fff;
+  opacity: 0;
+  will-change: transform;
+  box-shadow:
+    0 0 0 1px rgba(24, 20, 60, 0.07),
+    0 1.4rem 2.8rem -0.8rem rgba(24, 20, 60, 0.22);
+}
+.sheet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.sheet h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.sheet header span {
+  font-size: max(0.88rem, 11px);
+  color: var(--muted);
+}
+.sheet dl {
+  margin: 0;
+}
+.sheet dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 1.04rem;
+}
+.sheet dt {
+  color: var(--muted);
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 600;
+}
+.sheet .good {
+  color: #1f7a5c;
+}
+.sheet p {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin-top: 0.6rem;
+}
+.sheet p small {
+  display: block;
+  font-size: max(0.86rem, 11px);
+  color: var(--muted);
+}

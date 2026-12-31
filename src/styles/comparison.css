@@ -1,0 +1,74 @@
+.same {
+  height: 270svh;
+}
+.same-t {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 6.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.same svg.flow {
+  position: absolute;
+  left: 0;
+  top: var(--nav-h);
+  width: 100%;
+  height: calc(50% - var(--nav-h) - 5vw);
+  fill: none;
+  stroke: url(#flowg);
+  stroke-width: 1;
+}
+.same .rule {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  bottom: 8%;
+  width: 1px;
+  background: var(--line);
+}
+.duo {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  top: calc(50% + 6svh);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.304rem;
+  width: min(70rem, 100% - 48px);
+}
+.duo article {
+  background: var(--card);
+  border-radius: 1.434rem;
+  padding: 1.825rem 2.086rem 2.216rem;
+}
+.duo header {
+  display: flex;
+  align-items: center;
+  gap: 1.173rem;
+  margin-bottom: 1.695rem;
+}
+.duo .dots {
+  width: 4.563rem;
+  height: 4.563rem;
+}
+.duo h3 {
+  font-size: 1.88rem;
+  font-weight: 700;
+}
+.duo .num > li {
+  font-size: 1.05rem;
+  border: 0;
+  padding: 0 0 1.304rem 2.999rem;
+}
+.duo .num > li:last-child {
+  padding-bottom: 0;
+}
+
+.plain h2.c {
+  text-align: center;
+  font-size: min(4.15rem, 9.5vw);
+  margin-bottom: 4.042rem;
+}

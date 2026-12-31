@@ -1,0 +1,52 @@
+.next {
+  padding-top: 5.4rem;
+}
+.next-link {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.next-row {
+  display: flex;
+  align-items: center;
+  gap: 2.216rem;
+}
+.next h2 {
+  font-size: min(5.65rem, 10.5vw);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  transition: opacity 0.25s;
+}
+.next canvas {
+  position: absolute;
+  left: -5.867rem;
+  top: -3.911rem;
+  width: calc(100% + 11.734rem);
+  height: calc(100% + 7.822rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.next-link.on canvas {
+  opacity: 1;
+}
+.next-link.on h2 {
+  opacity: 0;
+}
+.next svg {
+  flex: none;
+  width: 3.259rem;
+  transition: transform 0.4s;
+}
+.next-link.on svg {
+  transform: translateX(0.652rem) scale(1.1);
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: max(0.782rem, 11px);
+  color: var(--faint);
+  padding: 3.6rem 0 2.216rem;
+}

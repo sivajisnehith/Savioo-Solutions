@@ -1,0 +1,139 @@
+.how-hero {
+  height: 62svh;
+  min-height: 27rem;
+  padding-top: calc(var(--nav-h) + 11svh);
+  text-align: center;
+}
+.how-hero h1 {
+  font-size: min(7.6rem, 9.6vw);
+}
+.how-hero .ch {
+  opacity: 0;
+  filter: blur(0.913rem);
+  animation: chin 0.8s calc(var(--i, 0) * 75ms + 0.1s) forwards;
+}
+@keyframes chin {
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.langs {
+  overflow: hidden;
+  margin-top: 4.042rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  animation: chin 1s 0.5s both;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.langs ul {
+  display: flex;
+  width: max-content;
+  animation: slide 95s linear infinite;
+}
+.langs li {
+  font-size: max(0.913rem, 12.5px);
+  font-weight: 600;
+  background: var(--soft);
+  border-radius: 6.454rem;
+  padding: 0.456rem 1.108rem;
+  margin-right: 0.913rem;
+  white-space: nowrap;
+}
+.langs li::before {
+  content: "";
+  display: inline-block;
+  width: 0.391rem;
+  height: 0.391rem;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 0.652rem;
+  vertical-align: 2px;
+}
+.growth {
+  min-height: 54svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.growth h2 {
+  font-size: min(10rem, 16vw);
+  padding-bottom: 0.15em;
+}
+.stack {
+  padding-bottom: 2svh;
+}
+.stack article {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.304rem + var(--i, 0) * 0.456rem);
+  min-height: min(76svh, 46.935rem);
+  margin-bottom: 2.868rem;
+  border-radius: 1.564rem;
+  background: var(--soft);
+  will-change: transform;
+  transform-origin: 50% 0;
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  align-items: center;
+  padding: 4.824rem 3.781rem;
+}
+.stack .dim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--shade));
+  opacity: 0;
+  pointer-events: none;
+}
+.stack .dots {
+  width: 4.954rem;
+  height: 4.954rem;
+  margin-bottom: 1.173rem;
+}
+.stack h2 {
+  font-size: min(2.7rem, 8vw);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.stack h2 i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.num {
+  counter-reset: n step var(--i);
+}
+.num > li {
+  position: relative;
+  padding: 0 0 1.434rem 3.259rem;
+  font-size: 1.1rem;
+}
+.num > li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.304rem;
+}
+.num > li:last-child {
+  padding-bottom: 0;
+}
+.num > li::before {
+  counter-increment: n;
+  content: counter(step) "." counter(n);
+  position: absolute;
+  left: 0;
+  font-size: max(0.782rem, 11px);
+  color: var(--faint);
+  margin-top: 1px;
+}
+.num b {
+  font-weight: 700;
+}

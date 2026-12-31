@@ -1,0 +1,126 @@
+.call-demo {
+  height: 260svh;
+}
+.phone {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(50% + var(--nav-h) / 2);
+  translate: -50% -50%;
+  width: 20.6rem;
+  height: 42.4rem;
+}
+.device-frame {
+  padding: 0.3em;
+  border-radius: 3.5em;
+  background: linear-gradient(
+    100deg,
+    #55565c,
+    #a9aab0 6%,
+    #6b6c72 14%,
+    #3c3d42 50%,
+    #6b6c72 86%,
+    #b4b5bb 94%,
+    #4a4b51
+  );
+  box-shadow:
+    0 0 0 1px #2a2b2f,
+    0 2.2em 4.5em -1em rgba(24, 20, 60, 0.38),
+    0 0.6em 1.4em rgba(24, 20, 60, 0.16);
+}
+.device-frame > i {
+  position: absolute;
+  width: 0.22em;
+  background: linear-gradient(90deg, #3a3b40, #85868c);
+  border-radius: 0.2em 0 0 0.2em;
+  left: -0.22em;
+} /* side buttons */
+.device-frame > i:nth-of-type(1) {
+  top: 8em;
+  height: 1.7em;
+}
+.device-frame > i:nth-of-type(2) {
+  top: 11.2em;
+  height: 3.2em;
+}
+.device-frame > i:nth-of-type(3) {
+  top: 15.2em;
+  height: 3.2em;
+}
+.device-frame > i:nth-of-type(4) {
+  left: auto;
+  right: -0.22em;
+  top: 12.4em;
+  height: 5em;
+  transform: scaleX(-1);
+}
+.glass {
+  position: relative;
+  height: 100%;
+  border: 0.55em solid #050507;
+  border-radius: 3.2em;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 45% at 50% 0, #34306b, transparent),
+    linear-gradient(#191832, #0b0b14 62%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.island {
+  position: absolute;
+  top: 0.75em;
+  left: 50%;
+  width: 5.4em;
+  height: 1.55em;
+  margin-left: -2.7em;
+  border-radius: 1em;
+  background: #000;
+}
+.island::after {
+  content: "";
+  position: absolute;
+  right: 0.42em;
+  top: 0.42em;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #2b3a63, #0b0d18 60%);
+}
+.status {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.6rem 0 1.9rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.status svg {
+  height: 0.82rem;
+  width: auto;
+  fill: currentColor;
+}
+.caller {
+  text-align: center;
+  margin-top: 1.9rem;
+}
+.caller svg {
+  width: 3.9rem;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.35rem;
+}
+.caller b {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.caller span {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.62);
+}

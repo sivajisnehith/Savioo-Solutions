@@ -1,0 +1,151 @@
+@media (max-width: 899px) {
+  .stack {
+    padding-bottom: 0;
+  }
+  .stack article {
+    padding: 22px 20px 10px;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+  }
+  .stack article > div:first-of-type:not(.dim) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stack .dots {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    margin: 0;
+  }
+  .stack h2 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+  .duo article {
+    padding: 22px 20px;
+  }
+  .duo .dots {
+    width: 46px;
+    height: 46px;
+    flex: none;
+  }
+  .duo h3 {
+    font-size: 1.35rem;
+  }
+  .duo header {
+    margin-bottom: 18px;
+    gap: 14px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    column-gap: 18px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .card .dots {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    grid-row: span 2;
+  }
+  .card h3 {
+    font-size: 1.22rem;
+    margin-bottom: 4px;
+  }
+  .card p {
+    font-size: 15px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .anim-card {
+    display: block;
+    padding: 22px 20px 22px 124px;
+    min-height: 124px;
+  }
+  .anim-card h3 {
+    margin-top: 0;
+  }
+  .anim-card canvas {
+    left: -20px;
+    top: -46px;
+    transform: scale(0.58);
+    transform-origin: 0 0;
+  }
+  .voice {
+    display: block;
+    padding: 16px 18px;
+  }
+  .voice h3 {
+    margin: 0;
+  }
+  .scrub {
+    height: 46px;
+    margin-top: 10px;
+  }
+  .more {
+    margin-top: 22px;
+    font-size: 15px;
+  }
+  .refs {
+    gap: 12px;
+    padding-top: 0;
+  }
+  .ref {
+    min-height: 0;
+    padding: 18px;
+    gap: 16px;
+    border-radius: 18px;
+  }
+  .ref .dots {
+    width: 50px;
+    height: 50px;
+  }
+  .ref h2 {
+    font-size: 1.22rem;
+  }
+  .ref p {
+    font-size: 15px;
+  }
+  .rates tr {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .rates .table tbody th,
+  .rates .table td {
+    padding: 0;
+    border: 0;
+  }
+  .rates .table td::before {
+    display: none;
+  }
+  .rates .table td:last-child {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .rates h2 {
+    font-size: min(4rem, 9.4vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .langs ul,
+  .grad {
+    animation: none !important;
+  }
+}

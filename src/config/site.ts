@@ -1,14 +1,14 @@
 import { validateLinks } from "./links.ts";
-const name = "Saarthi";
-const links = validateLinks({ pilotUrl: "", publicOrigin: "" });
+const name = "Savioo Solutions";
+const email = "vaani.snehith@gmail.com";
+const mail = (subject: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 export const site = {
   name,
-  logo: name,
-  ownerLoginPath: "/app/login",
-  speaker: name,
-  title: name + " — AI follow-up calls for Indian businesses",
+  title: name + " · AI voice agents",
   description:
-    name +
-    " calls people who have already made an enquiry and answers their product questions using your business’s approved FAQs.",
-  ...links,
+    "Savioo phones the people who enquired with your business, talks in everyday Telugu and answers from the information you approve.",
+  pilot: mail("Book a Savioo pilot"),
+  pricing: mail("Savioo pricing enquiry"),
+  ...validateLinks({ appUrl: "https://voice.savioo.in/app", publicOrigin: "" }),
 } as const;

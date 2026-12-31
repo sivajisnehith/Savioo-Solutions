@@ -1,0 +1,93 @@
+.voices-hero {
+  position: relative;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+.voices-hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.voices-hero h1 {
+  font-size: min(9.05rem, 20vw);
+  margin-top: 2.607rem;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.voices-hero h1.in {
+  opacity: 1;
+}
+.fall {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #3d5fd2;
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+.time {
+  height: 250svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.track {
+  will-change: transform;
+  display: flex;
+  width: 200vw;
+  height: 100%;
+}
+.panel {
+  width: 100vw;
+  padding-top: 16svh;
+  flex: none;
+}
+.panel .wrap {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+}
+.panel h2,
+.plain h2 {
+  font-size: min(3.5rem, 9vw);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  margin-top: 0.652rem;
+}
+.panel h2 .grad-s {
+  padding-bottom: 0.1em;
+}
+.panel .num > li {
+  font-size: 1.108rem;
+}
+.panel .num ul li {
+  font-size: max(1.01rem, 12.5px);
+  padding: 0.326rem 0 0 1.173rem;
+  position: relative;
+}
+.panel .num ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.978rem;
+  width: 0.326rem;
+  height: 0.326rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.stage > canvas {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 34svh;
+  pointer-events: none;
+}
