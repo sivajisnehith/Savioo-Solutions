@@ -54,23 +54,35 @@
   font-weight: 400;
   opacity: 0.8;
 }
-.login {
-  position: relative;
+.nav-actions {
+  display: flex;
   flex: none;
-  background: var(--accent);
-  color: #fff;
+  gap: 0.7rem;
+}
+.nav-button {
+  position: relative;
   font-size: max(0.847rem, 12.5px);
   font-weight: 600;
   line-height: 1;
   padding: 0.65rem 1.1rem;
   border-radius: 6.454rem;
+  color: #5636b3;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
   white-space: nowrap;
-  transition: background 0.25s;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
-.login:hover {
+.login {
+  background: var(--accent);
+  color: #fff;
+}
+.nav-button:hover {
   background: var(--ink);
+  box-shadow: none;
+  color: #fff;
 }
-.login::after {
+.nav-button::after {
   content: "";
   position: absolute;
   inset: -8px -4px;
@@ -90,13 +102,17 @@
 .topics a:focus-visible {
   outline-offset: -2px;
 }
-:where(#purpose, #how-it-works) {
+:where(#purpose, #how-it-works, #pricing, #promises, #faq, #book-a-pilot) {
   scroll-margin-top: var(--nav-h);
 }
 .view:focus,
 #main:focus,
 #purpose:focus,
 #how-it-works:focus,
+#pricing:focus,
+#promises:focus,
+#faq:focus,
+#book-a-pilot:focus,
 #recordings:focus {
   outline: none;
 }

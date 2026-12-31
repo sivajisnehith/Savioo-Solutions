@@ -1,48 +1,62 @@
+import { Bot, Clock, PhoneOff, RotateCcw, UserCheck } from "lucide-react";
+import { CardIcon } from "../components/CardIcon.tsx";
+
+const promises = [
+  {
+    icon: UserCheck,
+    title: "No cold calling.",
+    text: "Savioo only rings people who agreed to a call from your business.",
+  },
+  {
+    icon: Clock,
+    title: "Polite hours, every day.",
+    text: "Calls go out between 9 am and 9 pm. Anything that arrives later waits until morning.",
+  },
+  {
+    icon: RotateCcw,
+    title: "We try again, but not forever.",
+    text: "If nobody picks up, it waits 30 minutes and tries again, up to three calls in all.",
+  },
+  {
+    icon: PhoneOff,
+    title: "We stop when asked.",
+    text: "Someone who says “don’t call me” goes on a do-not-call list and is never rung again.",
+  },
+  {
+    icon: Bot,
+    title: "We don’t hide the AI.",
+    text: "The call should feel natural, but if someone asks, it says it is an automated assistant.",
+  },
+] as const;
+
 export function Promises() {
   return (
-    <>
-      <section className="page-hero">
-        <p className="eyebrow grad-s">How we call</p>
-        <h1>Our Promises</h1>
-        <p>Rules every Savioo call follows.</p>
-      </section>
-      <ol className="prose">
-        <li className="reveal">
-          <h2>No cold calling.</h2>
-          <p>
-            Savioo only rings people who already enquired with you and expect a
-            follow-up call.
-          </p>
-        </li>
-        <li className="reveal">
-          <h2>Polite hours, every day.</h2>
-          <p>
-            Calls go out between 9 am and 9 pm. Anything that arrives later
-            waits until morning.
-          </p>
-        </li>
-        <li className="reveal">
-          <h2>We try again, but not forever.</h2>
-          <p>
-            If nobody picks up, it waits 30 minutes and tries again, up to three
-            calls in all.
-          </p>
-        </li>
-        <li className="reveal">
-          <h2>We stop when asked.</h2>
-          <p>
-            Someone who says “don’t call me” goes on a do-not-call list and is
-            never rung again.
-          </p>
-        </li>
-        <li className="reveal">
-          <h2>We don’t hide the AI.</h2>
-          <p>
-            The call should feel natural, but if someone asks, it says it is an
-            automated assistant.
-          </p>
-        </li>
-      </ol>
-    </>
+    <section
+      className="section soft"
+      id="promises"
+      tabIndex={-1}
+      aria-labelledby="promises-title"
+    >
+      <div className="wrap promises">
+        <header>
+          <p className="eyebrow grad-s reveal">How we call</p>
+          <h2 className="h-split reveal" id="promises-title">
+            Our Promises
+          </h2>
+          <p className="reveal">Rules every Savioo call follows.</p>
+        </header>
+        <ul>
+          {promises.map(({ icon, title, text }) => (
+            <li className="reveal" key={title}>
+              <CardIcon icon={icon} />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

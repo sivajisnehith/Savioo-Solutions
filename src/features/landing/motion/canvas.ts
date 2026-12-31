@@ -44,31 +44,3 @@ export function dot(c: Path2D | Brush, x: number, y: number, r: number) {
   c.moveTo(x + r, y);
   c.arc(x, y, r, 0, TAU);
 }
-
-/** Turn text into a grid of dot positions, relative to the text's left edge and baseline. */
-export function textDots(
-  text: string,
-  size: number,
-  weight: number,
-  step: number,
-  family = getComputedStyle(document.body).fontFamily,
-) {
-  const cv = document.createElement("canvas"),
-    c = context(cv, true);
-  const font = `${weight} ${size}px ${family}`;
-  c.font = font;
-  c.letterSpacing = `${-size * 0.025}px`;
-  const width = c.measureText(text).width;
-  cv.width = Math.ceil(width + step);
-  cv.height = Math.ceil(size * 1.4);
-  c.font = font;
-  c.letterSpacing = `${-size * 0.025}px`;
-  c.fillText(text, 0, size);
-  const data = c.getImageData(0, 0, cv.width, cv.height).data,
-    pts = [];
-  for (let y = step / 2; y < cv.height; y += step)
-    for (let x = step / 2; x < cv.width; x += step)
-      if ((data[((y | 0) * cv.width + (x | 0)) * 4 + 3] ?? 0) > 120)
-        pts.push({ x, y: y - size });
-  return { pts, width };
-}

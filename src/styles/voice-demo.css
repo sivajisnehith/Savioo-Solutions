@@ -1,3 +1,12 @@
+#recordings {
+  scroll-margin-top: calc(var(--nav-h) + 2.5rem);
+}
+/* Beside the heading, the phone starts higher. Keep its top in view too. */
+@media (min-width: 900px) {
+  #recordings {
+    scroll-margin-top: calc(var(--nav-h) + 7.5rem);
+  }
+}
 .voice-demo {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -157,4 +166,14 @@
   .voice-pick b + small {
     display: none;
   }
+}
+.voice-files {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  list-style: none;
+}
+.voice-files audio {
+  display: block;
+  width: 100%;
 }

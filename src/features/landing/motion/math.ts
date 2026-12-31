@@ -14,22 +14,3 @@ export function rng(seed: number) {
 }
 export const pinned = (r: DOMRect) =>
   clamp(-r.top / Math.max(1, r.height - innerHeight));
-const STOPS = [
-  [51, 80, 216],
-  [44, 154, 178],
-  [79, 91, 216],
-  [138, 73, 192],
-  [201, 60, 114],
-];
-export function gradAt(u: number) {
-  const x = clamp(u) * (STOPS.length - 1);
-  const i = Math.min(STOPS.length - 2, Math.floor(x));
-  const start = STOPS[i],
-    end = STOPS[i + 1];
-  if (!start || !end) return "#3350d8";
-  return (
-    "rgb(" +
-    start.map((c, k) => Math.round(lerp(c, end[k] ?? c, x - i))).join() +
-    ")"
-  );
-}

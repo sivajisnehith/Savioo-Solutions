@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Footer } from "../features/landing/components/Footer.tsx";
 import { Navigation } from "../features/landing/components/Navigation.tsx";
 export function Layout({ children }: { readonly children: ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export function Layout({ children }: { readonly children: ReactNode }) {
       <main id="main" tabIndex={-1}>
         {children}
       </main>
+      <Footer />
     </>
   );
 }

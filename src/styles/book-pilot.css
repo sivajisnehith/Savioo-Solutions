@@ -1,0 +1,50 @@
+.pilot {
+  padding: 5.4rem 2rem;
+  border-radius: 2rem;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(60% 95% at 0% 0%, #050a4a, transparent 86%),
+    radial-gradient(60% 90% at 100% 0%, #6f32b8, transparent 96%),
+    linear-gradient(112deg, #1d49b4, #3a4cc0 51%, #5a2fb2);
+}
+.pilot .h-split {
+  max-width: none;
+  margin: 0 0 1.4rem;
+}
+.pilot .h-split span {
+  color: #dcdfff;
+}
+.pilot p {
+  font-size: max(1.25rem, 16px);
+  color: #f7f8ff;
+}
+.pilot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  margin-top: 2.4rem;
+  padding: 0 26px;
+  border-radius: 60px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0d1b60;
+  background: white;
+}
+.pilot a:hover {
+  background: #f2f3ff;
+}
+.pilot a:focus-visible {
+  outline-color: white;
+}
+.pilot a svg {
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 899px) {
+  .pilot {
+    padding: 44px 20px;
+    border-radius: 24px;
+  }
+}

@@ -1,21 +1,17 @@
-import { all, find, canvasFor } from "./dom.ts";
+import { all, find } from "./dom.ts";
 import { clockText, recordings } from "../recordings.ts";
 import { redraw } from "../motion/frames.ts";
 import { heroWave } from "../motion/hero-wave.ts";
-import { waveform } from "../motion/waveform.ts";
 import { heroSample } from "../wave.ts";
 import { heroVoice } from "./hero-voice.ts";
 import { addVoice } from "./voice-demo.ts";
 
-const note = find("#audio-note");
-const hint = note.textContent;
 const errors = all(".audio-error");
 const report = (message: string) =>
   errors.forEach((error) => (error.textContent = message));
 let current: HTMLAudioElement | undefined;
 
 async function toggle(audio: HTMLAudioElement, name: string) {
-  note.textContent = hint;
   report("");
   if (!audio.paused) {
     audio.pause();
@@ -33,17 +29,12 @@ async function toggle(audio: HTMLAudioElement, name: string) {
       return;
     const message =
       name + "’s recording could not be played. Please try again.";
-    note.textContent = message;
     report(message);
     current = undefined;
   }
 }
 
-function setPlayback(button: HTMLElement, playing: boolean, name: string) {
-  if (button.classList.contains("play")) {
-    button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
-    return;
-  }
+function setPlayback(button: HTMLElement, playing: boolean) {
   button.toggleAttribute("data-playing", playing);
   if (button.classList.contains("voice-pick")) {
     find(".sr", button).textContent = playing ? "Pause " : "Play ";
@@ -56,27 +47,22 @@ function setPlayback(button: HTMLElement, playing: boolean, name: string) {
 
 function prepare({ name, file, loud }: (typeof recordings)[number]) {
   const buttons = all('[data-play="' + file + '"]');
-  const card = find('.voice:has([data-play="' + file + '"])');
-  const input = card.querySelector("input");
-  const audio = card.querySelector("audio");
-  if (!audio || !input) return;
+  const audio = document.querySelector<HTMLAudioElement>(
+    'audio[src$="/' + file + '"]',
+  );
+  if (!audio) return;
   const duration = loud.length / 20;
-  const time = find("small", card);
   const sampleTime = document.querySelector(
     '.hero-sample[data-play="' + file + '"] small',
   );
   const paint = () => {
     const playing = !audio.paused;
-    card.classList.toggle("playing", playing);
-    for (const button of buttons) setPlayback(button, playing, name);
+    for (const button of buttons) setPlayback(button, playing);
     redraw();
   };
   const show = () => {
     const at = audio.currentTime;
     if (sampleTime) sampleTime.textContent = clockText(at || duration);
-    time.textContent = (at ? clockText(at) + " / " : "") + clockText(duration);
-    input.value = String((at / duration) * 100);
-    input.setAttribute("aria-valuetext", clockText(at));
     redraw();
   };
   buttons.forEach((button) =>
@@ -90,12 +76,7 @@ function prepare({ name, file, loud }: (typeof recordings)[number]) {
     show();
     paint();
   });
-  input.addEventListener("input", () => {
-    audio.currentTime = (input.valueAsNumber / 100) * duration;
-    show();
-  });
   show();
-  waveform(canvasFor("canvas", card), audio, loud);
   if (file === heroSample.file) {
     heroWave(audio);
     heroVoice(file, audio);

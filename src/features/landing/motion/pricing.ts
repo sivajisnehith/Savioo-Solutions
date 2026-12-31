@@ -1,14 +1,21 @@
 import { all, find, item } from "../client/dom.ts";
 
-import { unit, flat, effect } from "./frames.ts";
+import { unit, flat, reduced, effect } from "./frames.ts";
 import { lerp, span, easeOut, ease, pinned } from "./math.ts";
 import { clockText } from "../recordings.ts";
 const hero = find(".pricing-hero"),
-  h1 = find("h1", hero),
+  title = find("h2", hero),
   words = all(".w", hero),
   balls = all(".ball", hero);
+let began: number | undefined; // the balls wait until the title is on screen
 effect(hero, {
-  frame(t, r) {
+  enter() {
+    began = undefined;
+  },
+  frame(now, r) {
+    if (began === undefined && !reduced && r.top > innerHeight * 0.6) return;
+    began ??= reduced ? 0 : now;
+    const t = now - began;
     const box = hero.getBoundingClientRect(),
       cx = r.width / 2,
       cy = r.height * 0.54;
@@ -31,7 +38,7 @@ effect(hero, {
       item(words, i).style.opacity = String(s);
       item(words, i).style.filter = s < 1 ? `blur(${(1 - s) * 16}px)` : "";
     });
-    h1.style.opacity = String(
+    title.style.opacity = String(
       1 - span(-r.top, innerHeight * 0.04, innerHeight * 0.46),
     );
   },
