@@ -5,6 +5,7 @@ import "../motion/comparison.ts";
 import "../motion/toys.ts";
 import "../motion/pricing.ts";
 import "../motion/sparks.ts";
+import "../motion/stack.ts";
 import { navigate } from "./navigation.ts";
 import { enableLogin } from "./login.ts";
 import { enablePlayers } from "./players.ts";
