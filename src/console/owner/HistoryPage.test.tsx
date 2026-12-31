@@ -54,13 +54,15 @@ describe('call history', () => {
       }),
     )
     renderOwnerApp('/history')
-    await findHeading('Call history')
+    await findHeading('Calls')
     const list = await screen.findByRole('list', { name: 'Calls' })
     const rows = within(list).getAllByRole('link')
     expect(rows).toHaveLength(2)
     expect(rows[0]).toHaveTextContent('Customer 1')
     expect(rows[0]).toHaveTextContent('Answered')
-    expect(rows[0]).toHaveTextContent('13 Dec, 10:31 am · ending 1001 · 2:05 · ₹30')
+    for (const part of ['13 Dec, 10:31 am', 'ending 1001', '2:05', '₹30']) {
+      expect(rows[0]).toHaveTextContent(part)
+    }
     expect(rows[1]).toHaveTextContent('No name given')
     await expectNoA11yViolations(document.body)
 
@@ -110,10 +112,10 @@ describe('call history', () => {
     const log = await screen.findByRole('log', { name: 'Transcript' })
     expect(within(log).getByText('Namaste.')).toBeInTheDocument()
     expect(within(log).getByText('(cut off)')).toBeInTheDocument()
-    // The History tab stays marked while reading one of its calls.
+    // The Calls section stays marked while reading one of its calls.
     expect(
       within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', {
-        name: 'History',
+        name: 'Calls',
       }),
     ).toHaveAttribute('aria-current', 'page')
     await expectNoA11yViolations(document.body)

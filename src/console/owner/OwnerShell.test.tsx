@@ -35,25 +35,25 @@ function mainNav() {
 }
 
 describe('owner shell', () => {
-  it('names the business and moves between Call, History and Account', async () => {
+  it('names the business and moves between Overview, Calls and Account', async () => {
     const user = userEvent.setup()
     loggedIn()
     const { router } = renderOwnerApp('/')
-    await findHeading('Call a customer')
-    expect(document.title).toBe('Call a customer · Vaani')
+    await findHeading('Overview')
+    expect(document.title).toBe('Overview · Vaani')
     expect(shellHeader()).toHaveTextContent('Demo Kirana')
     const nav = mainNav()
-    expect(within(nav).getByRole('link', { name: 'Call' })).toHaveAttribute('aria-current', 'page')
-    await expectNoA11yViolations(document.body)
-
-    await user.click(within(nav).getByRole('link', { name: 'History' }))
-    await findHeading('Call history')
-    expect(currentPath(router)).toBe('/history')
-    expect(within(nav).getByRole('link', { name: 'History' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Overview' })).toHaveAttribute(
       'aria-current',
       'page',
     )
-    expect(within(nav).getByRole('link', { name: 'Call' })).not.toHaveAttribute('aria-current')
+    await expectNoA11yViolations(document.body)
+
+    await user.click(within(nav).getByRole('link', { name: 'Calls' }))
+    await findHeading('Calls')
+    expect(currentPath(router)).toBe('/history')
+    expect(within(nav).getByRole('link', { name: 'Calls' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current')
 
     await user.click(within(nav).getByRole('link', { name: 'Account' }))
     await findHeading('Account')
@@ -63,7 +63,7 @@ describe('owner shell', () => {
   it('says so when the owner has no business to work on', async () => {
     loggedIn({ ...ownerMe, businesses: [], active_business_id: null })
     renderOwnerApp('/')
-    await findHeading('Call a customer')
+    await findHeading('Overview')
     expect(
       screen.getByText('Your account is not linked to a business. Ask your Savioo contact.'),
     ).toBeInTheDocument()

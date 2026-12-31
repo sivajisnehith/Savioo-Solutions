@@ -41,7 +41,7 @@ test('an owner sets a password, logs in, resets it by email and changes it on Ac
   const { owner } = JSON.parse(readFileSync(STAFF_FILE, 'utf-8')) as {
     owner: { email: string; setup_url: string }
   }
-  const home = page.getByRole('heading', { level: 1, name: 'Call a customer' })
+  const home = page.getByRole('heading', { level: 1, name: 'Overview' })
 
   // 1 The link staff sent on WhatsApp.
   await page.goto(`/app/setup${new URL(owner.setup_url).hash}`)
@@ -125,7 +125,7 @@ test('an owner calls a customer and reads how it went; the line is shared; calls
   }
   // Owner A (Test Biz) logs in with the password the journey above ended on.
   await logIn(page, staff.owner.email, THIRD)
-  await expect(page.getByRole('heading', { level: 1, name: 'Call a customer' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible()
 
   // 1 A starts a call. The pretend phone network (backend tests/e2e_phone.py) rings,
   // answers at 3 s, says a line every 2 s and hangs up at 12 s.
@@ -171,7 +171,7 @@ test('an owner calls a customer and reads how it went; the line is shared; calls
 
   // 4 The call is in A's history, with its transcript on its own page.
   await ended.getByRole('link', { name: 'See all calls' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Call history' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Calls' })).toBeVisible()
   await page.getByRole('list', { name: 'Calls' }).getByRole('link', { name: /Asha/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Call with Asha' })).toBeVisible()
   await expect(page.getByRole('log', { name: 'Transcript' })).toContainText('Haan, boliye.')
@@ -211,7 +211,7 @@ test('an owner of two businesses switches between them on Account', async ({ pag
   const staff = JSON.parse(readFileSync(STAFF_FILE, 'utf-8')) as { rival: { email: string } }
   // Owner B (set up above) holds Rival Biz and Rival Two; login starts on the first.
   await logIn(page, staff.rival.email, 'the rival owner password')
-  await expect(page.getByRole('heading', { level: 1, name: 'Call a customer' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Overview' })).toBeVisible()
   await page
     .getByRole('navigation', { name: 'Main' })
     .getByRole('link', { name: 'Account' })

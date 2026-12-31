@@ -6,6 +6,7 @@ import type { ErrorCode } from '../../api/errors'
 import {
   agentOptions,
   auditPage,
+  billingSummary,
   businessPage,
   callerId,
   draftBusiness,
@@ -32,6 +33,10 @@ export function apiError(
 }
 
 export const defaultHandlers = [
+  // What the owner's Overview reads besides the call in progress.
+  http.get(apiUrl('/calls'), () => HttpResponse.json({ items: [], next_cursor: null })),
+  http.get(apiUrl('/billing/summary'), () => HttpResponse.json(billingSummary)),
+  http.get(apiUrl('/billing/recharges'), () => HttpResponse.json({ items: [], available: true })),
   http.get(apiUrl('/me'), () => HttpResponse.json(staffMe)),
   http.post(apiUrl('/auth/password/login'), () => HttpResponse.json(pendingLogin)),
   http.post(apiUrl('/auth/second-factor/verify'), () => HttpResponse.json(staffMe)),

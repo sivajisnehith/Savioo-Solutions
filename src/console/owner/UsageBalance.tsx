@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { errorMessage, isApiError } from '../api/errors.ts'
 import { Alert, Button, ErrorState, Skeleton } from '../components/ui/index.ts'
 import {
@@ -8,9 +9,23 @@ import {
   minutesAffordable,
 } from '../lib/billing.ts'
 import { useDelayedFlag } from '../lib/useDelayedFlag.ts'
+import { useCurrentUser } from '../features/session/current-user.ts'
 import { useRecharges, useSummary } from './billing/billing-queries.ts'
+import { RechargeDialog } from './billing/RechargeDialog.tsx'
 
-export function Balance({
+/** The credits left, and buying more. The same on Overview and Usage. */
+export function Credits() {
+  const canRecharge = useCurrentUser().permissions.includes('billing:recharge')
+  const [buying, setBuying] = useState(false)
+  return (
+    <>
+      <Balance canRecharge={canRecharge} onRecharge={() => setBuying(true)} />
+      <RechargeDialog open={buying} onOpenChange={setBuying} />
+    </>
+  )
+}
+
+function Balance({
   canRecharge,
   onRecharge,
 }: {
@@ -39,7 +54,7 @@ export function Balance({
 
   return (
     <section aria-labelledby="credits-left" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border border-border bg-surface p-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border border-border bg-surface p-4 sm:p-5">
         <div className="flex flex-col gap-1">
           <h2 id="credits-left" className="text-sm font-medium text-text-muted">
             Credits left
@@ -61,7 +76,7 @@ export function Balance({
           )}
         </div>
         {canRecharge && available && (
-          <Button variant="primary" onClick={onRecharge}>
+          <Button variant={tooLow ? 'primary' : 'secondary'} onClick={onRecharge}>
             Recharge
           </Button>
         )}

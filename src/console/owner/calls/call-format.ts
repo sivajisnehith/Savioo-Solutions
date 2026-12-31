@@ -1,6 +1,6 @@
 import { formatRupees } from '../../lib/billing'
 // Pure helpers for the owner's call screens.
-import type { OwnerCall } from '../../api/types'
+import type { CallStarted, OwnerCall } from '../../api/types'
 
 const SEPARATORS = /[\s\-().]/g
 const INDIA_MOBILE = /^\+91[6-9]\d{9}$/
@@ -101,4 +101,22 @@ export function callCost(
   if (call.status !== 'ended') return null
   if (call.charge_paise !== null) return formatRupees(call.charge_paise)
   return call.duration_seconds ? 'Being worked out' : 'Not charged'
+}
+
+/** The call as GET /calls/active will report it, so the card shows at once. */
+export function asLiveCall(started: CallStarted, callId: string): OwnerCall {
+  return {
+    call_id: callId,
+    status: started.status,
+    outcome: null,
+    source: 'owner',
+    customer_name: started.customer_name,
+    phone_masked: started.phone_masked,
+    created_at: started.created_at,
+    answered_at: null,
+    ended_at: null,
+    duration_seconds: null,
+    charge_paise: null,
+    poll_after_ms: started.poll_after_ms,
+  }
 }

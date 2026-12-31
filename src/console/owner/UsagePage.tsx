@@ -1,13 +1,11 @@
-import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { OWNER_APP_NAME, PageHeader } from '../components/ui/index.ts'
 import { useCurrentUser } from '../features/session/current-user.ts'
 import { currentMonth, monthOrCurrent } from '../lib/billing.ts'
-import { RechargeDialog } from './billing/RechargeDialog.tsx'
 import { RechargeStatus } from './billing/RechargeStatus.tsx'
 import { NoBusiness } from './NoBusiness.tsx'
 import { activeBusiness } from './owner-session.ts'
-import { Balance } from './UsageBalance.tsx'
+import { Credits } from './UsageBalance.tsx'
 import { MonthSection } from './UsageMonth.tsx'
 import { Recharges } from './UsageRecharges.tsx'
 
@@ -28,12 +26,10 @@ export function UsagePage() {
 }
 
 function Usage() {
-  const me = useCurrentUser()
   const [params, setParams] = useSearchParams()
   const thisMonth = currentMonth()
   const month = monthOrCurrent(params.get('month'))
   const rechargeId = params.get('recharge')
-  const [buying, setBuying] = useState(false)
 
   function update(change: (next: URLSearchParams) => void) {
     setParams(
@@ -55,11 +51,7 @@ function Usage() {
           onDismiss={() => setParams(month === thisMonth ? {} : { month }, { replace: true })}
         />
       )}
-      <Balance
-        canRecharge={me.permissions.includes('billing:recharge')}
-        onRecharge={() => setBuying(true)}
-      />
-      <RechargeDialog open={buying} onOpenChange={setBuying} />
+      <Credits />
       <MonthSection
         month={month}
         latest={month === thisMonth}
