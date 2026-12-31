@@ -1,5 +1,4 @@
 import { Letters, sequence } from "../components/Letters.tsx";
-import { Robot } from "../components/Robot.tsx";
 import { CallDemo } from "../components/CallDemo.tsx";
 
 function Rates() {
@@ -58,36 +57,6 @@ function Benefits() {
     </>
   );
 }
-function Setup() {
-  return (
-    <section className="robot">
-      <Robot />
-      <h2 className="gsplit" id="goals">
-        <Letters text="What We Can Set Up" />
-      </h2>
-      <i className="spark"></i>
-      <i className="spark"></i>
-      <ol className="prose">
-        <li className="reveal">
-          <b>Enquiry follow-up.</b> Calls people who already asked about your
-          business. Every pilot starts here.
-        </li>
-        <li className="reveal">
-          <b>Answering your number.</b> Picks up incoming calls, answers common
-          questions and passes the caller to a person when needed.
-        </li>
-        <li className="reveal">
-          <b>Bookings and reminders.</b> Books, moves and confirms appointments
-          by phone.
-        </li>
-        <li className="reveal">
-          <b>Custom voice agents.</b> A call flow built around how your business
-          works and the tools you use.
-        </li>
-      </ol>
-    </section>
-  );
-}
 export function Pricing() {
   return (
     <>
@@ -103,7 +72,6 @@ export function Pricing() {
       <CallDemo />
       <Rates />
       <Benefits />
-      <Setup />
     </>
   );
 }
