@@ -27,9 +27,7 @@
   border-radius: 1.304rem;
   padding: 2.216rem 2.347rem 2.738rem;
 }
-.card .dots {
-  width: 4.824rem;
-  height: 4.824rem;
+.card .card-icon {
   margin-bottom: 2.999rem;
 }
 .card h3 {

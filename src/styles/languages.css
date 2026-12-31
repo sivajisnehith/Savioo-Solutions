@@ -1,0 +1,87 @@
+.langs {
+  --gap: 1.1rem;
+  display: grid;
+  gap: 1.8rem;
+  overflow: hidden;
+  margin-top: 2.6rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+  animation: chin 1s 0.5s both;
+}
+@keyframes slide {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+/* The looping rows follow Magic UI's Marquee (MIT, magicui.design). */
+.langs-row {
+  display: flex;
+  gap: var(--gap);
+}
+.langs ul {
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  animation: slide 38s linear -34s infinite; /* starts with Telugu near the left */
+}
+.langs-row:nth-child(even) ul {
+  animation-direction: reverse;
+}
+.langs:hover ul {
+  animation-play-state: paused;
+}
+.langs li {
+  font-size: max(1.3rem, 17px);
+  font-weight: 600;
+  background: var(--soft);
+  border-radius: 6.454rem;
+  padding: 0.8rem 1.6rem;
+  white-space: nowrap;
+}
+.langs li::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 0.75rem;
+  vertical-align: 2px;
+}
+/* From the edge of the screen up to the cards. */
+@media (min-width: 900px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  .langs {
+    margin-inline: calc((var(--split-w) - 100vw) / 2) -3rem;
+  }
+}
+/* Without motion, every language is listed once and stays still. */
+@media (prefers-reduced-motion: reduce) {
+  .langs {
+    --gap: 0.75rem;
+    gap: var(--gap);
+    mask-image: none;
+  }
+  .langs li {
+    padding-block: 0.5rem;
+  }
+  .langs ul {
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .langs ul[aria-hidden] {
+    display: none;
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .langs {
+    padding-inline: 24px;
+  }
+  .langs ul {
+    justify-content: center;
+  }
+}

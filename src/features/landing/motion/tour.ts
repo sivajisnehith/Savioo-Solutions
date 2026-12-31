@@ -82,7 +82,6 @@ effect(find(".stack"), {
       last.length = 0;
       cards.forEach((card) => {
         card.style.transform = "";
-        card.classList.add("in");
       });
       dims.forEach((dim) => (dim.style.opacity = "0"));
       return;
@@ -98,7 +97,6 @@ effect(find(".stack"), {
         card.style.transform = depth ? `scale(${1 - depth * 0.013})` : "";
         item(dims, i).style.opacity = String(depth * 0.045);
       }
-      if (item(tops, i) < innerHeight * 0.85) card.classList.add("in");
     });
   },
 });

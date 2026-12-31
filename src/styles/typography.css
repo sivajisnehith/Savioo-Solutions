@@ -87,19 +87,19 @@
   opacity: 1;
   transform: none;
 }
-.dots {
-  display: block;
-  fill: var(--dot);
+.card-icon {
+  --size: 3.9rem;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 28%;
+  background: linear-gradient(135deg, #3f57d6, #7a45c9);
+  color: white;
 }
-.dots .a {
-  fill: var(--accent);
-}
-.dots g {
-  opacity: 0;
-  transition: opacity 0.5s;
-  transition-delay: calc(var(--i, 0) * 45ms + 0.15s);
-}
-.in .dots g,
-.dots.in g {
-  opacity: 1;
+.card-icon svg {
+  width: 50%;
+  height: 50%;
+  fill: #ffffff38;
 }

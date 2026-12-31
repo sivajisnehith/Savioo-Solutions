@@ -10,55 +10,23 @@
   filter: blur(0.913rem);
   animation: chin 0.8s calc(var(--i, 0) * 75ms + 0.1s) forwards;
 }
-.enhanced .how-hero:not(.in) :is(.ch, .langs) {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .enhanced .how-hero h2:not(.in) .ch {
+    animation: none;
+  }
+  .enhanced .how-hero h2:not(.in) + .langs {
+    &,
+    & ul {
+      animation: none;
+    }
+    opacity: 0;
+  }
 }
 @keyframes chin {
   to {
     opacity: 1;
     filter: none;
   }
-}
-.langs {
-  overflow: hidden;
-  margin-top: 2.6rem;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 12%,
-    #000 88%,
-    transparent
-  );
-  animation: chin 1s 0.5s both;
-}
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.langs ul {
-  display: flex;
-  width: max-content;
-  animation: slide 95s linear infinite;
-}
-.langs li {
-  font-size: max(0.913rem, 12.5px);
-  font-weight: 600;
-  background: var(--soft);
-  border-radius: 6.454rem;
-  padding: 0.456rem 1.108rem;
-  margin-right: 0.913rem;
-  white-space: nowrap;
-}
-.langs li::before {
-  content: "";
-  display: inline-block;
-  width: 0.391rem;
-  height: 0.391rem;
-  border-radius: 50%;
-  background: var(--accent);
-  margin-right: 0.652rem;
-  vertical-align: 2px;
 }
 .growth {
   min-height: 54svh;
@@ -91,9 +59,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.stack .dots {
-  width: 4.954rem;
-  height: 4.954rem;
+.stack .card-icon {
   margin-bottom: 1.173rem;
 }
 .stack h3 {
@@ -142,9 +108,10 @@
     --card-h: min(66svh, 34rem);
     --inset: calc((100svh - var(--nav-h) - var(--card-h)) / 2);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    --split-w: min(96rem, 100vw - 48px);
+    grid-template-columns: 1fr 1.2fr;
     gap: 4rem;
-    width: min(75rem, 100% - 48px);
+    width: var(--split-w);
     margin-inline: auto;
   }
   .how-hero {
@@ -159,7 +126,19 @@
     text-align: left;
   }
   .how-hero h2 {
-    font-size: min(7.6rem, 8.6vw);
+    font-size: min(11rem, 10.8vw, 21svh);
+  }
+  /* "Works" sits smaller, centred under "How It". */
+  .how-hero h2 [aria-hidden] {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.27em;
+    width: fit-content;
+  }
+  .how-hero h2 [aria-hidden] > :last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    font-size: 0.7em;
   }
   .stack {
     width: auto;

@@ -1,10 +1,18 @@
+import {
+  BookOpenCheck,
+  CalendarClock,
+  ClipboardList,
+  History,
+  MessageCircleQuestionMark,
+  PhoneCall,
+} from "lucide-react";
 import { assembly, instalments } from "../example.ts";
-import { DotIcon } from "../components/DotIcon.tsx";
+import { CardIcon } from "../components/CardIcon.tsx";
 import { Letters, sequence } from "../components/Letters.tsx";
 
 const steps = [
   {
-    icon: "list",
+    icon: ClipboardList,
     title: "An Enquiry",
     items: [
       "Someone asks about your business and agrees to a call.",
@@ -13,7 +21,7 @@ const steps = [
     ],
   },
   {
-    icon: "phone",
+    icon: PhoneCall,
     title: "The Call",
     items: [
       "Savioo rings them and explains why it is calling.",
@@ -22,7 +30,7 @@ const steps = [
     ],
   },
   {
-    icon: "doc",
+    icon: BookOpenCheck,
     title: "Your Answers",
     items: [
       "Your team writes and approves the information once.",
@@ -31,7 +39,7 @@ const steps = [
     ],
   },
   {
-    icon: "chat",
+    icon: MessageCircleQuestionMark,
     title: "The Gaps",
     items: [
       "Some questions will not be in your information.",
@@ -40,7 +48,7 @@ const steps = [
     ],
   },
   {
-    icon: "calendar",
+    icon: CalendarClock,
     title: "Trying Again",
     items: [
       "If nobody picks up, it waits 30 minutes and tries again.",
@@ -49,7 +57,7 @@ const steps = [
     ],
   },
   {
-    icon: "check",
+    icon: History,
     title: "The Record",
     items: [
       "Every call lands in your history.",
@@ -59,29 +67,38 @@ const steps = [
   },
 ] as const;
 const languages = [
-  "తెలుగు · Telugu",
-  "हिन्दी · Hindi",
-  "தமிழ் · Tamil",
-  "ಕನ್ನಡ · Kannada",
-  "മലയാളം · Malayalam",
-  "English",
-  "मराठी · Marathi",
-  "বাংলা · Bengali",
-  "ગુજરાતી · Gujarati",
-  "ਪੰਜਾਬੀ · Punjabi",
-  "ଓଡ଼ିଆ · Odia",
-];
+  [
+    "తెలుగు · Telugu",
+    "हिन्दी · Hindi",
+    "தமிழ் · Tamil",
+    "ಕನ್ನಡ · Kannada",
+    "മലയാളം · Malayalam",
+    "English",
+  ],
+  [
+    "मराठी · Marathi",
+    "বাংলা · Bengali",
+    "ગુજરાતી · Gujarati",
+    "ਪੰਜਾਬੀ · Punjabi",
+    "ଓଡ଼ିଆ · Odia",
+  ],
+] as const;
 
+/** Two rows gliding in opposite directions. The copies only fill the loop. */
 function LanguageStrip() {
   return (
-    <div className="langs" aria-hidden="true">
-      <ul>
-        {Array.from({ length: 6 }, (_, repeat) =>
-          languages.map((language) => (
-            <li key={language + repeat}>{language}</li>
-          )),
-        )}
-      </ul>
+    <div className="langs">
+      {languages.map((row) => (
+        <div className="langs-row" key={row[0]}>
+          {[0, 1, 2, 3].map((copy) => (
+            <ul key={copy} aria-hidden={copy > 0 || undefined}>
+              {row.map((language) => (
+                <li key={language}>{language}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
@@ -90,8 +107,8 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" tabIndex={-1} aria-labelledby="how-title">
       <div className="how-split">
-        <header className="how-hero" data-inview="">
-          <h2 className="display gsplit" id="how-title">
+        <header className="how-hero">
+          <h2 className="display gsplit" id="how-title" data-replay="">
             <Letters text="How It Works" />
           </h2>
           <LanguageStrip />
@@ -101,7 +118,7 @@ export function HowItWorks() {
             <article style={sequence(index)} key={title}>
               <i className="dim" />
               <div>
-                <DotIcon name={icon} />
+                <CardIcon icon={icon} />
                 <h3>
                   <i>0{index + 1}</i> {title}
                 </h3>

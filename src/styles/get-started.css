@@ -56,11 +56,6 @@
   --muted: #646369;
   background: color-mix(in srgb, var(--card), var(--accent) 7%);
 }
-.ref .dots {
-  width: 4.824rem;
-  height: 4.824rem;
-  flex: none;
-}
 .ref .eyebrow {
   font-size: max(0.75rem, 11px);
 }

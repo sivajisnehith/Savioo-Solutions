@@ -1,16 +1,22 @@
 import { all, find } from "./dom.ts";
 import { enterView, reduced, watchViewport } from "../motion/frames.ts";
-/** One continuous gradient across separately animated letters. */
+/** One continuous gradient across separately animated letters, also over a line break. */
 function alignGradients(view: HTMLElement) {
   for (const el of all(".gsplit", view)) {
     const chars = all(".ch", el);
-    if (!chars.length) continue;
-    const left = Math.min(...chars.map((c) => c.offsetLeft)),
-      right = Math.max(...chars.map((c) => c.offsetLeft + c.offsetWidth));
+    let line: HTMLElement | undefined;
+    let before = 0;
+    let end = 0;
     for (const c of chars) {
-      c.style.setProperty("--w", `${right - left}px`);
-      c.style.setProperty("--x", `${c.offsetLeft - left}px`);
+      if (!line || c.offsetTop > line.offsetTop + line.offsetHeight / 2) {
+        line = c;
+        before = end;
+      }
+      const x = before + c.offsetLeft - line.offsetLeft;
+      c.style.setProperty("--x", `${x}px`);
+      end = x + c.offsetWidth;
     }
+    for (const c of chars) c.style.setProperty("--w", `${end}px`);
   }
 }
 
@@ -29,6 +35,18 @@ const half = new IntersectionObserver(reveal, { threshold: 0.5 });
 const near = new IntersectionObserver((entries) => {
   for (const entry of entries)
     entry.target.classList.toggle("near", entry.isIntersecting);
+});
+// Play a title once it is well on screen. Leaving the screen resets it to play again.
+const arriving = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (isIntersecting) target.classList.add("in");
+  },
+  { rootMargin: "0px 0px -25%" },
+);
+const gone = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries)
+    if (!isIntersecting) target.classList.remove("in");
 });
 const views = all(".view");
 let current: HTMLElement | undefined;
@@ -111,6 +129,10 @@ export function navigate() {
   history.scrollRestoration = "manual";
   all(".grad").forEach((el) => near.observe(el));
   all(".skip").forEach((el) => el.addEventListener("click", handleAnchor));
+  for (const title of all("[data-replay]")) {
+    arriving.observe(title);
+    gone.observe(title);
+  }
   passing.observe(find("#how-it-works"));
   all('#home a[href="#how-it-works"]').forEach((el) =>
     el.addEventListener("click", handleAnchor),
