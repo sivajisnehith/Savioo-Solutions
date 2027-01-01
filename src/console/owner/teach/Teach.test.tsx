@@ -220,7 +220,7 @@ describe('what the agent knows', () => {
       }),
     )
     const user = await open()
-    expect(screen.getByText('1,234 of 30,000 characters used')).toBeVisible()
+    expect(screen.queryByText(/characters used/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Remove: Never promise a rank.' })).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Remove: Hostel fee is Rs 7,000.' }))
     await user.click(screen.getByRole('button', { name: 'Remove' }))

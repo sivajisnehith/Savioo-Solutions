@@ -65,10 +65,14 @@ function Teach() {
       </EmptyState>
     )
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
-      <TeachForm />
-      <Lessons headings={known.data.headings} />
-      <KnownFacts known={known.data} />
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="flex min-w-0 flex-col gap-6">
+        <TeachForm />
+        <Lessons headings={known.data.headings} />
+      </div>
+      <div className="min-w-0 xl:sticky xl:top-6">
+        <KnownFacts known={known.data} />
+      </div>
     </div>
   )
 }
