@@ -23,10 +23,17 @@
 }
 .plan .rate {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  line-height: 1.3;
   font-size: max(1.4rem, 17px);
   white-space: nowrap;
+}
+.rate strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
 }
 .rate b {
   font-size: 5.4rem;
