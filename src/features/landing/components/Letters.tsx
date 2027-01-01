@@ -3,6 +3,13 @@ export function sequence(index: number): CSSProperties & { "--i": number } {
   return { "--i": index };
 }
 
+/** How many cards a data-stack list holds. */
+export function cardCount(
+  count: number,
+): CSSProperties & { "--cards": number } {
+  return { "--cards": count };
+}
+
 export function Letters({ text }: { readonly text: string }) {
   const words = text.split(" ");
   return (
