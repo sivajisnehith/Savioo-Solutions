@@ -73,7 +73,9 @@ export function Promises() {
         </ul>
         <div className="promises-end reveal">
           <h2>See it with your own enquiries.</h2>
-          <a href="#book-a-pilot">Book a Pilot</a>
+          <a href="#book-a-pilot" data-pilot="">
+            Book a Pilot
+          </a>
         </div>
       </div>
     </section>

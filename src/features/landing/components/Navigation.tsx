@@ -26,7 +26,11 @@ export function Navigation() {
             <a className="nav-button login" href={site.appUrl}>
               Log in / Sign up
             </a>
-            <a className="nav-button primary" href="#book-a-pilot">
+            <a
+              className="nav-button primary"
+              href="#book-a-pilot"
+              data-pilot=""
+            >
               Book a Pilot
             </a>
           </div>

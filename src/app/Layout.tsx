@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Footer } from "../features/landing/components/Footer.tsx";
+import { PilotForm } from "../features/landing/components/PilotForm.tsx";
 import { Navigation } from "../features/landing/components/Navigation.tsx";
 export function Layout({ children }: { readonly children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function Layout({ children }: { readonly children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <PilotForm />
     </>
   );
 }

@@ -14,7 +14,9 @@ export function BasePlan() {
               <strong>+ GST</strong> per minute*
             </span>
           </p>
-          <a href="#book-a-pilot">Book a Pilot</a>
+          <a href="#book-a-pilot" data-pilot="">
+            Book a Pilot
+          </a>
           <p className="plan-note">
             * Pricing is negotiable based on the number of calls.
           </p>
