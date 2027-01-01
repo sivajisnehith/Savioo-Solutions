@@ -7,11 +7,11 @@ import {
   buttonClasses,
   Field,
   Input,
-  OWNER_APP_NAME,
   PasswordInput,
 } from '../components/ui/index.ts'
 import { AuthLayout } from '../features/auth/AuthLayout.tsx'
-import { OWNER_HELP, OWNER_LINK } from './owner-text.ts'
+import { GoogleMark } from './GoogleMark.tsx'
+import { OWNER_HELP } from './owner-text.ts'
 import { useOwnerLogin } from './useOwnerLogin.ts'
 
 export function OwnerLoginPage() {
@@ -21,7 +21,7 @@ export function OwnerLoginPage() {
     <AuthLayout
       title="Log in"
       description="Start calls for your business and read how they went."
-      appName={OWNER_APP_NAME}
+      owner
       footer={OWNER_HELP}
     >
       {shown && <Alert tone={shown.tone} title={shown.title} />}
@@ -30,6 +30,7 @@ export function OwnerLoginPage() {
         href={`${API_ORIGIN}${API_BASE}/auth/google/start`}
         className={buttonClasses('secondary', 'lg')}
       >
+        <GoogleMark />
         Continue with Google
       </a>
       <div className="flex items-center gap-3 text-sm text-text-muted" aria-hidden="true">
@@ -52,27 +53,35 @@ export function OwnerLoginPage() {
             />
           )}
         </Field>
-        <Field label="Password" error={form.formState.errors.password?.message}>
-          {(control) => (
-            <PasswordInput
-              {...control}
-              {...form.register('password')}
-              autoComplete="current-password"
-            />
-          )}
-        </Field>
+        <div className="relative">
+          <Field label="Password" error={form.formState.errors.password?.message}>
+            {(control) => (
+              <PasswordInput
+                {...control}
+                {...form.register('password')}
+                autoComplete="current-password"
+              />
+            )}
+          </Field>
+          <Link
+            to="/forgot"
+            // The email typed so far goes along, so it is not asked for twice (WCAG 3.3.7).
+            state={{ email: typedEmail.trim() }}
+            className="auth-forgot"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" variant="primary" size="lg" loading={login.isPending}>
           Log in
         </Button>
       </form>
-      <Link
-        to="/forgot"
-        // The email typed so far goes along, so it is not asked for twice (WCAG 3.3.7).
-        state={{ email: typedEmail.trim() }}
-        className={OWNER_LINK}
-      >
-        Forgot password?
-      </Link>
+      <p className="text-center text-text-muted">
+        New to Savioo? {/* A plain link: the website is outside this app's router. */}
+        <a href="/#book-a-pilot" className="font-semibold text-link hover:underline">
+          Book a Pilot
+        </a>
+      </p>
     </AuthLayout>
   )
 }

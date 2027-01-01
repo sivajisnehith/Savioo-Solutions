@@ -20,7 +20,7 @@ const GOOGLE_ERRORS: Record<string, Notice> = {
   no_account: {
     tone: 'danger',
     title:
-      'There is no Vaani account for that Google account. Use the Google account with the email your Savioo contact added, or log in with your password.',
+      'There is no Savioo account for that Google account. Use the Google account with the email your Savioo contact added, or log in with your password.',
   },
   unavailable: {
     tone: 'info',

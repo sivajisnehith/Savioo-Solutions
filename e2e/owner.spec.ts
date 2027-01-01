@@ -47,7 +47,7 @@ test('an owner sets a password, logs in, resets it by email and changes it on Ac
   await page.goto(`/app/setup${new URL(owner.setup_url).hash}`)
   await expect(page.getByRole('heading', { level: 1, name: 'Choose your password' })).toBeVisible()
   await expect(page).toHaveURL(/\/app\/setup$/) // the token left the address bar
-  await expect(page).toHaveTitle('Choose your password · Vaani')
+  await expect(page).toHaveTitle('Choose your password · Savioo')
   await expectNoAxeViolations(page)
   await page.getByLabel('New password').fill(FIRST)
   await page.getByRole('button', { name: 'Save and log in' }).click()

@@ -10,7 +10,7 @@ import { Link, useLocation } from 'react-router'
 import { z } from 'zod'
 import { api } from '../api/client'
 import { errorMessage, isApiError } from '../api/errors'
-import { Alert, Button, Field, Input, OWNER_APP_NAME } from '../components/ui'
+import { Alert, Button, Field, Input } from '../components/ui'
 import { AuthLayout } from '../features/auth/AuthLayout'
 import { OWNER_HELP, OWNER_LINK } from './owner-text'
 
@@ -63,10 +63,10 @@ export function ForgotPasswordPage() {
 
   if (sentTo) {
     return (
-      <AuthLayout title="Check your email" appName={OWNER_APP_NAME} footer={OWNER_HELP}>
+      <AuthLayout title="Check your email" owner footer={OWNER_HELP}>
         <Alert
           tone="success"
-          title={`If ${sentTo.email} has a Vaani account, a link to choose a new password is on its way.`}
+          title={`If ${sentTo.email} has a Savioo account, a link to choose a new password is on its way.`}
         />
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-text-muted">
           <li>The link works once, for {sentTo.minutes} minutes.</li>
@@ -89,7 +89,7 @@ export function ForgotPasswordPage() {
     <AuthLayout
       title="Forgot your password?"
       description="There are two ways to choose a new one."
-      appName={OWNER_APP_NAME}
+      owner
       footer={OWNER_HELP}
     >
       <section aria-labelledby="by-email" className="flex flex-col gap-4">

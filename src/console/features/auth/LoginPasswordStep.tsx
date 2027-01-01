@@ -66,7 +66,13 @@ function usePasswordLogin(onPending: Props['onPending']) {
   return { form, typedEmail, login, submit, failure }
 }
 
-function PasswordFields({ form }: { readonly form: UseFormReturn<PasswordValues> }) {
+function PasswordFields({
+  form,
+  typedEmail,
+}: {
+  readonly form: UseFormReturn<PasswordValues>
+  readonly typedEmail: string
+}) {
   return (
     <>
       <Field label="Email" error={form.formState.errors.email?.message}>
@@ -83,15 +89,21 @@ function PasswordFields({ form }: { readonly form: UseFormReturn<PasswordValues>
           />
         )}
       </Field>
-      <Field label="Password" error={form.formState.errors.password?.message}>
-        {(control) => (
-          <PasswordInput
-            {...control}
-            {...form.register('password')}
-            autoComplete="current-password"
-          />
-        )}
-      </Field>
+      <div className="relative">
+        <Field label="Password" error={form.formState.errors.password?.message}>
+          {(control) => (
+            <PasswordInput
+              {...control}
+              {...form.register('password')}
+              autoComplete="current-password"
+            />
+          )}
+        </Field>
+        {/* After the field, so Tab goes from the email straight to the password. */}
+        <Link to="/forgot" state={{ email: typedEmail.trim() }} className="auth-forgot">
+          Forgot password?
+        </Link>
+      </div>
     </>
   )
 }
@@ -100,21 +112,14 @@ export function LoginPasswordStep({ notice, onPending }: Props) {
   const { form, typedEmail, login, submit, failure } = usePasswordLogin(onPending)
   const shown = failure ?? notice
   return (
-    <AuthLayout title="Log in" description="Use your Vaani staff account.">
+    <AuthLayout title="Log in" description="Use your Savioo staff account.">
       {shown && <Alert tone={shown.tone} title={shown.title} />}
       <form noValidate onSubmit={submit} className="flex flex-col gap-5">
-        <PasswordFields form={form} />
+        <PasswordFields form={form} typedEmail={typedEmail} />
         <Button type="submit" variant="primary" size="lg" loading={login.isPending}>
           Continue
         </Button>
       </form>
-      <Link
-        to="/forgot"
-        state={{ email: typedEmail.trim() }}
-        className="inline-flex min-h-7 items-center self-start font-medium text-link hover:underline"
-      >
-        Forgot password?
-      </Link>
     </AuthLayout>
   )
 }
