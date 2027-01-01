@@ -1,0 +1,31 @@
+/* Cards that slide over each other: How It Works and Our Promises.
+   Set --cards, --card-h and --inset on the list. motion/stack.ts shrinks and shades the cards behind. */
+[data-stack] .dim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--shade));
+  opacity: 0;
+  pointer-events: none;
+}
+/* Stack only where the longest card fits, so none of its text is cut off. */
+@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  [data-stack] {
+    --step: 0.456rem;
+  }
+  [data-stack]:is(.stack, .promises ul) > :is(article, li) {
+    position: sticky;
+    top: calc(
+      var(--nav-h) + var(--inset) + (var(--i, 0) - (var(--cards) - 1) / 2) *
+        var(--step)
+    );
+    /* Paired margins let the fanned edges leave together at the end. */
+    margin-block: calc((var(--i, 0) - var(--cards)) * var(--step))
+      calc((var(--cards) - 1 - var(--i, 0)) * var(--step));
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+  [data-stack]:is(.stack, .promises ul) > :first-child {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,116 @@
+.proof {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+  min-height: 15rem;
+  margin: 0;
+  padding: 2rem 2.2rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(120deg, #e9edff, #f1e9fb);
+}
+.proof figcaption {
+  font-size: max(1rem, 14px);
+  line-height: 1.45;
+  color: #55535c;
+}
+.proof a {
+  color: #5636b3;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.proof-row,
+.proof-quote {
+  margin: 0;
+  padding: 1.1rem 1.3rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 8px 24px -12px #17163a40;
+  font-size: max(1.15rem, 15px);
+  line-height: 1.45;
+}
+.proof-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.proof-row b {
+  display: block;
+  font-weight: 700;
+}
+.proof-row > svg {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent);
+}
+.proof-stop > svg {
+  color: #c02f2f;
+}
+.proof-tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  color: #fff;
+}
+.proof-tick svg {
+  width: 76%;
+  height: 76%;
+  stroke-width: 3;
+}
+.proof-quote [lang] {
+  font-size: 1.15em;
+  font-weight: 600;
+}
+.proof-quote p + p {
+  margin-top: 0.3rem;
+  color: #5f5e64;
+}
+/* A whole day, midnight to midnight. Calls fit between 9 am and 9 pm. */
+.proof-hours {
+  height: 2.6rem;
+  border-radius: 100px;
+  background: #fff;
+}
+.proof-hours i {
+  display: block;
+  width: 50%;
+  height: 100%;
+  margin-left: 37.5%;
+  border-radius: inherit;
+  background: var(--grad-short);
+  transform-origin: 0 50%;
+}
+.proof-times {
+  display: flex;
+  justify-content: space-between;
+  width: calc(50% + 4rem);
+  margin: -0.5rem 0 0 calc(37.5% - 2rem);
+  font-weight: 700;
+}
+.proof-times > span:not(.sr) {
+  width: 4rem;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enhanced .proof-hours i {
+    transition: transform 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .enhanced .proof-hours:not(.in) i {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 899px) {
+  .proof {
+    min-height: 0;
+    gap: 16px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+}

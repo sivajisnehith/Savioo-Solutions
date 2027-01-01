@@ -51,14 +51,6 @@
   background: var(--soft);
   padding: 2.6rem 2.738rem;
 }
-.stack .dim {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgb(var(--shade));
-  opacity: 0;
-  pointer-events: none;
-}
 .stack .card-icon {
   margin-bottom: 1.173rem;
 }
@@ -156,21 +148,8 @@
 @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .how-split {
     --card-h: 36.5rem;
-    --step: 0.456rem;
   }
   .stack {
-    padding-block: calc(var(--inset) - 2.5 * var(--step));
-  }
-  .stack article {
-    position: sticky;
-    top: calc(var(--nav-h) + var(--inset) + (var(--i, 0) - 2.5) * var(--step));
-    /* Paired margins let the fanned edges leave together at the end. */
-    margin-block: calc((var(--i, 0) - 6) * var(--step))
-      calc((5 - var(--i, 0)) * var(--step));
-    transform-origin: 50% 0;
-    will-change: transform;
-  }
-  .stack article:first-child {
-    margin-top: 0;
+    padding-block: calc(var(--inset) - (var(--cards) - 1) / 2 * var(--step));
   }
 }

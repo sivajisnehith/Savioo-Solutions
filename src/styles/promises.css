@@ -1,73 +1,126 @@
 .section.promises-page {
   min-height: 90svh;
-  padding-top: calc(var(--nav-h) + 4rem);
+  padding-top: calc(var(--nav-h) + 5rem);
 }
-.promises {
-  display: grid;
-  grid-template-columns: 1fr 1.45fr;
-  align-items: start;
-  gap: 4rem;
-}
-/* The title stays in view while the promises scroll past it. */
 .promises header {
-  position: sticky;
-  top: calc(var(--nav-h) + 4rem);
+  margin-bottom: 3.6rem;
+  text-align: center;
+}
+.promises .eyebrow {
+  margin-inline: auto;
 }
 .promises .h-split {
+  max-width: none;
   margin-bottom: 1rem;
+  font-size: min(5.4rem, 11vw);
 }
 .promises header > :last-child {
-  font-size: 1.25rem;
-  color: var(--muted);
+  font-size: max(1.35rem, 17px);
+  color: #5f5e64;
 }
 .promises ul {
-  display: grid;
-  gap: 1.043rem;
+  --card-h: 29rem;
+  --inset: calc((100svh - var(--nav-h) - var(--card-h)) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .promises li {
-  display: flex;
-  gap: 1.7rem;
-  padding: 2rem 2.2rem;
-  border-radius: 1.304rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 1.3rem 1.3rem 1.3rem 2.8rem;
+  border-radius: 1.8rem;
   background: var(--card);
 }
-.promises h2 {
-  margin-bottom: 0.4rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.3;
+.promises .card-icon {
+  margin-bottom: 1.4rem;
 }
-.promises li p {
-  font-size: max(1.076rem, 12.5px);
+.promises h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.promises li > div > p {
+  max-width: 27em;
+  font-size: max(1.15rem, 15px);
   line-height: 1.5;
-  color: var(--muted);
+  color: #5f5e64;
+}
+.promises-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem 2rem;
+  margin-top: 4.5rem;
+  text-align: center;
+}
+.promises-end h2 {
+  margin: 0;
+}
+.promises-end a {
+  padding: 1.15rem 1.7rem;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #fff;
+  font-size: max(1.05rem, 15px);
+  font-weight: 600;
+  line-height: 1;
+  transition: background 0.25s;
+}
+.promises-end a:hover {
+  background: var(--ink);
+}
+@media (min-width: 900px) {
+  .promises li {
+    min-height: var(--card-h);
+  }
+  .promises .proof {
+    height: 100%;
+  }
 }
 @media (max-width: 899px) {
   .section.promises-page {
     padding-top: calc(var(--nav-h) + 36px);
   }
-  .promises {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
   .promises header {
-    position: static;
+    margin-bottom: 30px;
+  }
+  .promises ul {
+    gap: 16px;
   }
   .promises li {
-    gap: 16px;
-    padding: 18px;
-    border-radius: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 22px 12px 12px;
+    border-radius: 22px;
+  }
+  .promises li > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px 14px;
+    padding-inline: 10px;
+  }
+  .promises li > div > p {
+    grid-column: 1 / -1;
   }
   .promises .card-icon {
     --size: 46px;
+    margin: 0;
   }
   .promises h2 {
-    font-size: 1.22rem;
+    margin: 0;
+    font-size: 1.3rem;
   }
-  .promises li p {
-    font-size: 15px;
+  .promises-end {
+    margin-top: 44px;
   }
 }

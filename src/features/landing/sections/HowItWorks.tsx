@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { assembly, instalments } from "../example.ts";
 import { CardIcon } from "../components/CardIcon.tsx";
-import { Letters, sequence } from "../components/Letters.tsx";
+import { cardCount, Letters, sequence } from "../components/Letters.tsx";
 
 const steps = [
   {
@@ -113,7 +113,7 @@ export function HowItWorks() {
           </h2>
           <LanguageStrip />
         </header>
-        <div className="stack">
+        <div className="stack" data-stack="" style={cardCount(steps.length)}>
           {steps.map(({ icon, title, items }, index) => (
             <article style={sequence(index)} key={title}>
               <i className="dim" />
