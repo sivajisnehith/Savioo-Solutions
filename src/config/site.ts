@@ -8,6 +8,7 @@ export const site = {
   title: name + " · AI voice agents",
   description:
     "Savioo phones the people who enquired with your business, talks in everyday Telugu and answers from the information you approve.",
+  email,
   pilot: mail("Book a Savioo pilot"),
   /** Where "Log in" goes under `npm run dev`: the app served by the same dev server. */
   localAppUrl: "/app",

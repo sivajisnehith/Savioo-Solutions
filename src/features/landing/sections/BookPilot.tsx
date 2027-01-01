@@ -15,7 +15,7 @@ export function BookPilot() {
             Start with a pilot. <span>One type of enquiry is enough.</span>
           </h2>
           <p>Tell us what you sell and what people keep asking about it.</p>
-          <a href={site.pilot}>
+          <a href={site.pilot} data-pilot="">
             <CalendarCheck aria-hidden="true" />
             Book a Pilot
           </a>
