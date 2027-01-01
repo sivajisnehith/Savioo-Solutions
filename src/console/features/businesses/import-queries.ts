@@ -49,12 +49,11 @@ export function useImportJob(jobId: string | undefined) {
 export function useStartImport(businessId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (body: { url: string; model_id: string | undefined }) =>
-      api.post(
-        '/admin/businesses/{business_id}/knowledge/imports',
-        { url: body.url, ...(body.model_id ? { model_id: body.model_id } : {}) },
-        { path: { business_id: businessId }, headers: idempotent(crypto.randomUUID()) },
-      ),
+    mutationFn: (body: { url: string }) =>
+      api.post('/admin/businesses/{business_id}/knowledge/imports', body, {
+        path: { business_id: businessId },
+        headers: idempotent(crypto.randomUUID()),
+      }),
     onSuccess: (job) => {
       queryClient.setQueryData(importKeys.job(job.id), job)
       queryClient.setQueryData(importKeys.latest(businessId), job)

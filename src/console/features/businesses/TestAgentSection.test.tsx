@@ -88,11 +88,7 @@ describe('test the agent', () => {
       ),
     ])
     renderApp(URL)
-    expect(
-      await screen.findByText(
-        'Answers with OpenAI GPT-oss 120B · $0.18 in / $0.71 out per 1M tokens. The cost of each reply shows under it.',
-      ),
-    ).toBeVisible()
+    expect(await screen.findByText('The cost of each reply shows under it.')).toBeVisible()
     expect(screen.getByLabelText('Agent')).toHaveValue(draftAgent.id)
     expect(screen.getByLabelText('Knowledge')).toHaveValue(briefDraft.id)
     await user.type(screen.getByLabelText(/Customer’s name/), 'Ravi')

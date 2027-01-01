@@ -207,7 +207,7 @@
         "type": "object"
       },
       "AgentOptionsOut": {
-        "description": "What the profile form offers. The first voice and model are the defaults.",
+        "description": "What the profile form offers. The first voice is the default; there is one model.",
         "properties": {
           "language_policies": {
             "items": {
@@ -446,6 +446,25 @@
           "total_charged_paise"
         ],
         "title": "AllBusinessesOut",
+        "type": "object"
+      },
+      "ApproveIn": {
+        "additionalProperties": false,
+        "properties": {
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/FactIO"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Facts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "facts"
+        ],
+        "title": "ApproveIn",
         "type": "object"
       },
       "AssignIn": {
@@ -2819,6 +2838,7 @@
                 "type": "null"
               }
             ],
+            "description": "Ignored: the server has one model for everyone.",
             "title": "Llm Model Id"
           },
           "max_turns": {
@@ -2974,6 +2994,7 @@
                 "type": "null"
               }
             ],
+            "description": "Ignored: the server has one model for everyone.",
             "title": "Llm Model Id"
           },
           "max_turns": {
@@ -3089,6 +3110,57 @@
           "highest_cost_paise"
         ],
         "title": "EstimateOut",
+        "type": "object"
+      },
+      "FactIO": {
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "maxLength": 100,
+            "title": "Heading",
+            "type": "string"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The line this fact takes the place of.",
+            "title": "Replaces"
+          },
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "text"
+        ],
+        "title": "FactIO",
+        "type": "object"
+      },
+      "ForgetIn": {
+        "additionalProperties": false,
+        "properties": {
+          "line": {
+            "maxLength": 30000,
+            "minLength": 1,
+            "title": "Line",
+            "type": "string"
+          }
+        },
+        "required": [
+          "line"
+        ],
+        "title": "ForgetIn",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -3239,7 +3311,7 @@
                 "type": "null"
               }
             ],
-            "description": "The model to draft with: one of the agent choices' `llm_models` (the default when omitted).",
+            "description": "Ignored: the server has one model for everyone.",
             "title": "Model Id"
           },
           "url": {
@@ -3572,7 +3644,8 @@
             "enum": [
               "manual",
               "website_import",
-              "prototype_import"
+              "prototype_import",
+              "taught"
             ],
             "title": "Origin",
             "type": "string"
@@ -3710,7 +3783,8 @@
             "enum": [
               "manual",
               "website_import",
-              "prototype_import"
+              "prototype_import",
+              "taught"
             ],
             "title": "Origin",
             "type": "string"
@@ -3772,6 +3846,67 @@
           "published_at"
         ],
         "title": "KnowledgeSummaryOut",
+        "type": "object"
+      },
+      "KnownOut": {
+        "description": "What the agent knows now.",
+        "properties": {
+          "chars": {
+            "title": "Chars",
+            "type": "integer"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headings",
+            "type": "array"
+          },
+          "max_chars": {
+            "title": "Max Chars",
+            "type": "integer"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/KnownSectionOut"
+            },
+            "title": "Sections",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sections",
+          "headings",
+          "chars",
+          "max_chars"
+        ],
+        "title": "KnownOut",
+        "type": "object"
+      },
+      "KnownSectionOut": {
+        "properties": {
+          "can_remove": {
+            "title": "Can Remove",
+            "type": "boolean"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "string"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "required": [
+          "heading",
+          "lines",
+          "can_remove"
+        ],
+        "title": "KnownSectionOut",
         "type": "object"
       },
       "LanguagePolicy": {
@@ -4486,6 +4621,30 @@
           "expires_at"
         ],
         "title": "PendingLoginOut",
+        "type": "object"
+      },
+      "PhotoLessonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "image": {
+            "contentMediaType": "application/octet-stream",
+            "description": "A JPG, PNG or WebP file, base64.",
+            "format": "base64",
+            "maxLength": 3333336,
+            "title": "Image",
+            "type": "string"
+          },
+          "source": {
+            "const": "photo",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "image"
+        ],
+        "title": "PhotoLessonIn",
         "type": "object"
       },
       "PlanPreviewIn": {
@@ -5461,6 +5620,16 @@
         "title": "SetupTokenIn",
         "type": "object"
       },
+      "Source": {
+        "enum": [
+          "text",
+          "photo",
+          "voice",
+          "webpage"
+        ],
+        "title": "Source",
+        "type": "string"
+      },
       "StaffResetIn": {
         "properties": {
           "password": {
@@ -5712,6 +5881,143 @@
           "reason"
         ],
         "title": "SwitchIn",
+        "type": "object"
+      },
+      "TeachingOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/FactIO"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The start of the text, or the page's address.",
+            "title": "Label"
+          },
+          "poll_after_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poll After Ms"
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Problem"
+          },
+          "sent_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What was read, until the facts are approved.",
+            "title": "Sent Text"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TeachingStatus"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "label",
+          "status",
+          "sent_text",
+          "facts",
+          "problem",
+          "created_at",
+          "poll_after_ms"
+        ],
+        "title": "TeachingOut",
+        "type": "object"
+      },
+      "TeachingStatus": {
+        "enum": [
+          "reading",
+          "ready",
+          "failed",
+          "approved",
+          "discarded"
+        ],
+        "title": "TeachingStatus",
+        "type": "string"
+      },
+      "TeachingsOut": {
+        "properties": {
+          "items": {
+            "description": "The newest 20.",
+            "items": {
+              "$ref": "#/components/schemas/TeachingOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TeachingsOut",
+        "type": "object"
+      },
+      "TextLessonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "const": "text",
+            "title": "Source",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 5000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "text"
+        ],
+        "title": "TextLessonIn",
         "type": "object"
       },
       "TranscriptLineOut": {
@@ -5991,6 +6297,30 @@
         "title": "VersionStatus",
         "type": "string"
       },
+      "VoiceLessonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "audio": {
+            "contentMediaType": "application/octet-stream",
+            "description": "A WAV file, base64: 16 kHz, mono, 16 bit, up to 60 s.",
+            "format": "base64",
+            "maxLength": 2604000,
+            "title": "Audio",
+            "type": "string"
+          },
+          "source": {
+            "const": "voice",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "audio"
+        ],
+        "title": "VoiceLessonIn",
+        "type": "object"
+      },
       "VoiceOut": {
         "properties": {
           "tts_model": {
@@ -6007,6 +6337,28 @@
           "tts_speaker"
         ],
         "title": "VoiceOut",
+        "type": "object"
+      },
+      "WebpageLessonIn": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "const": "webpage",
+            "title": "Source",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "title": "WebpageLessonIn",
         "type": "object"
       }
     }
@@ -8353,7 +8705,7 @@
     },
     "/api/v1/admin/knowledge/{version_id}/publish": {
       "post": {
-        "description": "Make this draft the live brief (at most 24,000 characters, `422\nKNOWLEDGE_TOO_LARGE` otherwise); the previous one is archived.",
+        "description": "Make this draft the live brief (at most 30,000 characters, `422\nKNOWLEDGE_TOO_LARGE` otherwise); the previous one is archived.",
         "operationId": "publish_knowledge_api_v1_admin_knowledge__version_id__publish_post",
         "parameters": [
           {
@@ -10694,6 +11046,292 @@
         "summary": "Estimate Contact List",
         "tags": [
           "campaigns"
+        ]
+      }
+    },
+    "/api/v1/knowledge": {
+      "get": {
+        "operationId": "what_the_agent_knows_api_v1_knowledge_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnownOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "What The Agent Knows",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/api/v1/knowledge/forget": {
+      "post": {
+        "description": "Take one line out of what the agent knows. A question goes with its answer.",
+        "operationId": "forget_line_api_v1_knowledge_forget_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forget Line",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/api/v1/knowledge/teachings": {
+      "get": {
+        "operationId": "list_teachings_api_v1_knowledge_teachings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Teachings",
+        "tags": [
+          "knowledge"
+        ]
+      },
+      "post": {
+        "description": "Send a text, a photo, a voice note or a page. It is read in the background: poll\nuntil `poll_after_ms` is null. The agent learns nothing before the facts are approved,\nand the photo or sound itself is not kept.",
+        "operationId": "teach_api_v1_knowledge_teachings_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "photo": "#/components/schemas/PhotoLessonIn",
+                    "text": "#/components/schemas/TextLessonIn",
+                    "voice": "#/components/schemas/VoiceLessonIn",
+                    "webpage": "#/components/schemas/WebpageLessonIn"
+                  },
+                  "propertyName": "source"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/TextLessonIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/WebpageLessonIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PhotoLessonIn"
+                  },
+                  {
+                    "$ref": "#/components/schemas/VoiceLessonIn"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Teach",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/api/v1/knowledge/teachings/{teaching_id}": {
+      "get": {
+        "operationId": "get_teaching_api_v1_knowledge_teachings__teaching_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "teaching_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Teaching Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Teaching",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/api/v1/knowledge/teachings/{teaching_id}/approve": {
+      "post": {
+        "description": "Give the agent these facts, as corrected by the owner. Used from the next call.",
+        "operationId": "approve_teaching_api_v1_knowledge_teachings__teaching_id__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "teaching_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Teaching Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve Teaching",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/api/v1/knowledge/teachings/{teaching_id}/discard": {
+      "post": {
+        "description": "Throw these facts away.",
+        "operationId": "discard_teaching_api_v1_knowledge_teachings__teaching_id__discard_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "teaching_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Teaching Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Discard Teaching",
+        "tags": [
+          "knowledge"
         ]
       }
     },

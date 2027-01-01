@@ -112,10 +112,6 @@ describe('website import', () => {
     await user.click(await screen.findByRole('button', { name: 'Import from website' }))
     const dialog = await screen.findByRole('dialog', { name: 'Import from website' })
     await user.type(within(dialog).getByLabelText('Website'), 'shop.example.com')
-    await user.selectOptions(
-      within(dialog).getByLabelText('Model that writes the draft'),
-      'OpenAI GPT-oss 120B · $0.18 in / $0.71 out per 1M tokens',
-    )
     await expectNoA11yViolations(dialog)
     await user.click(within(dialog).getByRole('button', { name: 'Start import' }))
 
@@ -123,7 +119,7 @@ describe('website import', () => {
     expect(
       within(dialog).getByText(/1 section needs your input: PRODUCTS AND SERVICES/),
     ).toBeVisible()
-    expect(sent).toEqual([{ url: 'https://shop.example.com', model_id: 'openai.gpt-oss-120b-1:0' }])
+    expect(sent).toEqual([{ url: 'https://shop.example.com' }])
 
     await user.click(within(dialog).getByRole('button', { name: 'Open the draft' }))
     await waitFor(() => expect(currentPath(router)).toBe(`${URL}?version=${made.id}`))

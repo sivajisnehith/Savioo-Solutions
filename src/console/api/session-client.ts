@@ -20,7 +20,8 @@ export function createSessionClient(config: ClientConfig) {
     body: unknown,
     options: ChangeOptions,
   ): Promise<unknown> {
-    const init = { body, signal: options.signal, headers: options.headers }
+    const { signal, headers, timeoutMs } = options
+    const init = { body, signal, headers, timeoutMs }
     const target = fillPath(path, options.path)
     try {
       return await send(method, target, init)

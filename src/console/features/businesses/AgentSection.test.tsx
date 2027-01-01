@@ -91,7 +91,6 @@ describe('agent profile editor', () => {
       language_policy: 'match_customer',
       tts_model: 'bulbul:v3',
       tts_speaker: 'priya',
-      llm_model_id: 'apac.amazon.nova-pro-v1:0',
       max_turns: 20,
       call_type: 'enquiry',
     })

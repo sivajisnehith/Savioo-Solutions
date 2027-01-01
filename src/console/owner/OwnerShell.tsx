@@ -4,6 +4,7 @@
 import { NavLink, Outlet } from 'react-router'
 import {
   CircleUser,
+  GraduationCap,
   LayoutDashboard,
   ListChecks,
   Phone,
@@ -21,6 +22,7 @@ const OWNER_SECTIONS: readonly Section[] = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/history', label: 'Calls', icon: Phone },
   { to: '/lists', label: 'Lists', icon: ListChecks },
+  { to: '/teach', label: 'Teach', icon: GraduationCap },
   { to: '/usage', label: 'Usage', icon: Wallet },
   { to: '/account', label: 'Account', icon: CircleUser },
 ]

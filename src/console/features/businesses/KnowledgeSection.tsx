@@ -47,7 +47,6 @@ export function KnowledgeSection() {
   const imports = useImportDialog({
     businessId: business.id,
     draft,
-    models: data.agentOptions.data?.llm_model_options ?? [],
     onOpenVersion: (id) => setParams({ version: id }),
     onLoadText: load.loadText,
   })

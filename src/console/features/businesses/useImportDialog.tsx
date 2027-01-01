@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import type { KnowledgeSummary, LlmModel } from '../../api/types.ts'
+import type { KnowledgeSummary } from '../../api/types.ts'
 import { Dialog } from '../../components/ui/index.ts'
 import { ImportDialog } from './ImportDialog.tsx'
 
 type Props = {
   readonly businessId: string
   readonly draft: KnowledgeSummary | undefined
-  readonly models: readonly LlmModel[]
   readonly onOpenVersion: (versionId: string) => void
   readonly onLoadText: (text: string) => void
 }
@@ -26,7 +25,6 @@ export function useImportDialog(props: Props) {
           businessId={props.businessId}
           jobId={jobId}
           draft={props.draft}
-          models={props.models}
           onOpenVersion={(id) => {
             setOpen(false)
             props.onOpenVersion(id)
