@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../api/client.ts'
 import { errorMessage, isApiError } from '../api/errors.ts'
-import { Alert, Button, OWNER_APP_NAME, Skeleton } from '../components/ui/index.ts'
+import { Alert, Button, Skeleton } from '../components/ui/index.ts'
 import { AuthLayout } from '../features/auth/AuthLayout.tsx'
 import { readSetupToken } from '../features/auth/auth-format.ts'
 import { useDelayedFlag } from '../lib/useDelayedFlag.ts'
@@ -32,7 +32,7 @@ export function OwnerSetupPage() {
   if (token === null || isApiError(info.error, 'NOT_FOUND')) return <DeadLink />
   if (info.isError) {
     return (
-      <AuthLayout title="Checking your link" appName={OWNER_APP_NAME} footer={OWNER_HELP}>
+      <AuthLayout title="Checking your link" owner footer={OWNER_HELP}>
         <Alert
           tone="danger"
           title={errorMessage(info.error)}
@@ -47,7 +47,7 @@ export function OwnerSetupPage() {
   }
   if (info.isPending) {
     return (
-      <AuthLayout title="Checking your link" appName={OWNER_APP_NAME} footer={OWNER_HELP}>
+      <AuthLayout title="Checking your link" owner footer={OWNER_HELP}>
         {slow && <Skeleton className="h-24" />}
       </AuthLayout>
     )

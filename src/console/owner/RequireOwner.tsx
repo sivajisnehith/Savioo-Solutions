@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { errorMessage, isApiError } from '../api/errors'
 import type { Me } from '../api/types'
-import { Alert, ErrorState, OWNER_APP_NAME } from '../components/ui'
+import { Alert, ErrorState } from '../components/ui'
 import { AuthLayout } from '../features/auth/AuthLayout'
 import { useMe } from '../features/session/session'
 import { useDelayedFlag } from '../lib/useDelayedFlag'
@@ -36,7 +36,7 @@ export function RequireOwner({ children }: { children: (me: Me) => ReactNode }) 
   }
   if (me.data.user.user_type !== 'owner') {
     return (
-      <AuthLayout title="This app is for business owners" appName={OWNER_APP_NAME}>
+      <AuthLayout title="This app is for business owners" owner>
         <Alert
           tone="info"
           title="You are logged in with a staff account."

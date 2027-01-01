@@ -49,7 +49,7 @@ describe('owner login', () => {
     )
     const { router } = renderOwnerApp('/login')
     await findHeading('Log in')
-    expect(document.title).toBe('Log in · Vaani')
+    expect(document.title).toBe('Log in · Savioo')
     await user.type(screen.getByLabelText('Email'), ' ravi@example.test ')
     await user.type(screen.getByLabelText('Password'), 'correct horse battery')
     await user.click(screen.getByRole('button', { name: 'Log in' }))
@@ -57,6 +57,19 @@ describe('owner login', () => {
     await findHeading('Overview')
     expect(currentPath(router)).toBe('/')
     expect(sent).toEqual([{ email: 'ravi@example.test', password: 'correct horse battery' }])
+  })
+
+  it('goes from email straight to password, and sends newcomers to the website', async () => {
+    const user = userEvent.setup()
+    renderOwnerApp('/login')
+    await user.click(await screen.findByLabelText('Email'))
+    await user.tab()
+    expect(screen.getByLabelText('Password')).toHaveFocus()
+    expect(screen.getByRole('link', { name: 'Book a Pilot' })).toHaveAttribute(
+      'href',
+      '/#book-a-pilot',
+    )
+    expect(screen.getByRole('img', { name: 'Savioo Solutions' })).toBeInTheDocument()
   })
 
   it('offers Google as a plain link to the backend', async () => {
@@ -67,7 +80,7 @@ describe('owner login', () => {
   })
 
   it.each([
-    ['no_account', 'There is no Vaani account for that Google account.'],
+    ['no_account', 'There is no Savioo account for that Google account.'],
     ['cancelled', 'Google sign-in was cancelled.'],
     ['something-new', 'Google sign-in did not work.'],
   ])('explains google_error=%s', async (code, words) => {
@@ -151,7 +164,7 @@ describe('forgot password', () => {
 
     await findHeading('Check your email')
     expect(
-      screen.getByText(/If ravi@example\.test has a Vaani account, a link .* is on its way\./),
+      screen.getByText(/If ravi@example\.test has a Savioo account, a link .* is on its way\./),
     ).toBeInTheDocument()
     expect(screen.getByText('The link works once, for 60 minutes.')).toBeInTheDocument()
     expect(sent).toEqual([{ email: 'ravi@example.test' }])

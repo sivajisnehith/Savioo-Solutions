@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react'
 import type { OwnerSetupInfo } from '../api/types.ts'
-import { Alert, Button, Field, OWNER_APP_NAME, PasswordInput } from '../components/ui/index.ts'
+import { Alert, Button, Field, PasswordInput } from '../components/ui/index.ts'
 import { AuthLayout } from '../features/auth/AuthLayout.tsx'
 import { PASSWORD_MIN } from '../features/auth/auth-format.ts'
 import { cx } from '../lib/cx.ts'
@@ -29,7 +29,7 @@ export function PasswordForm({
           ? 'Then you are logged in. Your other devices are logged out.'
           : 'You use it with your email to log in.'
       }
-      appName={OWNER_APP_NAME}
+      owner
       footer={OWNER_HELP}
     >
       <p className="text-text-muted">

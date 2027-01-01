@@ -1,0 +1,160 @@
+/* The pages before login (features/auth/AuthLayout.tsx). They wear the website's colours
+   and font; sizes are in px because rem is 14px in the console. */
+.auth {
+  --c-canvas: #ffffff;
+  --c-surface: #ffffff;
+  --c-text: #17161a;
+  --c-text-muted: #5f5e66;
+  --c-accent: #6a4cc8;
+  --c-accent-hover: #5839b6;
+  --c-link: #5636b3;
+  --c-focus: #6a4cc8;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100dvh;
+  padding: 32px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 0 0, #050a4a, transparent 90%),
+    radial-gradient(64% 70% at 100% 4%, #7a3ac4, transparent 96%),
+    radial-gradient(55% 40% at 100% 108%, #a88be6, transparent),
+    radial-gradient(60% 40% at 8% 106%, #2a72c4, transparent),
+    linear-gradient(112deg, #1d49b4, #3a4cc0 51%, #5a2fb2);
+  color: var(--c-text);
+  font:
+    16px/1.5 'Segoe UI',
+    'Nirmala UI',
+    'Open Sans',
+    'Noto Sans',
+    system-ui,
+    sans-serif;
+}
+[data-theme='dark'] .auth {
+  --c-canvas: #111116;
+  --c-surface: #191920;
+  --c-text: #f0f0f4;
+  --c-text-muted: #a9a8b5;
+  --c-accent-hover: #7b5dd8;
+  --c-link: #b9a8ff;
+  --c-focus: #b9a8ff;
+}
+
+.auth-wave {
+  position: absolute;
+  z-index: -1;
+  bottom: 8%;
+  left: 50%;
+  width: max(100%, 900px);
+  translate: -50%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+  opacity: 0.24;
+}
+.auth main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  margin: auto;
+}
+.auth main > img {
+  width: 132px;
+  height: auto;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 36px 40px 28px;
+  border-radius: 28px;
+  background: var(--c-canvas);
+  box-shadow: 0 30px 80px -24px #050a3a99;
+}
+.auth-form h1 {
+  margin-bottom: 8px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.auth-form .text-sm,
+.auth-help {
+  font-size: 15px;
+  line-height: 22px;
+}
+/* The controls' large size (h-10), larger still here; the app inside keeps its own. */
+.auth-form .h-10 {
+  height: 52px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.auth-form input.h-10 {
+  padding-left: 16px;
+}
+.auth-form :is(a, button).h-10 {
+  border-radius: 99px;
+  font-weight: 600;
+}
+.auth-form a.h-10 {
+  border-color: var(--c-border-strong);
+}
+/* Beside the password's label; it comes after the field in tab order. */
+.auth-forgot {
+  position: absolute;
+  top: -11px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-link);
+  font-size: 15px;
+  font-weight: 600;
+}
+.auth-forgot:hover {
+  text-decoration: underline;
+}
+.auth-help {
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+@media (max-height: 780px) {
+  .auth {
+    padding-block: 16px;
+  }
+  .auth main {
+    gap: 14px;
+  }
+  .auth main > img {
+    width: 108px;
+  }
+  .auth-form {
+    gap: 16px;
+    padding-block: 24px 18px;
+  }
+  .auth-form h1 {
+    margin-bottom: 4px;
+    font-size: 28px;
+  }
+  .auth-form .h-10 {
+    height: 48px;
+  }
+}
+@media (max-width: 479px) {
+  .auth-form {
+    padding-inline: 22px;
+    border-radius: 24px;
+  }
+  .auth-form h1 {
+    font-size: 28px;
+  }
+}

@@ -1,11 +1,11 @@
 import { Link } from 'react-router'
-import { Alert, OWNER_APP_NAME } from '../components/ui/index.ts'
+import { Alert } from '../components/ui/index.ts'
 import { AuthLayout } from '../features/auth/AuthLayout.tsx'
 import { OWNER_HELP, OWNER_LINK } from './owner-text.ts'
 
 export function DeadLink() {
   return (
-    <AuthLayout title="This link does not work" appName={OWNER_APP_NAME} footer={OWNER_HELP}>
+    <AuthLayout title="This link does not work" owner footer={OWNER_HELP}>
       <Alert
         tone="danger"
         title="This link was already used, has expired, or a newer link replaced it."
