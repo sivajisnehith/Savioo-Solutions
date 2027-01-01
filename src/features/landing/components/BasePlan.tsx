@@ -9,7 +9,10 @@ export function BasePlan() {
             <p>You pay for the time spent talking on calls.</p>
           </div>
           <p className="rate">
-            <b className="grad">₹5</b> per minute*
+            <b className="grad">₹5</b>{" "}
+            <span>
+              <strong>+ GST</strong> per minute*
+            </span>
           </p>
           <a href="#book-a-pilot">Book a Pilot</a>
           <p className="plan-note">
