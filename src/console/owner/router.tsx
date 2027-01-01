@@ -61,6 +61,10 @@ export const ownerRoutes: RouteObject[] = [
         lazy: async () => ({ Component: (await import('./lists/ListPage')).ListPage }),
       },
       {
+        path: 'teach',
+        lazy: async () => ({ Component: (await import('./teach/TeachPage')).TeachPage }),
+      },
+      {
         path: 'usage',
         lazy: async () => ({ Component: (await import('./UsagePage')).UsagePage }),
       },

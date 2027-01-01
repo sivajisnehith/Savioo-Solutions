@@ -74,7 +74,6 @@ export function agentSchema(options: AgentOptions) {
     language_policy: z.enum(['match_customer', 'business_instructions']),
     call_type: z.enum(['enquiry', 'promotion', 'service', 'booking']),
     voice: z.string().min(1, 'Choose a voice.'),
-    llm_model_id: z.string().min(1, 'Choose a model.'),
     max_turns: z
       .string()
       .trim()
@@ -109,7 +108,6 @@ export function agentValues(options: AgentOptions, profile?: AgentProfile): Agen
       : voice
         ? voiceKey(voice.tts_model, voice.tts_speaker)
         : '',
-    llm_model_id: profile?.llm_model_id ?? options.llm_models[0] ?? '',
     max_turns: String(profile?.max_turns ?? 20),
   }
 }
@@ -127,7 +125,6 @@ export function agentBody(values: AgentValues) {
     call_type: values.call_type,
     tts_model: values.voice.slice(0, cut),
     tts_speaker: values.voice.slice(cut + 1),
-    llm_model_id: values.llm_model_id,
     max_turns: Number(values.max_turns),
   }
 }
@@ -143,7 +140,6 @@ export const AGENT_FIELDS = {
   call_type: 'call_type',
   tts_model: 'voice',
   tts_speaker: 'voice',
-  llm_model_id: 'llm_model_id',
   max_turns: 'max_turns',
 } as const
 
@@ -169,6 +165,5 @@ export const AGENT_COMPARED: ReadonlyArray<{
   },
   { key: 'call_type', label: 'Calls are for', show: (p) => CALL_TYPE_LABEL[p.call_type] },
   { key: 'tts_speaker', label: 'Voice', show: (p) => `${p.tts_speaker} (${p.tts_model})` },
-  { key: 'llm_model_id', label: 'Model' },
   { key: 'max_turns', label: 'Most replies per call' },
 ]

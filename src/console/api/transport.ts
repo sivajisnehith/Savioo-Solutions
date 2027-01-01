@@ -50,7 +50,7 @@ export function createTransport(config: ClientConfig, getCsrfToken: () => string
   ): Promise<unknown> {
     const url = requestUrl(path, init.query)
     const headers = requestHeaders(method, init, getCsrfToken())
-    const timeout = AbortSignal.timeout(timeoutMs)
+    const timeout = AbortSignal.timeout(init.timeoutMs ?? timeoutMs)
     const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout
     let response: Response
     try {

@@ -40,6 +40,8 @@ export type ChangeOptions = Options & {
   readonly path?: Readonly<Record<string, string>> | undefined
   /** E.g. Idempotency-Key on creates, If-Match on edits (see ifMatch). */
   readonly headers?: Readonly<Record<string, string>> | undefined
+  /** For uploads: a photo needs longer than REQUEST_TIMEOUT_MS on a slow phone line. */
+  readonly timeoutMs?: number | undefined
 }
 
 export type ClientConfig = {
@@ -50,6 +52,7 @@ export type RequestOptions = Options & {
   readonly query?: Readonly<Record<string, QueryValue>> | undefined
   readonly body?: unknown
   readonly headers?: Readonly<Record<string, string>> | undefined
+  readonly timeoutMs?: number | undefined
 }
 export type Result<P extends ApiPath, M extends Method> = Promise<SuccessJson<Operation<P, M>>>
 export type GetArgs<P extends PathFor<'get'>> = [PathOf<Operation<P, 'get'>>] extends [never]

@@ -102,7 +102,6 @@ export function TestAgentSection() {
       <TestSetup
         agents={data.agents}
         briefs={data.briefs}
-        models={data.options.llm_model_options}
         started={chat.started}
         pending={chat.pending && chat.turns.length === 0}
         onStart={chat.start}

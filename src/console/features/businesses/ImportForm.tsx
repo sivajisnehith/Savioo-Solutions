@@ -1,23 +1,18 @@
 import { useState } from 'react'
-import type { LlmModel } from '../../api/types.ts'
 import { errorMessage, isApiError } from '../../api/errors.ts'
-import { Alert, Button, DialogClose, Field, Input, Select } from '../../components/ui/index.ts'
+import { Alert, Button, DialogClose, Field, Input } from '../../components/ui/index.ts'
 import { urlProblem, withScheme } from './import-utils.ts'
-import { modelOption } from './model-price.ts'
 
 export function ImportForm({
-  models,
   pending,
   error,
   onStart,
 }: {
-  readonly models: readonly LlmModel[]
   readonly pending: boolean
   readonly error: unknown
-  readonly onStart: (url: string, modelId: string | undefined) => void
+  readonly onStart: (url: string) => void
 }) {
   const [url, setUrl] = useState('')
-  const [model, setModel] = useState('') // '': the server's default draft model
   const [problem, setProblem] = useState<string>()
   const fieldError =
     problem ?? (isApiError(error) && error.code === 'URL_NOT_ALLOWED' ? error.message : undefined)
@@ -30,7 +25,7 @@ export function ImportForm({
         event.preventDefault()
         const found = urlProblem(url)
         setProblem(found)
-        if (!found) onStart(withScheme(url), model || undefined)
+        if (!found) onStart(withScheme(url))
       }}
     >
       {otherError !== undefined && (
@@ -40,7 +35,7 @@ export function ImportForm({
       )}
       <Field
         label="Website"
-        hint="The business’s own site. Up to 8 of its pages are read once."
+        hint="The business’s own site. Up to 8 of its pages are read once. Nothing is published by an import."
         error={fieldError}
       >
         {(control) => (
@@ -54,20 +49,6 @@ export function ImportForm({
           />
         )}
       </Field>
-      {models.length > 0 && (
-        <Field label="Model that writes the draft" hint="Nothing is published by an import.">
-          {(control) => (
-            <Select {...control} value={model} onChange={(e) => setModel(e.target.value)}>
-              <option value="">Server default</option>
-              {models.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {modelOption(m)}
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
-      )}
       <div className="flex justify-end gap-2">
         <DialogClose asChild>
           <Button>Cancel</Button>

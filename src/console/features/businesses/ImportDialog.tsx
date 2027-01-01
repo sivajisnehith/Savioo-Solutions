@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KnowledgeSummary, LlmModel } from '../../api/types.ts'
+import type { KnowledgeSummary } from '../../api/types.ts'
 import { errorMessage, isApiError } from '../../api/errors.ts'
 import { Alert, Button, DialogClose, DialogContent, Skeleton } from '../../components/ui/index.ts'
 import {
@@ -18,7 +18,6 @@ type Props = {
   /** An import to show (one still running, or a draft waiting); none starts a new one. */
   readonly jobId: string | undefined
   readonly draft: KnowledgeSummary | undefined
-  readonly models: readonly LlmModel[]
   readonly onOpenVersion: (versionId: string) => void
   readonly onLoadText: (text: string) => void
 }
@@ -40,12 +39,9 @@ export function ImportDialog(props: Props) {
     >
       {!jobId && (
         <ImportForm
-          models={props.models}
           pending={start.isPending}
           error={start.error}
-          onStart={(url, model) =>
-            start.mutate({ url, model_id: model }, { onSuccess: (j) => setJobId(j.id) })
-          }
+          onStart={(url) => start.mutate({ url }, { onSuccess: (j) => setJobId(j.id) })}
         />
       )}
       {jobId && job.error && <JobError error={job.error} onRetry={() => void job.refetch()} />}

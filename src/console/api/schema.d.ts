@@ -690,7 +690,7 @@ export interface paths {
         put?: never;
         /**
          * Publish Knowledge
-         * @description Make this draft the live brief (at most 24,000 characters, `422
+         * @description Make this draft the live brief (at most 30,000 characters, `422
          *     KNOWLEDGE_TOO_LARGE` otherwise); the previous one is archived.
          */
         post: operations["publish_knowledge_api_v1_admin_knowledge__version_id__publish_post"];
@@ -1583,6 +1583,123 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/knowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What The Agent Knows */
+        get: operations["what_the_agent_knows_api_v1_knowledge_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge/forget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Forget Line
+         * @description Take one line out of what the agent knows. A question goes with its answer.
+         */
+        post: operations["forget_line_api_v1_knowledge_forget_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge/teachings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Teachings */
+        get: operations["list_teachings_api_v1_knowledge_teachings_get"];
+        put?: never;
+        /**
+         * Teach
+         * @description Send a text, a photo, a voice note or a page. It is read in the background: poll
+         *     until `poll_after_ms` is null. The agent learns nothing before the facts are approved,
+         *     and the photo or sound itself is not kept.
+         */
+        post: operations["teach_api_v1_knowledge_teachings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge/teachings/{teaching_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Teaching */
+        get: operations["get_teaching_api_v1_knowledge_teachings__teaching_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge/teachings/{teaching_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve Teaching
+         * @description Give the agent these facts, as corrected by the owner. Used from the next call.
+         */
+        post: operations["approve_teaching_api_v1_knowledge_teachings__teaching_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge/teachings/{teaching_id}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Discard Teaching
+         * @description Throw these facts away.
+         */
+        post: operations["discard_teaching_api_v1_knowledge_teachings__teaching_id__discard_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -1763,7 +1880,7 @@ export interface components {
         };
         /**
          * AgentOptionsOut
-         * @description What the profile form offers. The first voice and model are the defaults.
+         * @description What the profile form offers. The first voice is the default; there is one model.
          */
         AgentOptionsOut: {
             /** Language Policies */
@@ -1853,6 +1970,11 @@ export interface components {
             month: string;
             /** Total Charged Paise */
             total_charged_paise: number;
+        };
+        /** ApproveIn */
+        ApproveIn: {
+            /** Facts */
+            facts: components["schemas"]["FactIO"][];
         };
         /** AssignIn */
         AssignIn: {
@@ -2693,7 +2815,10 @@ export interface components {
              */
             greeting_template?: string | null;
             language_policy?: components["schemas"]["LanguagePolicy"] | null;
-            /** Llm Model Id */
+            /**
+             * Llm Model Id
+             * @description Ignored: the server has one model for everyone.
+             */
             llm_model_id?: string | null;
             /** Max Turns */
             max_turns?: number | null;
@@ -2723,7 +2848,10 @@ export interface components {
              */
             greeting_template?: string | null;
             language_policy?: components["schemas"]["LanguagePolicy"] | null;
-            /** Llm Model Id */
+            /**
+             * Llm Model Id
+             * @description Ignored: the server has one model for everyone.
+             */
             llm_model_id?: string | null;
             /** Max Turns */
             max_turns?: number | null;
@@ -2762,6 +2890,23 @@ export interface components {
              * @description If everybody answers and talks as long as allowed. Null: calls are free.
              */
             highest_cost_paise: number | null;
+        };
+        /** FactIO */
+        FactIO: {
+            /** Heading */
+            heading: string;
+            /**
+             * Replaces
+             * @description The line this fact takes the place of.
+             */
+            replaces?: string | null;
+            /** Text */
+            text: string;
+        };
+        /** ForgetIn */
+        ForgetIn: {
+            /** Line */
+            line: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2824,7 +2969,7 @@ export interface components {
         ImportIn: {
             /**
              * Model Id
-             * @description The model to draft with: one of the agent choices' `llm_models` (the default when omitted).
+             * @description Ignored: the server has one model for everyone.
              */
             model_id?: string | null;
             /**
@@ -2963,7 +3108,7 @@ export interface components {
              * Origin
              * @enum {string}
              */
-            origin: "manual" | "website_import" | "prototype_import";
+            origin: "manual" | "website_import" | "prototype_import" | "taught";
             /** Published At */
             published_at: string | null;
             /** Published By */
@@ -3021,7 +3166,7 @@ export interface components {
              * Origin
              * @enum {string}
              */
-            origin: "manual" | "website_import" | "prototype_import";
+            origin: "manual" | "website_import" | "prototype_import" | "taught";
             /** Published At */
             published_at: string | null;
             /** Published By */
@@ -3038,6 +3183,29 @@ export interface components {
             updated_at: string;
             /** Version No */
             version_no: number;
+        };
+        /**
+         * KnownOut
+         * @description What the agent knows now.
+         */
+        KnownOut: {
+            /** Chars */
+            chars: number;
+            /** Headings */
+            headings: string[];
+            /** Max Chars */
+            max_chars: number;
+            /** Sections */
+            sections: components["schemas"]["KnownSectionOut"][];
+        };
+        /** KnownSectionOut */
+        KnownSectionOut: {
+            /** Can Remove */
+            can_remove: boolean;
+            /** Heading */
+            heading: string;
+            /** Lines */
+            lines: string[];
         };
         /**
          * LanguagePolicy
@@ -3325,6 +3493,20 @@ export interface components {
              * @default true
              */
             second_factor_required: boolean;
+        };
+        /** PhotoLessonIn */
+        PhotoLessonIn: {
+            /**
+             * Image
+             * Format: base64
+             * @description A JPG, PNG or WebP file, base64.
+             */
+            image: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            source: "photo";
         };
         /** PlanPreviewIn */
         PlanPreviewIn: {
@@ -3717,6 +3899,11 @@ export interface components {
             /** Token */
             token: string;
         };
+        /**
+         * Source
+         * @enum {string}
+         */
+        Source: "text" | "photo" | "voice" | "webpage";
         /** StaffResetIn */
         StaffResetIn: {
             /** Password */
@@ -3841,6 +4028,60 @@ export interface components {
              */
             reason: string;
         };
+        /** TeachingOut */
+        TeachingOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Facts */
+            facts: components["schemas"]["FactIO"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Label
+             * @description The start of the text, or the page's address.
+             */
+            label: string | null;
+            /** Poll After Ms */
+            poll_after_ms: number | null;
+            /** Problem */
+            problem: string | null;
+            /**
+             * Sent Text
+             * @description What was read, until the facts are approved.
+             */
+            sent_text: string | null;
+            source: components["schemas"]["Source"];
+            status: components["schemas"]["TeachingStatus"];
+        };
+        /**
+         * TeachingStatus
+         * @enum {string}
+         */
+        TeachingStatus: "reading" | "ready" | "failed" | "approved" | "discarded";
+        /** TeachingsOut */
+        TeachingsOut: {
+            /**
+             * Items
+             * @description The newest 20.
+             */
+            items: components["schemas"]["TeachingOut"][];
+        };
+        /** TextLessonIn */
+        TextLessonIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            source: "text";
+            /** Text */
+            text: string;
+        };
         /** TranscriptLineOut */
         TranscriptLineOut: {
             /**
@@ -3948,12 +4189,36 @@ export interface components {
          * @enum {string}
          */
         VersionStatus: "draft" | "published" | "archived";
+        /** VoiceLessonIn */
+        VoiceLessonIn: {
+            /**
+             * Audio
+             * Format: base64
+             * @description A WAV file, base64: 16 kHz, mono, 16 bit, up to 60 s.
+             */
+            audio: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            source: "voice";
+        };
         /** VoiceOut */
         VoiceOut: {
             /** Tts Model */
             tts_model: string;
             /** Tts Speaker */
             tts_speaker: string;
+        };
+        /** WebpageLessonIn */
+        WebpageLessonIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            source: "webpage";
+            /** Url */
+            url: string;
         };
     };
     responses: never;
@@ -6976,6 +7241,207 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["EstimateOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    what_the_agent_knows_api_v1_knowledge_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnownOut"];
+                };
+            };
+        };
+    };
+    forget_line_api_v1_knowledge_forget_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_teachings_api_v1_knowledge_teachings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingsOut"];
+                };
+            };
+        };
+    };
+    teach_api_v1_knowledge_teachings_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextLessonIn"] | components["schemas"]["WebpageLessonIn"] | components["schemas"]["PhotoLessonIn"] | components["schemas"]["VoiceLessonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_teaching_api_v1_knowledge_teachings__teaching_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                teaching_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_teaching_api_v1_knowledge_teachings__teaching_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                teaching_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discard_teaching_api_v1_knowledge_teachings__teaching_id__discard_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                teaching_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
