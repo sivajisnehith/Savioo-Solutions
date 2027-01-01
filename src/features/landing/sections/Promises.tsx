@@ -32,17 +32,15 @@ const promises = [
 export function Promises() {
   return (
     <section
-      className="section soft"
-      id="promises"
-      tabIndex={-1}
+      className="section soft promises-page"
       aria-labelledby="promises-title"
     >
       <div className="wrap promises">
         <header>
           <p className="eyebrow grad-s reveal">How we call</p>
-          <h2 className="h-split reveal" id="promises-title">
+          <h1 className="h-split reveal" id="promises-title">
             Our Promises
-          </h2>
+          </h1>
           <p className="reveal">Rules every Savioo call follows.</p>
         </header>
         <ul>
@@ -50,7 +48,7 @@ export function Promises() {
             <li className="reveal" key={title}>
               <CardIcon icon={icon} />
               <div>
-                <h3>{title}</h3>
+                <h2>{title}</h2>
                 <p>{text}</p>
               </div>
             </li>

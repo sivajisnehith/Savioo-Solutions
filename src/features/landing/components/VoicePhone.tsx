@@ -2,12 +2,9 @@ import { CallHeader, CallKeys } from "./LiveCall.tsx";
 import { PhoneFrame } from "./PhoneFrame.tsx";
 import { VoiceThread } from "./VoiceThread.tsx";
 
-interface VoicePhoneProps {
-  readonly name: string;
-  readonly titleId: string;
-}
+const titleId = "voice-phone-title";
 
-export function VoicePhone({ name, titleId }: VoicePhoneProps) {
+export function VoicePhone({ name }: { readonly name: string }) {
   return (
     <PhoneFrame variant="chat-phone">
       <h3 id={titleId} className="sr">

@@ -5,10 +5,7 @@ import { clockText } from "../recordings.ts";
 import { heroSample as sample } from "../wave.ts";
 import { BookPilot } from "./BookPilot.tsx";
 import { Faq } from "./Faq.tsx";
-import { HearVoices } from "./HearVoices.tsx";
 import { HowItWorks } from "./HowItWorks.tsx";
-import { Pricing } from "./Pricing.tsx";
-import { Promises } from "./Promises.tsx";
 import { SetUp } from "./SetUp.tsx";
 
 function SampleLabel() {
@@ -76,9 +73,6 @@ export function Hero() {
       <Purpose />
       <HowItWorks />
       <SetUp />
-      <HearVoices />
-      <Pricing />
-      <Promises />
       <Faq />
       <BookPilot />
     </>

@@ -1,4 +1,5 @@
 import { Letters, sequence } from "../components/Letters.tsx";
+import { BasePlan } from "../components/BasePlan.tsx";
 import { CallDemo } from "../components/CallDemo.tsx";
 
 function Benefits() {
@@ -28,18 +29,19 @@ function Benefits() {
 }
 export function Pricing() {
   return (
-    <section id="pricing" tabIndex={-1} aria-labelledby="pricing-title">
-      <div className="pricing-hero">
-        <h2 className="display" id="pricing-title">
+    <>
+      <section className="pricing-hero">
+        <h1 className="display">
           <span className="w">Pay</span> <span className="w">only for</span>{" "}
           <span className="w grad">talk time.</span>
-        </h2>
+        </h1>
         <i className="ball" style={{ background: "#3d52d5" }}></i>
         <i className="ball" style={{ background: "#7a50c8" }}></i>
         <i className="ball" style={{ background: "#cb3d70" }}></i>
-      </div>
+      </section>
+      <BasePlan />
       <CallDemo />
       <Benefits />
-    </section>
+    </>
   );
 }

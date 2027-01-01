@@ -1,91 +1,91 @@
 .nav {
   position: fixed;
-  inset: 0 0 auto;
-  height: var(--nav-h);
+  inset: 12px 0 auto;
+  width: min(1240px, 100% - 32px);
+  height: calc(var(--nav-h) - 12px);
+  margin-inline: auto;
   z-index: 50;
+  border-radius: 100px;
   background: var(--nav);
+  box-shadow:
+    0 0 0 1px #17161a0f,
+    0 10px 30px -10px #17163a47;
 }
 .nav .wrap {
+  width: auto;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.564rem;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0 0.7rem 0 1.7rem;
 }
-.brand {
-  font-weight: 700;
-  font-size: max(0.978rem, 12.5px);
-  white-space: nowrap;
+.nav .bar {
+  inset: auto 2.2rem 0;
+  width: auto;
+  height: 2px;
 }
 .brand img {
   display: block;
-  height: max(2.3rem, 30px);
+  height: max(2.4rem, 34px);
   width: auto;
 }
 .topics {
   display: flex;
-  gap: 0.521rem;
+  gap: 0.2rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .topics a {
-  font-size: max(0.782rem, 11px);
-  padding: 0.326rem 0.847rem;
-  border-radius: 6.454rem;
-  white-space: nowrap;
-  transition:
-    background 0.4s,
-    color 0.4s;
-}
-.topics a span {
-  color: var(--faint);
-  transition: color 0.4s;
-}
-.topics a:hover {
-  background: var(--soft);
-}
-.topics a[aria-current] {
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 600;
-}
-.topics a[aria-current] span {
-  color: inherit;
-  font-weight: 400;
-  opacity: 0.8;
-}
-.nav-actions {
-  display: flex;
-  flex: none;
-  gap: 0.7rem;
-}
-.nav-button {
-  position: relative;
-  font-size: max(0.847rem, 12.5px);
-  font-weight: 600;
-  line-height: 1;
-  padding: 0.65rem 1.1rem;
-  border-radius: 6.454rem;
-  color: #5636b3;
-  box-shadow: inset 0 0 0 1.5px var(--accent);
+  padding: 0.6rem 1rem;
+  border-radius: 100px;
+  font-size: max(0.98rem, 14px);
+  font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap;
   transition:
     background 0.25s,
     color 0.25s;
 }
-.login {
+.topics a:hover {
+  background: var(--soft);
+}
+.topics a[aria-current] {
+  background: #ede9fa;
+  color: #5636b3;
+}
+.nav-actions {
+  display: flex;
+  flex: none;
+  gap: 0.6rem;
+}
+.nav-button {
+  position: relative;
+  padding: 0.9rem 1.3rem;
+  border-radius: 100px;
+  font-size: max(0.95rem, 14px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.nav-button:hover {
+  background: var(--soft);
+}
+.nav-button.primary {
   background: var(--accent);
   color: #fff;
 }
-.nav-button:hover {
+.nav-button.primary:hover {
   background: var(--ink);
-  box-shadow: none;
-  color: #fff;
 }
 .nav-button::after {
   content: "";
   position: absolute;
-  inset: -8px -4px;
+  inset: -6px -4px;
 } /* larger touch area */
 .skip {
   position: fixed;
@@ -102,15 +102,13 @@
 .topics a:focus-visible {
   outline-offset: -2px;
 }
-:where(#purpose, #how-it-works, #pricing, #promises, #faq, #book-a-pilot) {
+:where(#purpose, #how-it-works, #faq, #book-a-pilot) {
   scroll-margin-top: var(--nav-h);
 }
 .view:focus,
 #main:focus,
 #purpose:focus,
 #how-it-works:focus,
-#pricing:focus,
-#promises:focus,
 #faq:focus,
 #book-a-pilot:focus,
 #recordings:focus {

@@ -16,18 +16,18 @@ export function Navigation() {
             />
           </a>
           <nav className="topics" aria-label="Pages">
-            {pages.map(({ id, label }, i) => (
+            {pages.map(({ id, label }) => (
               <a key={id} href={"#" + id}>
-                <span aria-hidden="true">0{i + 1}</span> {label}
+                {label}
               </a>
             ))}
           </nav>
           <div className="nav-actions">
-            <a className="nav-button" href="#book-a-pilot">
-              Book a Pilot
-            </a>
             <a className="nav-button login" href={site.appUrl}>
               Log in / Sign up
+            </a>
+            <a className="nav-button primary" href="#book-a-pilot">
+              Book a Pilot
             </a>
           </div>
         </div>

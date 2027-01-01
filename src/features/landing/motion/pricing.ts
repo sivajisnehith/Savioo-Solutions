@@ -1,46 +1,56 @@
 import { all, find, item } from "../client/dom.ts";
 
-import { unit, flat, reduced, effect } from "./frames.ts";
+import { unit, flat, effect } from "./frames.ts";
 import { lerp, span, easeOut, ease, pinned } from "./math.ts";
 import { clockText } from "../recordings.ts";
 const hero = find(".pricing-hero"),
-  title = find("h2", hero),
+  title = find("h1", hero),
   words = all(".w", hero),
   balls = all(".ball", hero);
-let began: number | undefined; // the balls wait until the title is on screen
+// The balls hop, then turn into the words. The full title shows at two seconds.
 effect(hero, {
-  enter() {
-    began = undefined;
-  },
-  frame(now, r) {
-    if (began === undefined && !reduced && r.top > innerHeight * 0.6) return;
-    began ??= reduced ? 0 : now;
-    const t = now - began;
+  frame(t, r) {
     const box = hero.getBoundingClientRect(),
       cx = r.width / 2,
       cy = r.height * 0.54;
     balls.forEach((b, i) => {
       const w = item(words, i).getBoundingClientRect(),
-        k = ease(span(t, 3 + i * 0.1, 3.6 + i * 0.1)),
-        burst = span(t, 3.5 + i * 0.16, 3.85 + i * 0.16);
+        k = ease(span(t, 1.05 + i * 0.08, 1.45 + i * 0.08)),
+        burst = span(t, 1.4 + i * 0.1, 1.65 + i * 0.1);
       const hop =
-        Math.sin(t * 6.5 - i * 0.8) * 24 * unit * span(t, 0.5, 0.9) * (1 - k);
+        Math.sin(t * 9 - i * 0.8) * 24 * unit * span(t, 0.25, 0.5) * (1 - k);
       const x = lerp(
           cx + (i - 1) * 72 * unit,
           w.left - box.left + w.width / 2,
           k,
         ),
         y = lerp(cy, w.top - box.top + w.height / 2, k) + hop;
-      b.style.opacity = String(t < 0.15 * i ? 0 : 1 - burst);
+      b.style.opacity = String(t < 0.1 * i ? 0 : 1 - burst);
       b.style.filter = burst ? `blur(${burst * 12}px)` : "";
-      b.style.transform = `translate(${x - 22 * unit}px,${y - 22 * unit}px) scale(${easeOut(span(t, 0.15 * i, 0.15 * i + 0.35)) * (1 + burst * 2)})`;
-      const s = span(t, 3.6 + i * 0.16, 4.1 + i * 0.16);
+      b.style.transform = `translate(${x - 22 * unit}px,${y - 22 * unit}px) scale(${easeOut(span(t, 0.1 * i, 0.1 * i + 0.3)) * (1 + burst * 2)})`;
+      const s = span(t, 1.4 + i * 0.1, 1.8 + i * 0.1);
       item(words, i).style.opacity = String(s);
       item(words, i).style.filter = s < 1 ? `blur(${(1 - s) * 16}px)` : "";
     });
     title.style.opacity = String(
       1 - span(-r.top, innerHeight * 0.04, innerHeight * 0.46),
     );
+  },
+});
+// The price waits for the whole title, then fades in.
+const plan = find(".plan");
+let planShown = false;
+effect(plan, {
+  enter() {
+    planShown = false;
+  },
+  animate: () => !planShown,
+  frame(t) {
+    const shown = ease(span(t, 2.05, 2.5));
+    planShown = shown === 1;
+    plan.style.opacity = String(shown);
+    plan.style.visibility = shown ? "" : "hidden";
+    plan.style.translate = `0 ${(1 - shown) * 1.5}rem`;
   },
 });
 const LINE = 4.5,

@@ -67,14 +67,7 @@ export function Voices() {
       <div className="fall" aria-hidden="true" />
       <VoiceStory />
       <section className="section">
-        <VoiceDemo
-          phoneTitleId="voices-phone-title"
-          note="Sample recordings, not customer calls."
-        >
-          <h2 className="h-split reveal" id="recordings" tabIndex={-1}>
-            Hear the Voices
-          </h2>
-        </VoiceDemo>
+        <VoiceDemo />
         <PlainPlayers />
       </section>
       <FollowUp />

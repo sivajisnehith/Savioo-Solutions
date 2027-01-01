@@ -1,11 +1,11 @@
 .pricing-hero {
-  height: 82svh;
+  height: 64svh;
   display: grid;
   place-items: center;
   position: relative;
   text-align: center;
 }
-.pricing-hero h2 {
+.pricing-hero h1 {
   font-size: min(8.6rem, 9.6vw);
   font-weight: 600;
 }

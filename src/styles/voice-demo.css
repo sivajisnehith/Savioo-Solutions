@@ -103,12 +103,6 @@
   font-size: max(0.978rem, 13px);
   color: var(--muted);
 }
-.voice-note a {
-  color: #5636b3;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .voice-thread [lang] span {
   opacity: 0.5;
   transition: opacity 0.15s;

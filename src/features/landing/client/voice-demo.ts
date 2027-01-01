@@ -11,14 +11,13 @@ interface Voice {
   readonly thread: HTMLElement;
   readonly words: ReturnType<typeof spokenWords>;
 }
-interface Demo {
-  readonly root: HTMLElement;
-  active?: Voice;
-}
 const small = matchMedia("(max-width: 899px)");
 const RESTING_TURNS = 4; // shown before anything plays
 
-function follow({ root, active }: Demo) {
+const root = find(".voice-demo");
+let active: Voice | undefined;
+
+function follow() {
   if (!active) return;
   const { audio, duration, pick, words } = active;
   const at = audio.currentTime;
@@ -29,10 +28,9 @@ function follow({ root, active }: Demo) {
   pick.style.setProperty("--played", String(at / duration));
 }
 
-function select(demo: Demo, voice: Voice) {
-  const { root } = demo;
-  if (voice !== demo.active) {
-    demo.active = voice;
+function select(voice: Voice) {
+  if (voice !== active) {
+    active = voice;
     find(".call-header strong", root).textContent =
       voice.pick.dataset.voice ?? "";
     for (const pick of all(".voice-pick", root))
@@ -40,26 +38,19 @@ function select(demo: Demo, voice: Voice) {
     for (const thread of all(".voice-thread", root))
       thread.hidden = thread !== voice.thread;
   }
-  follow(demo);
+  follow();
 }
 
-// The home page and the Voices page each have a phone. Both follow the same recordings.
-const demos = all(".voice-demo").map((root): Demo => {
-  const demo: Demo = { root };
-  effect(root, {
-    animate: () => demo.active?.audio.paused === false,
-    frame: () => follow(demo),
-  });
-  return demo;
+effect(root, {
+  animate: () => active?.audio.paused === false,
+  frame: follow,
 });
 
-function connect(
-  demo: Demo,
+export function addVoice(
   file: File,
   audio: HTMLAudioElement,
   duration: number,
 ) {
-  const { root } = demo;
   const pick = find(`.voice-pick[data-play="${file}"]`, root);
   const thread = find(
     `.voice-thread[data-script="${pick.dataset.script ?? ""}"]`,
@@ -67,9 +58,9 @@ function connect(
   );
   const words = spokenWords(thread, file);
   const voice = { audio, duration, pick, thread, words };
-  audio.addEventListener("play", () => select(demo, voice));
+  audio.addEventListener("play", () => select(voice));
   for (const event of ["pause", "timeupdate", "seeked"])
-    audio.addEventListener(event, () => demo.active === voice && follow(demo));
+    audio.addEventListener(event, () => active === voice && follow());
   // On small screens the voices sit above the phone, so make room for both.
   pick.addEventListener("click", () => {
     if (audio.paused || !small.matches) return;
@@ -77,13 +68,5 @@ function connect(
       behavior: reduced ? "auto" : "smooth",
     });
   });
-  if (!demo.active) select(demo, voice);
-}
-
-export function addVoice(
-  file: File,
-  audio: HTMLAudioElement,
-  duration: number,
-) {
-  for (const demo of demos) connect(demo, file, audio, duration);
+  if (!active) select(voice);
 }

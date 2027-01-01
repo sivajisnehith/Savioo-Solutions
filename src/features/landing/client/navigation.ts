@@ -133,7 +133,7 @@ export function navigate() {
     arriving.observe(title);
     gone.observe(title);
   }
-  for (const id of ["#how-it-works", "#pricing", "#promises"]) {
+  for (const id of ["#how-it-works", "#faq"]) {
     passing.observe(find(id));
     all('#home a[href="' + id + '"]').forEach((el) =>
       el.addEventListener("click", handleAnchor),

@@ -38,5 +38,5 @@
   --font:
     "Segoe UI", "Anek Telugu", "Nirmala UI", "Open Sans", "Noto Sans",
     system-ui, sans-serif;
-  --nav-h: 3.39rem;
+  --nav-h: calc(3.9rem + 12px);
 }
