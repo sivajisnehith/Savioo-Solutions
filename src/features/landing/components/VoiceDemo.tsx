@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { clockText, recordings } from "../recordings.ts";
 import { voiceScripts } from "../scripts.ts";
 import { VoicePhone } from "./VoicePhone.tsx";
@@ -34,19 +33,14 @@ function VoicePick({ name, file, loud }: (typeof recordings)[number]) {
   );
 }
 
-interface VoiceDemoProps {
-  readonly phoneTitleId: string;
-  /** The heading above the voices. */
-  readonly children: ReactNode;
-  readonly note: ReactNode;
-}
-
 /** A phone beside the voices. Choosing a voice plays it and shows its words. */
-export function VoiceDemo({ phoneTitleId, children, note }: VoiceDemoProps) {
+export function VoiceDemo() {
   return (
     <div className="wrap voice-demo">
       <div>
-        {children}
+        <h2 className="h-split reveal" id="recordings" tabIndex={-1}>
+          Hear the Voices
+        </h2>
         <ul className="voice-picks">
           {recordings.map((recording) => (
             <VoicePick key={recording.file} {...recording} />
@@ -54,8 +48,8 @@ export function VoiceDemo({ phoneTitleId, children, note }: VoiceDemoProps) {
         </ul>
         <div role="status" className="audio-error" />
       </div>
-      <VoicePhone name={recordings[0].name} titleId={phoneTitleId} />
-      <p className="voice-note">{note}</p>
+      <VoicePhone name={recordings[0].name} />
+      <p className="voice-note">Sample recordings, not customer calls.</p>
     </div>
   );
 }

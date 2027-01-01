@@ -1,0 +1,67 @@
+.base-plan {
+  padding-bottom: 6.4rem;
+}
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 2.5rem;
+  padding: 2.6rem 3rem;
+  border-radius: 1.564rem;
+  background: var(--soft);
+}
+.plan h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.plan p {
+  font-size: max(1.15rem, 15px);
+  color: #5f5e64;
+}
+.plan .rate {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: max(1.4rem, 17px);
+  white-space: nowrap;
+}
+.rate b {
+  font-size: 5.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.plan .plan-note {
+  width: 100%;
+  padding-top: 1.3rem;
+  border-top: 1px solid #dcdce2;
+  font-size: max(1.05rem, 14px);
+}
+.plan a {
+  padding: 1.15rem 1.7rem;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #fff;
+  font-size: max(1.05rem, 15px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.25s;
+}
+.plan a:hover {
+  background: var(--ink);
+}
+@media (max-width: 899px) {
+  .base-plan {
+    padding-bottom: 56px;
+  }
+  .plan {
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px 22px;
+    border-radius: 20px;
+    text-align: center;
+  }
+}

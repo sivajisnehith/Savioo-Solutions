@@ -19,9 +19,6 @@ export function Footer() {
               <a href={"#" + id}>{label}</a>
             </li>
           ))}
-          <li>
-            <a href="#faq">FAQ</a>
-          </li>
         </ul>
       </div>
       <p className="wrap footer-end">

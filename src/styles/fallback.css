@@ -27,3 +27,14 @@ html:not(.enhanced) {
 .enhanced a.hero-sample {
   display: none;
 }
+/* Keep the pricing title and price from flashing before the script starts. They still appear if it never does. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.enhanced) :is(.pricing-hero .w, .plan) {
+    animation: script-late 1ms 3s backwards;
+  }
+}
+@keyframes script-late {
+  from {
+    opacity: 0;
+  }
+}

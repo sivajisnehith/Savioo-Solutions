@@ -4,6 +4,7 @@ import { redraw } from "../motion/frames.ts";
 import { heroWave } from "../motion/hero-wave.ts";
 import { heroSample } from "../wave.ts";
 import { heroVoice } from "./hero-voice.ts";
+import { stopOffScreen } from "./stop-off-screen.ts";
 import { addVoice } from "./voice-demo.ts";
 
 const errors = all(".audio-error");
@@ -66,7 +67,10 @@ function prepare({ name, file, loud }: (typeof recordings)[number]) {
     redraw();
   };
   buttons.forEach((button) =>
-    button.addEventListener("click", () => toggle(audio, name)),
+    button.addEventListener("click", () => {
+      if (audio.paused) stopOffScreen(button, audio);
+      return toggle(audio, name);
+    }),
   );
   audio.addEventListener("play", paint);
   audio.addEventListener("pause", paint);
