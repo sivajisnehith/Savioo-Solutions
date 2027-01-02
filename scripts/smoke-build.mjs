@@ -35,7 +35,7 @@ try {
     .getByRole("link", { name: "Voices", exact: true })
     .click();
   await expect(page.locator("#voices")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(6);
+  await expect(page.getByRole("button", { name: /^Play / })).toHaveCount(5);
   await page.locator(".brand").click();
   await expect(
     page.locator("#book-a-pilot").getByRole("link", { name: /Book a Pilot/ }),

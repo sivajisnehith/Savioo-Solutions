@@ -19,7 +19,6 @@ export function VoicePhone({ name }: { readonly name: string }) {
       >
         <VoiceThread script="classes" titleId={titleId} />
         <VoiceThread script="kavitha" titleId={titleId} hidden />
-        <VoiceThread script="bhavani" titleId={titleId} hidden />
       </div>
       <CallKeys />
     </PhoneFrame>
