@@ -62,7 +62,9 @@ test('a new staff member sets up their account, logs in and sees the admin shell
     .click()
   await expect(page.getByRole('heading', { level: 1, name: 'Audit log' })).toBeVisible()
   const table = page.getByRole('table', { name: 'Audit log entries' })
+  // Filtered: the journeys before this one fill more than the log's first page.
   for (const action of ['Logged in', 'Finished account setup', 'Created a staff user']) {
+    await page.getByLabel('Action').selectOption({ label: action })
     await expect(table.getByRole('cell', { name: action, exact: true }).first()).toBeVisible()
   }
   const nav = page.getByRole('navigation', { name: 'Main' })

@@ -39,6 +39,7 @@ export const ACTION_LABELS: Record<AuditAction, string> = {
   'agent_profile.create': 'Started an agent profile draft',
   'agent_profile.update': 'Edited an agent profile draft',
   'agent_profile.publish': 'Published an agent profile',
+  'agent_profile.voice_set': "Chose the agent's voice",
   'knowledge.create': 'Started a knowledge draft',
   'knowledge.update': 'Edited a knowledge draft',
   'knowledge.publish': 'Published knowledge',
