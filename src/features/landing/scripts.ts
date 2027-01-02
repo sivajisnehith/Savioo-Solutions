@@ -63,53 +63,55 @@ const classes: readonly Turn[] = [
   },
 ];
 
-// Kavitha and Bhavani read the same lines and say a few of the words differently.
-function homeHelp(lines: readonly string[]): readonly Turn[] {
-  const translations = [
-    "Hello, this is an automated call from Pronto. Can we talk for a minute about your enquiry?",
-    "Hello, can you hear me?",
-    "Full refund if you cancel 6 hours before, 50% between 3 and 6 hours, and none within 3 hours.",
-    "Full refund if you cancel 6 hours before, and 50% between 3 and 6 hours.",
-    "How many hours of help do you need? Bundles run from 30 minutes to 3 hours.",
-    "The sample price for a 2-hour bundle in this test is ₹329. Anything else you’d like to know?",
-    "All right, thank you for your time.",
-  ];
-  return lines.map((text, index) => ({
+const homeHelp: readonly Turn[] = [
+  {
     speaker: "Savioo",
-    text,
-    translation: translations[index] ?? "",
-  }));
-}
-export const scripts = {
-  classes,
-  kavitha: homeHelp([
-    "నమస్కారం, ప్రాంటో నుండి ఆటోమేటెడ్ కాల్. మీ ఎంక్వైరీ గురించి ఒక నిమిషం మాట్లాడవచ్చా?",
-    "హలో, వినిపిస్తుందా?",
-    "6 గంటల ముందు క్యాన్సిల్ చేస్తే ఫుల్ రీఫండ్, 3 నుండి 6 గంటల మధ్య 50%, 3 గంటలలోపు రీఫండ్ రాదు.",
-    "6 గంటలు ముందు క్యాన్సిల్ చేస్తే ఫుల్ రీఫండ్, 3 నుండి 6 గంటల మధ్య 50%.",
-    "ఎన్ని గంటలు హెల్ప్ కావాలి? 30 నిమిషాల నుండి 3 గంటల వరకు బండల్స్ ఉన్నాయి.",
-    "2 గంటల బండల్ కి ఈ టెస్ట్ కోసం శాంపిల్ ప్రైస్ ₹329. ఇంకా ఏమైనా తెలుసుకోవాలా?",
-    "సరే అండి, మీ టైం కి థాంక్యూ.",
-  ]),
-  bhavani: homeHelp([
-    "నమస్కారం, ప్రాంటో నుండి ఆటోమేటెడ్ కాల్. మీ ఎంక్వైరీ గురించి ఒక నిమిషం మాట్లాడొచ్చా?",
-    "హలో, వినిపిస్తుందా?",
-    "6 గంటల ముందు క్యాన్సిల్ చేస్తే ఫుల్ రిఫండ్. 3 నుండి 6 గంటల మధ్య 50%. 3 గంటలలోపు రిఫండ్ రాదు.",
-    "6 అవర్స్ ముందు క్యాన్సిల్ చేస్తే ఫుల్ రిఫండ్. 3 నుండి 6 అవర్స్ మధ్య 50%.",
-    "ఎన్ని గంటలు హెల్ప్ కావాలి? 30 నిమిషాల నుండి 3 గంటల వరకు బండిల్స్ ఉన్నాయి.",
-    "2 గంటల బండిల్ కి ఈ టెస్ట్ కోసం శాంపిల్ ప్రైస్ ₹329. ఇంకా ఏమైనా తెలుసుకోవాలా?",
-    "సరే అండి, మీ టైమ్ కి థాంక్యూ.",
-  ]),
-} as const;
+    text: "నమస్కారం, ప్రాంటో నుండి ఆటోమేటెడ్ కాల్. మీ ఎంక్వైరీ గురించి ఒక నిమిషం మాట్లాడవచ్చా?",
+    translation:
+      "Hello, this is an automated call from Pronto. Can we talk for a minute about your enquiry?",
+  },
+  {
+    speaker: "Savioo",
+    text: "హలో, వినిపిస్తుందా?",
+    translation: "Hello, can you hear me?",
+  },
+  {
+    speaker: "Savioo",
+    text: "6 గంటల ముందు క్యాన్సిల్ చేస్తే ఫుల్ రీఫండ్, 3 నుండి 6 గంటల మధ్య 50%, 3 గంటలలోపు రీఫండ్ రాదు.",
+    translation:
+      "Full refund if you cancel 6 hours before, 50% between 3 and 6 hours, and none within 3 hours.",
+  },
+  {
+    speaker: "Savioo",
+    text: "6 గంటలు ముందు క్యాన్సిల్ చేస్తే ఫుల్ రీఫండ్, 3 నుండి 6 గంటల మధ్య 50%.",
+    translation:
+      "Full refund if you cancel 6 hours before, and 50% between 3 and 6 hours.",
+  },
+  {
+    speaker: "Savioo",
+    text: "ఎన్ని గంటలు హెల్ప్ కావాలి? 30 నిమిషాల నుండి 3 గంటల వరకు బండల్స్ ఉన్నాయి.",
+    translation:
+      "How many hours of help do you need? Bundles run from 30 minutes to 3 hours.",
+  },
+  {
+    speaker: "Savioo",
+    text: "2 గంటల బండల్ కి ఈ టెస్ట్ కోసం శాంపిల్ ప్రైస్ ₹329. ఇంకా ఏమైనా తెలుసుకోవాలా?",
+    translation:
+      "The sample price for a 2-hour bundle in this test is ₹329. Anything else you’d like to know?",
+  },
+  {
+    speaker: "Savioo",
+    text: "సరే అండి, మీ టైం కి థాంక్యూ.",
+    translation: "All right, thank you for your time.",
+  },
+];
+
+export const scripts = { classes, kavitha: homeHelp } as const;
 
 export const voiceScripts = {
   "divya.mp3": { script: "classes", about: "Online classes enquiry" },
   "ramya.mp3": { script: "classes", about: "Online classes enquiry" },
   "sindhu.mp3": { script: "classes", about: "Online classes enquiry" },
-  "kavitha.wav": { script: "kavitha", about: "Home help enquiry" },
-  "bhavani.wav": { script: "bhavani", about: "Home help enquiry" },
-  "bhavani-alternative.mp3": {
-    script: "classes",
-    about: "Online classes enquiry",
-  },
+  "kavitha.mp3": { script: "kavitha", about: "Home help enquiry" },
+  "bhavani.mp3": { script: "classes", about: "Online classes enquiry" },
 } as const;
