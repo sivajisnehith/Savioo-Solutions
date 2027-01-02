@@ -69,7 +69,7 @@ describe('choosing a voice', () => {
   it('plays one sample at a time and stops it', async () => {
     const user = await open()
     await user.click(screen.getByRole('button', { name: 'Play Sindhu' }))
-    expect(play.mock.contexts[0]).toHaveAttribute('src', '/savioo/voices/agent/sindhu.wav')
+    expect(play.mock.contexts[0]).toHaveAttribute('src', '/savioo/voices/sindhu.mp3')
     await user.click(screen.getByRole('button', { name: 'Play Pavan' }))
     expect(pause).toHaveBeenCalledTimes(1)
     expect(screen.getByRole('button', { name: 'Play Sindhu' })).toBeVisible()

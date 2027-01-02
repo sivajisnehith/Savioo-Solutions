@@ -1,7 +1,7 @@
-// Plays one voice's sample at a time.
+// Plays one voice's demo call at a time: the same recordings as on the website.
 import { useEffect, useRef, useState } from 'react'
 
-const sampleUrl = (voiceId: string) => `/savioo/voices/agent/${encodeURIComponent(voiceId)}.wav`
+const sampleUrl = (voiceId: string) => `/savioo/voices/${encodeURIComponent(voiceId)}.mp3`
 
 export type VoiceSample = {
   readonly playing: string | null
