@@ -897,6 +897,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agent/voice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Agent Voice */
+        get: operations["get_agent_voice_api_v1_agent_voice_get"];
+        /**
+         * Set Agent Voice
+         * @description Calls use this voice from the next one. Choosing the same voice again changes nothing.
+         */
+        put: operations["set_agent_voice_api_v1_agent_voice_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/google/callback": {
         parameters: {
             query?: never;
@@ -1962,6 +1983,35 @@ export interface components {
             /** Next Cursor */
             next_cursor: number | null;
         };
+        /** AgentVoiceIn */
+        AgentVoiceIn: {
+            /**
+             * Rename Agent
+             * @description Also give the agent the voice's name, wherever it says it.
+             * @default false
+             */
+            rename_agent?: boolean;
+            /** Voice Id */
+            voice_id: string;
+        };
+        /** AgentVoiceOut */
+        AgentVoiceOut: {
+            /**
+             * Agent Name
+             * @description Null when no agent is live yet.
+             */
+            agent_name: string | null;
+            /**
+             * Current
+             * @description The voice calls use now; null when it is not one of `voices`.
+             */
+            current: string | null;
+            /**
+             * Voices
+             * @description Empty when this agent's voice cannot be chosen: no agent is live, or it does not speak Telugu.
+             */
+            voices: components["schemas"]["OwnerVoiceOut"][];
+        };
         /** AllBusinessesOut */
         AllBusinessesOut: {
             /** Items */
@@ -2007,7 +2057,7 @@ export interface components {
          * @description Every action written to the log. The admin audit page filters by these.
          * @enum {string}
          */
-        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.price_set" | "billing.provider_cost_added" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "contact_list.created" | "contact_list.deleted" | "campaign.started" | "campaign.paused" | "campaign.resumed" | "campaign.cancelled" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
+        AuditAction: "staff.create" | "staff.access_reset" | "staff.setup_complete" | "staff.reset_requested" | "staff.password_reset" | "owner.link_issued" | "owner.setup_complete" | "owner.google_linked" | "owner.reset_requested" | "owner.password_changed" | "auth.login" | "auth.logout" | "auth.lockout" | "business.create" | "business.update" | "business.owner_set" | "business.submit" | "business.approve" | "business.send_back" | "business.suspend" | "business.reactivate" | "caller_id.sync" | "agent_profile.create" | "agent_profile.update" | "agent_profile.publish" | "agent_profile.voice_set" | "knowledge.create" | "knowledge.update" | "knowledge.publish" | "knowledge.import_start" | "knowledge.import_finish" | "billing.rate_plan_assign" | "billing.rate_plan_created" | "billing.price_set" | "billing.provider_cost_added" | "billing.adjustment_added" | "billing.recharge_started" | "billing.recharge_paid" | "contact_list.created" | "contact_list.deleted" | "campaign.started" | "campaign.paused" | "campaign.resumed" | "campaign.cancelled" | "system.calling_set" | "system.call_queue_set" | "system.test_hours_set";
         /** AuditActorOut */
         AuditActorOut: {
             /** Display Name */
@@ -3469,6 +3519,17 @@ export interface components {
              */
             purpose: "setup" | "reset";
         };
+        /** OwnerVoiceOut */
+        OwnerVoiceOut: {
+            gender: components["schemas"]["VoiceGender"];
+            /**
+             * Id
+             * @description Also the name of its sample on the website.
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** PasswordChangeIn */
         PasswordChangeIn: {
             /** Current Password */
@@ -4189,6 +4250,11 @@ export interface components {
          * @enum {string}
          */
         VersionStatus: "draft" | "published" | "archived";
+        /**
+         * VoiceGender
+         * @enum {string}
+         */
+        VoiceGender: "female" | "male";
         /** VoiceLessonIn */
         VoiceLessonIn: {
             /**
@@ -6061,6 +6127,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HoursOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_agent_voice_api_v1_agent_voice_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentVoiceOut"];
+                };
+            };
+        };
+    };
+    set_agent_voice_api_v1_agent_voice_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentVoiceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentVoiceOut"];
                 };
             };
             /** @description Validation Error */

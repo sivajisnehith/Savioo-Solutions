@@ -422,6 +422,71 @@
         "title": "AgentProfilePageOut",
         "type": "object"
       },
+      "AgentVoiceIn": {
+        "additionalProperties": false,
+        "properties": {
+          "rename_agent": {
+            "default": false,
+            "description": "Also give the agent the voice's name, wherever it says it.",
+            "title": "Rename Agent",
+            "type": "boolean"
+          },
+          "voice_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Voice Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "voice_id"
+        ],
+        "title": "AgentVoiceIn",
+        "type": "object"
+      },
+      "AgentVoiceOut": {
+        "properties": {
+          "agent_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when no agent is live yet.",
+            "title": "Agent Name"
+          },
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The voice calls use now; null when it is not one of `voices`.",
+            "title": "Current"
+          },
+          "voices": {
+            "description": "Empty when this agent's voice cannot be chosen: no agent is live, or it does not speak Telugu.",
+            "items": {
+              "$ref": "#/components/schemas/OwnerVoiceOut"
+            },
+            "title": "Voices",
+            "type": "array"
+          }
+        },
+        "required": [
+          "agent_name",
+          "current",
+          "voices"
+        ],
+        "title": "AgentVoiceOut",
+        "type": "object"
+      },
       "AllBusinessesOut": {
         "properties": {
           "items": {
@@ -560,6 +625,7 @@
           "agent_profile.create",
           "agent_profile.update",
           "agent_profile.publish",
+          "agent_profile.voice_set",
           "knowledge.create",
           "knowledge.update",
           "knowledge.publish",
@@ -4570,6 +4636,29 @@
         "title": "OwnerSetupInfoOut",
         "type": "object"
       },
+      "OwnerVoiceOut": {
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/VoiceGender"
+          },
+          "id": {
+            "description": "Also the name of its sample on the website.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "gender"
+        ],
+        "title": "OwnerVoiceOut",
+        "type": "object"
+      },
       "PasswordChangeIn": {
         "properties": {
           "current_password": {
@@ -6295,6 +6384,14 @@
           "archived"
         ],
         "title": "VersionStatus",
+        "type": "string"
+      },
+      "VoiceGender": {
+        "enum": [
+          "female",
+          "male"
+        ],
+        "title": "VoiceGender",
         "type": "string"
       },
       "VoiceLessonIn": {
@@ -9327,6 +9424,67 @@
         "summary": "Set Test Hours",
         "tags": [
           "admin"
+        ]
+      }
+    },
+    "/api/v1/agent/voice": {
+      "get": {
+        "operationId": "get_agent_voice_api_v1_agent_voice_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentVoiceOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Agent Voice",
+        "tags": [
+          "agent"
+        ]
+      },
+      "put": {
+        "description": "Calls use this voice from the next one. Choosing the same voice again changes nothing.",
+        "operationId": "set_agent_voice_api_v1_agent_voice_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentVoiceIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentVoiceOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Agent Voice",
+        "tags": [
+          "agent"
         ]
       }
     },

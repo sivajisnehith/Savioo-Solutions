@@ -3,6 +3,7 @@
 // assistive tech meets it once.
 import { NavLink, Outlet } from 'react-router'
 import {
+  AudioLines,
   CircleUser,
   GraduationCap,
   LayoutDashboard,
@@ -23,6 +24,7 @@ const OWNER_SECTIONS: readonly Section[] = [
   { to: '/history', label: 'Calls', icon: Phone },
   { to: '/lists', label: 'Lists', icon: ListChecks },
   { to: '/teach', label: 'Teach', icon: GraduationCap },
+  { to: '/voice', label: 'Voice', icon: AudioLines },
   { to: '/usage', label: 'Usage', icon: Wallet },
   { to: '/account', label: 'Account', icon: CircleUser },
 ]
